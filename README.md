@@ -157,6 +157,12 @@ If money has already moved, call **NSRC 997** (24/7) first.
 
 ## License
 
-[MIT](LICENSE) © 2026 Teoh Wei Bin
+Copyright © 2026 Teoh Wei Bin. **All rights reserved.**
 
-You are free to use, modify, and distribute this code, including commercially, provided the copyright notice is retained. The software is provided without warranty — see the LICENSE file for the full terms.
+This source is published for review, evaluation, and portfolio purposes only. No
+license to use, copy, modify, or distribute the software is granted by its
+publication, and **commercial use is prohibited**.
+
+If you would like to use any part of JagaCare, please
+[open an issue](https://github.com/teohweibin/JagaCare/issues) and ask first.
+See [LICENSE](LICENSE) for the full terms.
