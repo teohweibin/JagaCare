@@ -157,4 +157,6 @@ If money has already moved, call **NSRC 997** (24/7) first.
 
 ## License
 
-No license file is present. All rights reserved by the author unless one is added.
+[MIT](LICENSE) © 2026 Teoh Wei Bin
+
+You are free to use, modify, and distribute this code, including commercially, provided the copyright notice is retained. The software is provided without warranty — see the LICENSE file for the full terms.
