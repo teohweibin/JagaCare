@@ -1,4 +1,4 @@
-import type { AnalysisResult, ClaimedIdentity, Language, SubmittedInput, Verdict } from '../types';
+import type { AnalysisResult, BankLookupSummary, Language, PhoneLookupSummary, SubmittedInput, Verdict } from '../types';
 import { getLocalScamFlag } from './localFlags';
 
 type Copy = Omit<AnalysisResult, 'verdict' | 'extracted_phone_numbers'>;
@@ -30,18 +30,29 @@ const MONEY_PATTERN = /\b(transfer|payment|bank|otp|tac|apk|urgent|police|pdrm|l
 
 function phoneNumbers(text: string) { return text.match(/(?:\+?60|0)1\d[-\s]?\d{3,4}[-\s]?\d{3,4}/g) ?? []; }
 
-export function analyzeDemo(input: SubmittedInput, language: Language): AnalysisResult {
+export interface LiveLookup {
+  phone?: PhoneLookupSummary;
+  bank?: BankLookupSummary;
+}
+
+export function analyzeDemo(input: SubmittedInput, language: Language, lookup?: LiveLookup): AnalysisResult {
   if (input.type === 'image' || input.type === 'audio') return { verdict: 'WAIT', ...COPY[language].upload, extracted_phone_numbers: [] };
   if (input.type === 'phone') {
     const flag = getLocalScamFlag('phone', input.phoneNumber, language);
-    const verdict: Verdict = flag || input.claimedIdentity === 'bank' || input.claimedIdentity === 'police_gov' ? 'STOP' : 'WAIT';
+    const db = lookup?.phone?.available ? lookup.phone : undefined;
+    // Live PenipuMY reports (police, verified, or marked fraud) force STOP. A number is never SAFE.
+    const reported = Boolean(db && (db.police_report_count > 0 || db.verified_report_count > 0 || db.fraud));
+    const verdict: Verdict = flag || reported || input.claimedIdentity === 'bank' || input.claimedIdentity === 'police_gov' ? 'STOP' : 'WAIT';
     const base = COPY[language][verdict === 'STOP' ? 'stop' : 'wait'];
-    return { verdict, ...base, red_flags: flag ? [{ quoted_clue: input.phoneNumber ?? '', plain_explanation: flag.reason }] : base.red_flags, extracted_phone_numbers: input.phoneNumber ? [input.phoneNumber] : [] };
+    return { verdict, ...base, red_flags: flag ? [{ quoted_clue: input.phoneNumber ?? '', plain_explanation: flag.reason }] : base.red_flags, extracted_phone_numbers: input.phoneNumber ? [input.phoneNumber] : [], ...(db ? { phone_lookup: db } : {}) };
   }
   if (input.type === 'bank') {
     const flag = getLocalScamFlag('bank', input.bankAccount, language);
-    const base = COPY[language][flag ? 'stop' : 'wait'];
-    return { verdict: flag ? 'STOP' : 'WAIT', ...base, red_flags: flag ? [{ quoted_clue: input.bankAccount ?? '', plain_explanation: flag.reason }] : base.red_flags, extracted_phone_numbers: [] };
+    const db = lookup?.bank?.available ? lookup.bank : undefined;
+    const reported = Boolean(db && (db.police_report_count > 0 || db.verified_report_count > 0 || db.fraud || db.bnm_alert));
+    const stop = Boolean(flag) || reported;
+    const base = COPY[language][stop ? 'stop' : 'wait'];
+    return { verdict: stop ? 'STOP' : 'WAIT', ...base, red_flags: flag ? [{ quoted_clue: input.bankAccount ?? '', plain_explanation: flag.reason }] : base.red_flags, extracted_phone_numbers: [], ...(db ? { bank_lookup: db } : {}) };
   }
   const text = input.text ?? '';
   const verdict: Verdict = MONEY_PATTERN.test(text) ? 'STOP' : RISK_PATTERN.test(text) ? 'WAIT' : 'SAFE';

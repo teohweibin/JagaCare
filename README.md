@@ -6,9 +6,11 @@
 
 **Try it:** [jaga-care.vercel.app](https://jaga-care.vercel.app/)
 
-This repository can be deployed to Vercel as a free, static product demo. The demo has no server, API key, Gemini request, or paid lookup. It uses local example-based rules to show the **STOP**, **WAIT**, and **SAFE** journeys. Uploaded photos and voice notes are deliberately not read or uploaded; the demo explains this on its result screen.
+This repository deploys to Vercel as a free product demo. Message checks use local example-based rules to show the **STOP**, **WAIT**, and **SAFE** journeys; there is no Gemini request. Uploaded photos and voice notes are deliberately not read or uploaded; the demo explains this on its result screen.
 
-To deploy, import this GitHub repository into Vercel and use its defaults (`npm run build`, output `dist`). `vercel.json` includes the required single-page-app rewrite. Do not set `GEMINI_API_KEY` or any other secret.
+**Live PenipuMY lookups (optional).** The **Phone** and **Bank** tabs ask two small Vercel functions, `api/check-phone.ts` and `api/check-bank.ts`, for live scam reports from [PenipuMY](https://penipu.my). Police reports, verified reports, a fraud mark, or a BNM alert turn the verdict into **STOP**, and the report counts are shown on the result. To turn this on, add `PENIPUMY_KEY` in Vercel → Project → Settings → Environment Variables, then redeploy. The key is only read on the server and is never sent to the browser. Without the key, or if PenipuMY can't be reached, the app quietly falls back to the local rules.
+
+To deploy, import this GitHub repository into Vercel and use its defaults (`npm run build`, output `dist`). `vercel.json` includes the single-page-app rewrite, which leaves `/api/*` to the functions. Do not set `GEMINI_API_KEY`.
 
 JagaCare lets a senior (or the family member helping them) paste a suspicious message, upload a screenshot or voice note, or type in a phone number or bank account — and get back a plain-language verdict: **STOP**, **WAIT**, or **SAFE**. Explanations are written the way you'd explain something to a 70-year-old parent, in **English, Bahasa Melayu, or 简体中文**, with no technical jargon.
 
@@ -63,7 +65,7 @@ The server computes its own assessment before calling the model and injects it a
 ### Prerequisites
 
 - Node 20+
-- No API key is needed for the public demo
+- No API key is needed for the public demo. For live PenipuMY lookups, set `PENIPUMY_KEY` (in Vercel, or in a local `.env` file for `npx vercel dev`)
 
 ### Install
 
@@ -125,7 +127,10 @@ A result looks like:
 ## Project structure
 
 ```
-server.ts                  Express server, Gemini prompt, safety rules, PenipuMY lookup
+api/check-phone.ts         Vercel function: PenipuMY phone lookup
+api/check-bank.ts          Vercel function: PenipuMY bank account lookup
+api/_lib/penipumy.ts       Shared PenipuMY client (reads PENIPUMY_KEY on the server)
+server.ts                  Express server (full Gemini version), safety rules
 index.html                 Vite entry
 src/
   App.tsx                  App state, screen routing, API calls

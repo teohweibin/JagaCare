@@ -16,6 +16,7 @@ import {
   countDigits,
 } from './utils/formatters';
 import { analyzeDemo, translateDemo } from './utils/demoAnalysis';
+import type { LiveLookup } from './utils/demoAnalysis';
 import { BackgroundShapes } from './components/BackgroundShapes';
 import { Header } from './components/Header';
 import { HomeScreen } from './components/HomeScreen';
@@ -76,6 +77,26 @@ function getInitialHistory(): HistoryEntry[] {
       .slice(0, MAX_HISTORY_ITEMS);
   } catch {
     return [];
+  }
+}
+
+// Ask our own /api route (a Vercel function that holds the PenipuMY key) for live scam reports.
+// Any failure (no key, offline, local Vite dev without functions) falls back to the local rules.
+async function fetchLiveLookup(input: SubmittedInput, signal: AbortSignal): Promise<LiveLookup> {
+  const kind = input.type === 'phone' ? 'phone' : input.type === 'bank' ? 'bank' : null;
+  const value = kind === 'phone' ? input.phoneNumber : input.bankAccount;
+  if (!kind || !value) return {};
+  try {
+    const res = await fetch(`/api/check-${kind}?q=${encodeURIComponent(value)}`, {
+      signal,
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok || !(res.headers.get('content-type') || '').includes('application/json')) return {};
+    const data = await res.json();
+    return data && data.available === true ? { [kind]: data } : {};
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') throw err;
+    return {};
   }
 }
 
@@ -253,14 +274,18 @@ export default function App() {
 
       try {
         const activeLang = langOverride ?? language;
-        await new Promise<void>((resolve, reject) => {
-          const timeout = window.setTimeout(resolve, 650);
-          controller.signal.addEventListener('abort', () => {
-            window.clearTimeout(timeout);
-            reject(new DOMException('Cancelled', 'AbortError'));
-          }, { once: true });
-        });
-        const parsedResult = analyzeDemo(input, activeLang);
+        const [lookup] = await Promise.all([
+          fetchLiveLookup(input, controller.signal),
+          new Promise<void>((resolve, reject) => {
+            const timeout = window.setTimeout(resolve, 650);
+            controller.signal.addEventListener('abort', () => {
+              window.clearTimeout(timeout);
+              reject(new DOMException('Cancelled', 'AbortError'));
+            }, { once: true });
+          }),
+        ]);
+        if (controller.signal.aborted) return;
+        const parsedResult = analyzeDemo(input, activeLang, lookup);
         resultCacheRef.current = { [activeLang]: parsedResult };
         setResultLang(activeLang);
         setAnalysisResult(parsedResult);
