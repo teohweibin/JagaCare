@@ -123,7 +123,7 @@ export async function lookupPenipuMY(rawPhone: string): Promise<PenipuMYLookupRe
 
   const apiKey = getPenipuMYKey();
   if (!apiKey) {
-    return emptyResult();
+    return emptyResult("PENIPUMY_KEY is not set on this deployment.");
   }
 
   const cleaned = cleanPhoneForLookup(rawPhone);
@@ -201,7 +201,7 @@ export async function lookupPenipuMYBank(rawAccount: string): Promise<PenipuMYBa
 
   const apiKey = getPenipuMYKey();
   if (!apiKey) {
-    return emptyResult();
+    return emptyResult("PENIPUMY_KEY is not set on this deployment.");
   }
 
   const digits = rawAccount.replace(/\D/g, "");
