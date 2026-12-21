@@ -135,6 +135,9 @@ export default function App() {
   const objectUrlRef = useRef<string | null>(null);
   const toastTimeoutRef = useRef<number | null>(null);
 
+  const hasResultRef = useRef(false);
+  hasResultRef.current = Boolean(analysisResult || analysisError);
+
   const t = TRANSLATIONS[language];
 
   const showToast = useCallback((message: string) => {
@@ -167,7 +170,14 @@ export default function App() {
 
   // Browser back button support
   useEffect(() => {
-    const handlePopState = () => {
+    const handlePopState = (event: PopStateEvent) => {
+      const target = (event.state as { screen?: Screen } | null)?.screen;
+      // Go back to the screen this history entry belongs to (e.g. Emergency → Results),
+      // but only to Results if there is still a result to show.
+      if (target === 'emergency' || (target === 'results' && hasResultRef.current)) {
+        setScreen(target);
+        return;
+      }
       abortControllerRef.current?.abort();
       translateAbortRef.current?.abort();
       setIsLoading(false);

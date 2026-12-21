@@ -24,8 +24,9 @@ const COPY: Record<Language, Record<'stop' | 'wait' | 'safe' | 'upload', Copy>> 
   },
 };
 
-const RISK_PATTERN = /\b(otp|tac|password|pin|verify|verification|blocked|suspended|urgent|immediately|click|link|transfer|payment|parcel|delivery|police|pdrm|lhdn|bank|apk|bitcoin|crypto|investment|refund|prize|winner)\b|https?:\/\/|\.apk/i;
-const MONEY_PATTERN = /\b(transfer|payment|bank|otp|tac|apk|urgent|police|pdrm|lhdn)\b|https?:\/\/|\.apk/i;
+// English and Malay words use word boundaries; Chinese has no spaces, so it is matched as plain substrings.
+const RISK_PATTERN = /\b(otp|tac|password|pin|verify|verification|blocked|suspended|urgent|immediately|click|link|transfer|payment|parcel|delivery|police|pdrm|lhdn|bank|apk|bitcoin|crypto|investment|refund|prize|winner|sahkan|pengesahan|disekat|digantung|dibekukan|segera|klik|pautan|pindahan|bayaran|bungkusan|polis|pelaburan|hadiah|pemenang|tugasan|sambilan|dijamin)\b|https?:\/\/|\.apk|验证|暂停|冻结|紧急|立即|马上|点击|链接|转账|付款|包裹|快递|警察|银行|投资|中奖|退款|兼职|任务|保证|密码/i;
+const MONEY_PATTERN = /\b(transfer|payment|bank|otp|tac|apk|urgent|police|pdrm|lhdn|guaranteed|part-time|pindahan|bayaran|segera|polis|dijamin|sambilan)\b|https?:\/\/|\.apk|转账|付款|银行|紧急|警察|保证|兼职/i;
 
 function phoneNumbers(text: string) { return text.match(/(?:\+?60|0)1\d[-\s]?\d{3,4}[-\s]?\d{3,4}/g) ?? []; }
 
@@ -47,7 +48,35 @@ export function analyzeDemo(input: SubmittedInput, language: Language): Analysis
   return { verdict, ...COPY[language][verdict.toLowerCase() as 'stop' | 'wait' | 'safe'], extracted_phone_numbers: phoneNumbers(text) };
 }
 
+type CopyKey = 'stop' | 'wait' | 'safe' | 'upload';
+const LANGS: Language[] = ['en', 'ms', 'zh'];
+const COPY_KEYS: CopyKey[] = ['stop', 'wait', 'safe', 'upload'];
+
+// Work out which copy block a result was built from (in any language), so an
+// upload result stays an upload result after translation.
+function findCopyKey(result: AnalysisResult): CopyKey {
+  for (const lang of LANGS) {
+    for (const key of COPY_KEYS) {
+      if (COPY[lang][key].headline === result.headline) return key;
+    }
+  }
+  return result.verdict.toLowerCase() as CopyKey;
+}
+
+function isGenericFlag(key: CopyKey, clue: string | undefined) {
+  return LANGS.some((lang) => COPY[lang][key].red_flags.some((rf) => rf.quoted_clue === clue));
+}
+
 export function translateDemo(result: AnalysisResult, language: Language): AnalysisResult {
-  const key = result.verdict.toLowerCase() as 'stop' | 'wait' | 'safe';
-  return { ...result, ...COPY[language][key] };
+  const key = findCopyKey(result);
+  const base = COPY[language][key];
+  // Keep specific red flags (a flagged phone or account) and translate their reason, instead of
+  // replacing them with the generic warning.
+  const red_flags = result.red_flags.every((rf) => isGenericFlag(key, rf.quoted_clue))
+    ? base.red_flags
+    : result.red_flags.map((rf) => {
+        const flag = getLocalScamFlag('phone', rf.quoted_clue, language) ?? getLocalScamFlag('bank', rf.quoted_clue, language);
+        return flag ? { ...rf, plain_explanation: flag.reason } : rf;
+      });
+  return { ...result, ...base, red_flags };
 }

@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from 'd3';
+// d3 is marked side-effect free, so the bundler drops the patch that adds
+// selection.transition(). Import it directly so the bar animation doesn't crash the page.
+import 'd3-transition';
 import { BarChart3 } from 'lucide-react';
 import type { HistoryEntry, Language } from '../types';
 import { TRANSLATIONS } from '../i18n/translations';
