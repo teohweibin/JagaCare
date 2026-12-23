@@ -108,7 +108,7 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
       .attr('x2', (d) => xScale(d))
       .attr('y1', 0)
       .attr('y2', innerHeight - 6)
-      .attr('stroke', '#18181B')
+      .attr('stroke', '#1F2933')
       .attr('stroke-opacity', 0.1)
       .attr('stroke-dasharray', '3,4');
 
@@ -128,8 +128,8 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
       .attr('transform', `translate(0, ${innerHeight - 2})`)
       .call(xAxis);
 
-    axisGroup.select('.domain').attr('stroke', '#18181B').attr('stroke-opacity', 0.25);
-    axisGroup.selectAll('.tick line').attr('stroke', '#18181B').attr('stroke-opacity', 0.25);
+    axisGroup.select('.domain').attr('stroke', '#1F2933').attr('stroke-opacity', 0.25);
+    axisGroup.selectAll('.tick line').attr('stroke', '#1F2933').attr('stroke-opacity', 0.25);
     axisGroup
       .selectAll('.tick text')
       .attr('fill', '#52525B')
@@ -159,7 +159,7 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
       .append('text')
       .attr('x', 2)
       .attr('y', 16)
-      .attr('fill', '#18181B')
+      .attr('fill', '#1F2933')
       .attr('font-size', chartWidth < 400 ? '15px' : '16px')
       .attr('font-weight', '800')
       .text((d) => d.label);
@@ -170,7 +170,7 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
       .attr('x', innerWidth - 2)
       .attr('y', 16)
       .attr('text-anchor', 'end')
-      .attr('fill', '#18181B')
+      .attr('fill', '#1F2933')
       .attr('font-size', chartWidth < 400 ? '15px' : '16px')
       .attr('font-weight', '800')
       .style('font-variant-numeric', 'tabular-nums')
@@ -184,8 +184,8 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
       .attr('width', innerWidth)
       .attr('height', barHeight)
       .attr('rx', 10)
-      .attr('fill', '#FAF5F0')
-      .attr('stroke', '#18181B')
+      .attr('fill', '#F7F6F3')
+      .attr('stroke', '#1F2933')
       .attr('stroke-opacity', 0.22)
       .attr('stroke-width', 1.4);
 
@@ -198,7 +198,7 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
       .attr('height', barHeight)
       .attr('rx', 10)
       .attr('fill', (d) => d.color)
-      .attr('stroke', '#18181B')
+      .attr('stroke', '#1F2933')
       .attr('stroke-width', 1.8)
       .attr('opacity', 1);
 
@@ -235,16 +235,16 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
     <footer className="pt-2">
       <section
         aria-labelledby="scam-trends-heading"
-        className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6"
+        className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-6"
       >
         <div className="flex items-start gap-3">
-          <span className="w-10 h-10 rounded-full bg-[#EFEAFC] border-[1.8px] border-[#18181B] flex items-center justify-center shrink-0 mt-0.5">
-            <BarChart3 className="w-5 h-5 text-[#8257E5]" strokeWidth={2.4} />
+          <span className="w-10 h-10 rounded-full bg-[#E8F0F8] border-[1.8px] border-[#1F2933] flex items-center justify-center shrink-0 mt-0.5">
+            <BarChart3 className="w-5 h-5 text-[#24588F]" strokeWidth={2.4} />
           </span>
           <div className="min-w-0 flex-1">
             <h3
               id="scam-trends-heading"
-              className="text-[23px] font-extrabold leading-[31px] text-[#18181B]"
+              className="text-[23px] font-extrabold leading-[31px] text-[#1F2933]"
             >
               {t.title}
             </h3>
@@ -277,9 +277,9 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
               />
             </div>
 
-            <div className="mt-3 pt-3 border-t-[1.5px] border-[#18181B]/15 text-[17px] leading-[25px] text-[#52525B] font-medium tabular-nums">
+            <div className="mt-3 pt-3 border-t-[1.5px] border-[#1F2933]/15 text-[17px] leading-[25px] text-[#52525B] font-medium tabular-nums">
               {activeDatum ? (
-                <p className="text-[#18181B] font-bold">
+                <p className="text-[#1F2933] font-bold">
                   {activeDatum.label}: {activeDatum.count} / {totalChecks} ({activeDatum.percentage}%)
                   {activeDatum.riskyCount > 0 &&
                     ` · ${activeDatum.riskyCount} ${t.flaggedRiskySuffix}`}

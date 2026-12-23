@@ -35,7 +35,7 @@ function copyNow(value: string): boolean {
 function TapHand() {
   return (
     <Pointer
-      className="guide-tap absolute right-3 -bottom-5 w-11 h-11 text-[#18181B] [filter:drop-shadow(0_0_1.5px_#fff)_drop-shadow(0_0_1.5px_#fff)]"
+      className="guide-tap absolute right-3 -bottom-5 w-11 h-11 text-[#1F2933] [filter:drop-shadow(0_0_1.5px_#fff)_drop-shadow(0_0_1.5px_#fff)]"
       fill="#F6C344"
       strokeWidth={2}
     />
@@ -45,8 +45,8 @@ function TapHand() {
 function Step({ num, caption, children }: { num: number; caption: string; children: ReactNode }) {
   return (
     <li>
-      <p className="flex items-center gap-3 text-[21px] font-bold leading-[29px] text-[#18181B]">
-        <span className="w-[34px] h-[34px] rounded-full bg-[#5CE094] border-[1.8px] border-[#18181B] flex items-center justify-center text-[19px] font-extrabold shrink-0">
+      <p className="flex items-center gap-3 text-[21px] font-bold leading-[29px] text-[#1F2933]">
+        <span className="w-[34px] h-[34px] rounded-full bg-[#24588F] border-[1.8px] border-[#1F2933] flex items-center justify-center text-[19px] font-extrabold text-[#FFFFFF] shrink-0">
           {num}
         </span>
         <span>{caption}</span>
@@ -54,7 +54,7 @@ function Step({ num, caption, children }: { num: number; caption: string; childr
       {/* Looks like the dark Semak Mule form, so people recognise it when it opens. */}
       <div
         aria-hidden="true"
-        className="mt-2 rounded-[18px] bg-[#0B1A17] border-2 border-[#18181B] px-4 pt-4 pb-7 select-none"
+        className="mt-2 rounded-[18px] bg-[#0B1A17] border-2 border-[#1F2933] px-4 pt-4 pb-7 select-none"
       >
         <div className="relative">{children}</div>
       </div>
@@ -72,7 +72,7 @@ export function PoliceCheckCard({ kind, value, isStop, text, onCopied }: PoliceC
           {
             caption: text.chooseStep,
             picture: (
-              <div className="rounded-[6px] bg-[#FFFFFF] h-12 px-4 flex items-center justify-between text-[20px] font-bold text-[#18181B]">
+              <div className="rounded-[6px] bg-[#FFFFFF] h-12 px-4 flex items-center justify-between text-[20px] font-bold text-[#1F2933]">
                 No Telefon
                 <ChevronDown className="w-6 h-6 mr-14" strokeWidth={3} />
               </div>
@@ -83,7 +83,7 @@ export function PoliceCheckCard({ kind, value, isStop, text, onCopied }: PoliceC
     {
       caption: text.pasteStep,
       picture: (
-        <div className="rounded-[6px] bg-[#FFFFFF] h-12 px-4 flex items-center text-[20px] font-bold text-[#18181B] tabular-nums">
+        <div className="rounded-[6px] bg-[#FFFFFF] h-12 px-4 flex items-center text-[20px] font-bold text-[#1F2933] tabular-nums">
           {value}
         </div>
       ),
@@ -99,18 +99,18 @@ export function PoliceCheckCard({ kind, value, isStop, text, onCopied }: PoliceC
   ];
 
   return (
-    <section className="rounded-[26px] bg-[#FFFBEB] border-2 border-[#18181B] p-5 sm:p-6">
+    <section className="rounded-[26px] bg-[#FFFBEB] border-2 border-[#1F2933] p-5 sm:p-6">
       <div className="flex items-center gap-3.5">
-        <div className="w-14 h-14 rounded-full bg-[#F6C344] border-2 border-[#18181B] flex items-center justify-center shrink-0">
-          <SearchX aria-hidden="true" className="w-7 h-7 text-[#18181B]" strokeWidth={2.5} />
+        <div className="w-14 h-14 rounded-full bg-[#F6C344] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
+          <SearchX aria-hidden="true" className="w-7 h-7 text-[#1F2933]" strokeWidth={2.5} />
         </div>
-        <h3 className="text-[24px] font-extrabold leading-[32px] text-[#18181B]">{text.title}</h3>
+        <h3 className="text-[24px] font-extrabold leading-[32px] text-[#1F2933]">{text.title}</h3>
       </div>
       <p className="mt-3 text-[21px] font-bold leading-[30px] text-[#78350F]">
         {isStop ? text.stopNote : text.notSafeNote}
       </p>
 
-      <p className="mt-5 text-[21px] font-extrabold leading-[30px] text-[#18181B]">
+      <p className="mt-5 text-[21px] font-extrabold leading-[30px] text-[#1F2933]">
         {text.howTitle}
       </p>
       <ol className="mt-3 space-y-4">
@@ -129,7 +129,7 @@ export function PoliceCheckCard({ kind, value, isStop, text, onCopied }: PoliceC
         onClick={() => {
           if (copyNow(value)) onCopied();
         }}
-        className="mt-6 w-full min-h-[72px] px-5 py-3.5 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center gap-3 text-[22px] font-extrabold leading-[29px] text-[#18181B] text-center hover:bg-[#4cd386] active:scale-[0.99] transition-transform"
+        className="mt-6 w-full min-h-[72px] px-5 py-3.5 rounded-full bg-[#24588F] border-2 border-[#1F2933] flex items-center justify-center gap-3 text-[22px] font-extrabold leading-[29px] text-[#FFFFFF] text-center hover:bg-[#1B4672] active:scale-[0.99] transition-transform"
       >
         <span>{text.button}</span>
         <ExternalLink aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
@@ -138,7 +138,7 @@ export function PoliceCheckCard({ kind, value, isStop, text, onCopied }: PoliceC
         {text.copyNote}
       </p>
 
-      <p className="mt-4 pt-4 border-t-[1.5px] border-[#18181B]/15 text-[20px] font-bold leading-[29px] text-[#18181B]">
+      <p className="mt-4 pt-4 border-t-[1.5px] border-[#1F2933]/15 text-[20px] font-bold leading-[29px] text-[#1F2933]">
         {text.resultNote}
       </p>
     </section>

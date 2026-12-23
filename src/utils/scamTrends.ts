@@ -18,12 +18,12 @@ export interface ScamTrendDatum {
 }
 
 const TREND_COLORS: Record<ScamTrendKey, string> = {
-  impersonation: '#8257E5',
-  phishing: '#DC2626',
-  investment: '#D97706',
-  payment: '#2563EB',
-  other: '#6D28D9',
-  safe: '#16A34A',
+  impersonation: '#24588F',
+  phishing: '#C62828',
+  investment: '#B45309',
+  payment: '#6B9AC4',
+  other: '#64748B',
+  safe: '#15803D',
 };
 
 export function classifyScamTrend(entry: HistoryEntry): ScamTrendKey {

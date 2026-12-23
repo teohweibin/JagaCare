@@ -16,7 +16,7 @@ interface EmergencyScreenProps {
 }
 
 const STEP_BUTTON =
-  'mt-3 w-full min-h-[60px] px-5 py-3 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-2.5 text-[21px] font-extrabold leading-[28px] text-center cursor-pointer active:scale-[0.99] transition-transform';
+  'mt-3 w-full min-h-[60px] px-5 py-3 rounded-full border-2 border-[#1F2933] flex items-center justify-center gap-2.5 text-[21px] font-extrabold leading-[28px] text-center cursor-pointer active:scale-[0.99] transition-transform';
 
 const SCENARIO_ORDER: EmergencyScenario[] = ['money', 'apk', 'otp'];
 
@@ -44,9 +44,9 @@ export function EmergencyScreen({
   return (
     <div className="flex flex-col gap-6">
       {/* Red Alert Card */}
-      <section className="rounded-[26px] bg-[#FEF2F2] border-2 border-[#DC2626] p-6">
+      <section className="rounded-[26px] bg-[#FEF2F2] border-2 border-[#C62828] p-6">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-full bg-[#DC2626] border-2 border-[#18181B] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-full bg-[#C62828] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
             <ShieldAlert className="w-7 h-7 text-[#FFFFFF]" strokeWidth={2.4} />
           </div>
           <div>
@@ -62,7 +62,7 @@ export function EmergencyScreen({
 
       {/* 3 Pill Scenario Selector Tabs */}
       <div>
-      <h3 id="scenario-question" className="mb-3 text-[24px] font-extrabold leading-[32px] text-[#18181B]">
+      <h3 id="scenario-question" className="mb-3 text-[24px] font-extrabold leading-[32px] text-[#1F2933]">
         {t.questionTitle}
       </h3>
       <div
@@ -81,8 +81,8 @@ export function EmergencyScreen({
               onClick={() => setScenario(key)}
               className={`flex-1 min-h-[58px] px-4 py-2.5 rounded-full text-[20px] font-bold leading-[27px] cursor-pointer transition-colors active:scale-[0.98] ${
                 isActive
-                  ? 'bg-[#DC2626] text-[#FFFFFF] border-2 border-[#18181B]'
-                  : 'bg-[#FFFFFF] text-[#DC2626] border-2 border-[#DC2626] hover:bg-[#FEF2F2]'
+                  ? 'bg-[#C62828] text-[#FFFFFF] border-2 border-[#1F2933]'
+                  : 'bg-[#FFFFFF] text-[#C62828] border-2 border-[#C62828] hover:bg-[#FEF2F2]'
               }`}
             >
               {t.scenarios[key].tabLabel}
@@ -97,30 +97,30 @@ export function EmergencyScreen({
         {activeScenario.steps.map((step, idx) => (
           <li
             key={`${scenario}-${idx}`}
-            className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-4"
+            className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-4"
           >
             <div className="flex items-start gap-3">
-              <span className="w-10 h-10 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center text-[22px] font-extrabold text-[#18181B] shrink-0 tabular-nums">
+              <span className="w-10 h-10 rounded-full bg-[#24588F] border-2 border-[#1F2933] flex items-center justify-center text-[22px] font-extrabold text-[#FFFFFF] shrink-0 tabular-nums">
                 {idx + 1}
               </span>
-              <p className="min-w-0 pt-1.5 text-[22px] font-extrabold leading-[31px] text-[#18181B]">
+              <p className="min-w-0 pt-1.5 text-[22px] font-extrabold leading-[31px] text-[#1F2933]">
                 {step.todo}
               </p>
             </div>
 
-            <div className="mt-3 rounded-[18px] bg-[#FFF6DB] px-4 py-3">
-              <p className="flex items-center gap-2 text-[20px] font-extrabold leading-[28px] text-[#78350F]">
+            <div className="mt-3 rounded-[18px] bg-[#E8F0F8] px-4 py-3">
+              <p className="flex items-center gap-2 text-[20px] font-extrabold leading-[28px] text-[#1B4672]">
                 <Lightbulb aria-hidden="true" className="w-5 h-5 shrink-0" strokeWidth={2.5} />
                 {t.whyLabel}
               </p>
-              <p className="mt-0.5 text-[20px] leading-[30px] text-[#18181B]">{step.why}</p>
+              <p className="mt-0.5 text-[20px] leading-[30px] text-[#1F2933]">{step.why}</p>
             </div>
 
             {step.action === 'bank' && (
               <button
                 type="button"
                 onClick={() => banksRef.current?.scrollIntoView({ block: 'start' })}
-                className={`${STEP_BUTTON} bg-[#8257E5] text-[#FFFFFF] hover:bg-[#7446dd]`}
+                className={`${STEP_BUTTON} bg-[#24588F] text-[#FFFFFF] hover:bg-[#1B4672]`}
               >
                 <ArrowDown aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
                 {t.showBanksCta}
@@ -128,7 +128,7 @@ export function EmergencyScreen({
             )}
 
             {step.action === '997' && (
-              <a href="tel:997" className={`${STEP_BUTTON} bg-[#DC2626] text-[#FFFFFF] hover:bg-[#b91c1c]`}>
+              <a href="tel:997" className={`${STEP_BUTTON} bg-[#C62828] text-[#FFFFFF] hover:bg-[#A61E1E]`}>
                 <PhoneCall aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
                 {t.call997Cta}
               </a>
@@ -139,7 +139,7 @@ export function EmergencyScreen({
                 {familyContact && (
                   <a
                     href={`tel:${familyContact.phone.replace(/[^\d+]/g, '')}`}
-                    className={`${STEP_BUTTON} bg-[#5CE094] text-[#18181B] hover:bg-[#4cd386]`}
+                    className={`${STEP_BUTTON} bg-[#24588F] text-[#FFFFFF] hover:bg-[#1B4672]`}
                   >
                     <PhoneCall aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
                     {t.callFamilyCta(familyContact.name)}
@@ -148,7 +148,7 @@ export function EmergencyScreen({
                 <button
                   type="button"
                   onClick={handleWarnFamily}
-                  className={`${STEP_BUTTON} bg-[#8257E5] text-[#FFFFFF] hover:bg-[#7446dd]`}
+                  className={`${STEP_BUTTON} bg-[#24588F] text-[#FFFFFF] hover:bg-[#1B4672]`}
                 >
                   <Share2 aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
                   {t.warnFamilyCta}
@@ -160,8 +160,8 @@ export function EmergencyScreen({
       </ol>
 
       {/* Official Malaysian Bank Hotlines Card */}
-      <section ref={banksRef} className="scroll-mt-3 rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6">
-        <h3 className="text-[23px] font-extrabold leading-[31px] text-[#18181B]">
+      <section ref={banksRef} className="scroll-mt-3 rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-6">
+        <h3 className="text-[23px] font-extrabold leading-[31px] text-[#1F2933]">
           {t.bankHotlinesTitle}
         </h3>
         <p className="mt-1 text-[19px] leading-[27px] text-[#52525B]">
@@ -173,13 +173,13 @@ export function EmergencyScreen({
             <a
               key={bank.name}
               href={bank.telHref}
-              className="w-full min-h-[60px] px-5 py-3 rounded-[22px] bg-[#EFEAFC] border-[1.8px] border-[#18181B] flex items-center justify-between gap-3 hover:bg-[#e1d7f9] active:scale-[0.99] transition-transform"
+              className="w-full min-h-[60px] px-5 py-3 rounded-[22px] bg-[#E8F0F8] border-[1.8px] border-[#1F2933] flex items-center justify-between gap-3 hover:bg-[#D8E5F2] active:scale-[0.99] transition-transform"
             >
               <span className="min-w-0">
-                <span className="block text-[20px] font-bold leading-[27px] text-[#18181B]">
+                <span className="block text-[20px] font-bold leading-[27px] text-[#1F2933]">
                   {bank.name}
                 </span>
-                <span className="block text-[23px] font-extrabold leading-[32px] text-[#6D3FD6] tabular-nums">
+                <span className="block text-[23px] font-extrabold leading-[32px] text-[#24588F] tabular-nums">
                   {bank.displayPhone}
                 </span>
                 {bank.hours && (
@@ -188,8 +188,8 @@ export function EmergencyScreen({
                   </span>
                 )}
               </span>
-              <span className="w-12 h-12 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0">
-                <PhoneCall aria-hidden="true" className="w-6 h-6 text-[#18181B]" strokeWidth={2.4} />
+              <span className="w-12 h-12 rounded-full bg-[#24588F] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
+                <PhoneCall aria-hidden="true" className="w-6 h-6 text-[#FFFFFF]" strokeWidth={2.4} />
               </span>
             </a>
           ))}

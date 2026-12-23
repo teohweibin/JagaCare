@@ -49,7 +49,7 @@ export function PosterCarousel({ language, onOpenAlerts, onOpenEmergency }: {
   };
 
   const control =
-    'h-[50px] min-w-[50px] rounded-full bg-[#FFFFFF] border-2 border-[#18181B] flex items-center justify-center text-[#18181B] cursor-pointer active:scale-[0.97] transition-transform';
+    'h-[50px] min-w-[50px] rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] flex items-center justify-center text-[#1F2933] cursor-pointer active:scale-[0.97] transition-transform';
 
   return (
     <section aria-label={l.alertsTitle}>
@@ -57,7 +57,7 @@ export function PosterCarousel({ language, onOpenAlerts, onOpenEmergency }: {
         ref={trackRef}
         onPointerDown={() => setPlaying(false)}
         onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-        className="poster-track flex overflow-x-auto snap-x snap-mandatory rounded-[26px] border-2 border-[#18181B]"
+        className="poster-track flex overflow-x-auto snap-x snap-mandatory rounded-[26px] border-2 border-[#1F2933]"
       >
         {l.posters.map(({ id, title, text }) => (
           <button
@@ -65,7 +65,7 @@ export function PosterCarousel({ language, onOpenAlerts, onOpenEmergency }: {
             type="button"
             onClick={id === 'rescue' ? onOpenEmergency : onOpenAlerts}
             onFocus={(e) => e.currentTarget.matches(':focus-visible') && setPlaying(false)}
-            className="w-full shrink-0 snap-start flex flex-col bg-[#18181B] text-left cursor-pointer"
+            className="w-full shrink-0 snap-start flex flex-col bg-[#1F2933] text-left cursor-pointer"
           >
             <img
               src={`/posters/${id}.webp`}
@@ -89,7 +89,7 @@ export function PosterCarousel({ language, onOpenAlerts, onOpenEmergency }: {
         </button>
         <div aria-hidden="true" className="flex items-center gap-1.5">
           {l.posters.map(({ id }, i) => (
-            <span key={id} className={`h-3 rounded-full border-2 border-[#18181B] ${i === index ? 'w-7 bg-[#8257E5]' : 'w-3 bg-[#FFFFFF]'}`} />
+            <span key={id} className={`h-3 rounded-full border-2 border-[#1F2933] ${i === index ? 'w-7 bg-[#24588F]' : 'w-3 bg-[#FFFFFF]'}`} />
           ))}
         </div>
         <button type="button" onClick={() => step(1)} aria-label={l.posterNext} className={control}>

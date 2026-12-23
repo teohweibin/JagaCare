@@ -53,20 +53,20 @@ export function FamilyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#18181B]/50"
+      className="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[#1F2933]/50"
       role="dialog"
       aria-modal="true"
       aria-labelledby="family-modal-title"
     >
-      <div className="w-full max-w-[520px] rounded-[28px] bg-[#FFFFFF] border-2 border-[#18181B] p-6">
+      <div className="w-full max-w-[520px] rounded-[28px] bg-[#FFFFFF] border-2 border-[#1F2933] p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-[#EFEAFC] border-2 border-[#18181B] flex items-center justify-center shrink-0">
-              <Users className="w-6 h-6 text-[#8257E5]" strokeWidth={2.2} />
+            <div className="w-11 h-11 rounded-full bg-[#E8F0F8] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
+              <Users className="w-6 h-6 text-[#24588F]" strokeWidth={2.2} />
             </div>
             <h2
               id="family-modal-title"
-              className="text-[25px] font-bold leading-[34px] text-[#18181B]"
+              className="text-[25px] font-bold leading-[34px] text-[#1F2933]"
             >
               {t.title}
             </h2>
@@ -76,9 +76,9 @@ export function FamilyModal({
             type="button"
             onClick={onClose}
             aria-label={t.cancelButton}
-            className="w-11 h-11 rounded-full border-[1.8px] border-[#18181B] bg-[#FAF5F0] flex items-center justify-center shrink-0 cursor-pointer hover:bg-[#EFEAFC]"
+            className="w-11 h-11 rounded-full border-[1.8px] border-[#1F2933] bg-[#F7F6F3] flex items-center justify-center shrink-0 cursor-pointer hover:bg-[#E8F0F8]"
           >
-            <X className="w-5 h-5 text-[#18181B]" strokeWidth={2.5} />
+            <X className="w-5 h-5 text-[#1F2933]" strokeWidth={2.5} />
           </button>
         </div>
 
@@ -90,7 +90,7 @@ export function FamilyModal({
           <div>
             <label
               htmlFor="family-name-input"
-              className="block text-[20px] font-bold text-[#18181B] mb-2"
+              className="block text-[20px] font-bold text-[#1F2933] mb-2"
             >
               {t.nameLabel}
             </label>
@@ -103,14 +103,14 @@ export function FamilyModal({
                 if (error) setError('');
               }}
               placeholder={t.namePlaceholder}
-              className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#EFEAFC] border-[1.6px] border-[#18181B] text-[20px] text-[#18181B] placeholder:text-[#52525B]"
+              className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#E8F0F8] border-[1.6px] border-[#1F2933] text-[20px] text-[#1F2933] placeholder:text-[#52525B]"
             />
           </div>
 
           <div>
             <label
               htmlFor="family-phone-input"
-              className="block text-[20px] font-bold text-[#18181B] mb-2"
+              className="block text-[20px] font-bold text-[#1F2933] mb-2"
             >
               {t.phoneLabel}
             </label>
@@ -124,14 +124,14 @@ export function FamilyModal({
                 if (error) setError('');
               }}
               placeholder={t.phonePlaceholder}
-              className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#EFEAFC] border-[1.6px] border-[#18181B] text-[20px] text-[#18181B] placeholder:text-[#52525B]"
+              className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#E8F0F8] border-[1.6px] border-[#1F2933] text-[20px] text-[#1F2933] placeholder:text-[#52525B]"
             />
           </div>
 
           {error && (
             <div
               role="alert"
-              className="rounded-[18px] bg-[#FEF2F2] border-[1.8px] border-[#DC2626] px-4 py-3 text-[20px] font-semibold text-[#7F1D1D]"
+              className="rounded-[18px] bg-[#FEF2F2] border-[1.8px] border-[#C62828] px-4 py-3 text-[20px] font-semibold text-[#7F1D1D]"
             >
               {error}
             </div>
@@ -140,14 +140,14 @@ export function FamilyModal({
           <div className="pt-2 flex flex-col sm:flex-row gap-3">
             <button
               type="submit"
-              className="flex-1 min-h-[58px] px-6 py-3 rounded-full bg-[#5CE094] border-2 border-[#18181B] text-[21px] font-bold text-[#18181B] cursor-pointer hover:bg-[#4cd386] active:scale-[0.99] transition-transform"
+              className="flex-1 min-h-[58px] px-6 py-3 rounded-full bg-[#24588F] border-2 border-[#1F2933] text-[21px] font-bold text-[#FFFFFF] cursor-pointer hover:bg-[#1B4672] active:scale-[0.99] transition-transform"
             >
               {t.saveButton}
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="sm:w-auto min-h-[58px] px-6 py-3 rounded-full bg-[#FFFFFF] border-2 border-[#18181B] text-[21px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FAF5F0] active:scale-[0.99] transition-transform"
+              className="sm:w-auto min-h-[58px] px-6 py-3 rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] text-[21px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#F7F6F3] active:scale-[0.99] transition-transform"
             >
               {t.cancelButton}
             </button>

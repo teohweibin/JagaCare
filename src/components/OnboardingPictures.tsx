@@ -25,7 +25,7 @@ function Scene({ children }: { children: ReactNode }) {
   return (
     <div
       aria-hidden="true"
-      className="relative h-[252px] rounded-[24px] bg-[#EFEAFC] border-[1.8px] border-[#18181B] overflow-hidden flex items-center justify-center select-none"
+      className="relative h-[252px] rounded-[24px] bg-[#E8F0F8] border-[1.8px] border-[#1F2933] overflow-hidden flex items-center justify-center select-none"
     >
       {children}
     </div>
@@ -35,11 +35,11 @@ function Scene({ children }: { children: ReactNode }) {
 function Phone({ children, narrow = false }: { children: ReactNode; narrow?: boolean }) {
   return (
     <div
-      className={`relative h-[228px] rounded-[26px] bg-[#FFFFFF] border-[3px] border-[#18181B] px-3 pt-5 pb-3 ${
+      className={`relative h-[228px] rounded-[26px] bg-[#FFFFFF] border-[3px] border-[#1F2933] px-3 pt-5 pb-3 ${
         narrow ? 'w-[148px]' : 'w-[176px]'
       }`}
     >
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-1.5 rounded-full bg-[#18181B]" />
+      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-1.5 rounded-full bg-[#1F2933]" />
       {children}
     </div>
   );
@@ -47,9 +47,9 @@ function Phone({ children, narrow = false }: { children: ReactNode; narrow?: boo
 
 function ScamChat({ text }: { text: PictureText }) {
   return (
-    <div className="mt-2 rounded-[16px] rounded-tl-[4px] bg-[#FEF2F2] border-2 border-[#DC2626] p-2.5 text-left">
-      <AlertTriangle className="w-6 h-6 text-[#DC2626]" strokeWidth={2.6} />
-      <p className="mt-1 text-[15px] font-bold leading-[20px] text-[#18181B]">{text.scamMessage}</p>
+    <div className="mt-2 rounded-[16px] rounded-tl-[4px] bg-[#FEF2F2] border-2 border-[#C62828] p-2.5 text-left">
+      <AlertTriangle className="w-6 h-6 text-[#C62828]" strokeWidth={2.6} />
+      <p className="mt-1 text-[15px] font-bold leading-[20px] text-[#1F2933]">{text.scamMessage}</p>
       <p className="mt-1 text-[15px] font-bold leading-[20px] text-[#1D4ED8] underline">
         {text.scamLink}
       </p>
@@ -64,7 +64,7 @@ export function StopPicture({ text }: { text: PictureText }) {
       <Phone>
         <ScamChat text={text} />
       </Phone>
-      <div className="absolute left-1/2 bottom-4 ml-10 w-[84px] h-[84px] rounded-full bg-[#DC2626] border-[3px] border-[#18181B] flex items-center justify-center">
+      <div className="absolute left-1/2 bottom-4 ml-10 w-[84px] h-[84px] rounded-full bg-[#C62828] border-[3px] border-[#1F2933] flex items-center justify-center">
         <Hand className="w-12 h-12 text-[#FFFFFF]" strokeWidth={2.4} />
       </div>
     </Scene>
@@ -78,7 +78,7 @@ function PressHand({ side, top }: { side: 'left' | 'right'; top: number }) {
       style={{ top }}
     >
       <Pointer
-        className={`w-9 h-9 text-[#18181B] ${side === 'left' ? 'rotate-90' : '-rotate-90'}`}
+        className={`w-9 h-9 text-[#1F2933] ${side === 'left' ? 'rotate-90' : '-rotate-90'}`}
         fill="#F6C344"
         strokeWidth={2}
       />
@@ -99,9 +99,9 @@ function SideButton({
 }) {
   return (
     <div
-      className={`absolute w-[11px] border-2 border-[#18181B] ${
+      className={`absolute w-[11px] border-2 border-[#1F2933] ${
         side === 'left' ? 'right-full rounded-l-[5px]' : 'left-full rounded-r-[5px]'
-      } ${active ? 'bg-[#DC2626]' : 'bg-[#D4D4D8]'}`}
+      } ${active ? 'bg-[#C62828]' : 'bg-[#D4D4D8]'}`}
       style={{ top, height }}
     />
   );
@@ -131,8 +131,8 @@ export function ScreenshotPicture({ text, phone }: { text: PictureText; phone: P
         )}
         <Phone narrow>
           <ScamChat text={text} />
-          <div className="absolute inset-1.5 rounded-[18px] border-[3px] border-dashed border-[#8257E5]" />
-          <div className="absolute left-1/2 -translate-x-1/2 bottom-3 w-12 h-12 rounded-full bg-[#8257E5] border-2 border-[#18181B] flex items-center justify-center">
+          <div className="absolute inset-1.5 rounded-[18px] border-[3px] border-dashed border-[#24588F]" />
+          <div className="absolute left-1/2 -translate-x-1/2 bottom-3 w-12 h-12 rounded-full bg-[#24588F] border-2 border-[#1F2933] flex items-center justify-center">
             <Camera className="w-6 h-6 text-[#FFFFFF]" strokeWidth={2.4} />
           </div>
         </Phone>
@@ -147,12 +147,12 @@ export function UploadPicture({ brand }: { brand: string }) {
     <Scene>
       <Phone>
         <div className="mt-1.5 flex items-center gap-1.5">
-          <ShieldCheck className="w-5 h-5 shrink-0 text-[#18181B]" fill="#5CE094" strokeWidth={2.2} />
-          <span className="text-[14px] font-extrabold text-[#18181B] truncate">{brand}</span>
+          <ShieldCheck className="w-5 h-5 shrink-0 text-[#1F2933]" fill="#D8E5F2" strokeWidth={2.2} />
+          <span className="text-[14px] font-extrabold text-[#1F2933] truncate">{brand}</span>
         </div>
         <div className="mt-3 -mx-1 grid grid-cols-2 gap-1.5">
-          <div className="h-[62px] rounded-[14px] bg-[#5CE094] border-[2.5px] border-[#18181B] flex items-center justify-center">
-            <Camera className="w-8 h-8 text-[#18181B]" strokeWidth={2.5} />
+          <div className="h-[62px] rounded-[14px] bg-[#24588F] border-[2.5px] border-[#1F2933] flex items-center justify-center">
+            <Camera className="w-8 h-8 text-[#FFFFFF]" strokeWidth={2.5} />
           </div>
           {[MessageCircle, PhoneIcon, Landmark].map((Icon, i) => (
             <div key={i} className="h-[62px] rounded-[14px] bg-[#F4F4F5] border-2 border-[#A1A1AA] flex items-center justify-center">
@@ -162,7 +162,7 @@ export function UploadPicture({ brand }: { brand: string }) {
         </div>
       </Phone>
       <div className="guide-tap absolute left-1/2 top-[104px] -ml-12">
-        <Pointer className="w-[68px] h-[68px] text-[#18181B]" fill="#F6C344" strokeWidth={1.8} />
+        <Pointer className="w-[68px] h-[68px] text-[#1F2933]" fill="#F6C344" strokeWidth={1.8} />
       </div>
     </Scene>
   );
@@ -171,16 +171,16 @@ export function UploadPicture({ brand }: { brand: string }) {
 /** Step 4: what the three result colours mean. */
 export function ResultPicture({ text }: { text: PictureText }) {
   const rows = [
-    { ...text.stop, Icon: X, bg: '#DC2626', fg: '#FFFFFF' },
-    { ...text.wait, Icon: Hand, bg: '#F6C344', fg: '#18181B' },
-    { ...text.safe, Icon: Check, bg: '#5CE094', fg: '#18181B' },
+    { ...text.stop, Icon: X, bg: '#C62828', fg: '#FFFFFF' },
+    { ...text.wait, Icon: Hand, bg: '#B45309', fg: '#FFFFFF' },
+    { ...text.safe, Icon: Check, bg: '#15803D', fg: '#FFFFFF' },
   ];
   return (
     <div className="space-y-2.5">
       {rows.map(({ label, meaning, Icon, bg, fg }) => (
         <div
           key={label}
-          className="min-h-[76px] rounded-[22px] border-2 border-[#18181B] px-4 py-2.5 flex items-center gap-4"
+          className="min-h-[76px] rounded-[22px] border-2 border-[#1F2933] px-4 py-2.5 flex items-center gap-4"
           style={{ backgroundColor: bg, color: fg }}
         >
           <Icon aria-hidden="true" className="w-11 h-11 shrink-0" strokeWidth={3} />
@@ -199,16 +199,16 @@ export function FamilyPicture({ text }: { text: PictureText }) {
   return (
     <div
       aria-hidden="true"
-      className="rounded-[24px] bg-[#EFEAFC] border-[1.8px] border-[#18181B] p-3.5 space-y-2 select-none"
+      className="rounded-[24px] bg-[#E8F0F8] border-[1.8px] border-[#1F2933] p-3.5 space-y-2 select-none"
     >
-      <div className="ml-auto w-fit max-w-[85%] rounded-[18px] rounded-br-[4px] bg-[#5CE094] border-2 border-[#18181B] px-4 py-2 text-[17px] font-bold text-[#18181B]">
+      <div className="ml-auto w-fit max-w-[85%] rounded-[18px] rounded-br-[4px] bg-[#24588F] border-2 border-[#1F2933] px-4 py-2 text-[17px] font-bold text-[#FFFFFF]">
         {text.askFamily}
       </div>
       <div className="flex items-end gap-2">
-        <div className="w-10 h-10 shrink-0 rounded-full bg-[#F6C344] border-2 border-[#18181B] flex items-center justify-center">
-          <Heart className="w-5 h-5 text-[#DC2626]" fill="#DC2626" />
+        <div className="w-10 h-10 shrink-0 rounded-full bg-[#F6C344] border-2 border-[#1F2933] flex items-center justify-center">
+          <Heart className="w-5 h-5 text-[#C62828]" fill="#C62828" />
         </div>
-        <div className="w-fit max-w-[80%] rounded-[18px] rounded-bl-[4px] bg-[#FFFFFF] border-2 border-[#18181B] px-4 py-2 text-[17px] font-bold text-[#18181B]">
+        <div className="w-fit max-w-[80%] rounded-[18px] rounded-bl-[4px] bg-[#FFFFFF] border-2 border-[#1F2933] px-4 py-2 text-[17px] font-bold text-[#1F2933]">
           {text.familyReply}
         </div>
       </div>

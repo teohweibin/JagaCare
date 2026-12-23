@@ -18,23 +18,21 @@ interface HomeScreenProps {
 
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 
-function Tile({ icon: Icon, label, color, onClick }: {
+function Tile({ icon: Icon, label, onClick }: {
   icon: LucideIcon;
   label: string;
-  color: string;
   onClick: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      style={{ backgroundColor: color }}
-      className="min-h-[clamp(118px,16.5svh,160px)] rounded-[22px] border-2 border-[#18181B] px-1.5 py-2.5 flex flex-col items-center justify-center gap-2 text-center cursor-pointer active:scale-[0.98] transition-transform"
+      className="min-h-[clamp(118px,16.5svh,160px)] rounded-[22px] bg-[#E8F0F8] border-2 border-[#1F2933] px-1.5 py-2.5 flex flex-col items-center justify-center gap-2 text-center cursor-pointer active:scale-[0.98] transition-transform"
     >
-      <span className="w-[48px] h-[48px] rounded-full bg-[#FFFFFF] border-2 border-[#18181B] flex items-center justify-center shrink-0">
-        <Icon aria-hidden="true" className="w-7 h-7 text-[#18181B]" strokeWidth={2.3} />
+      <span className="w-[48px] h-[48px] rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
+        <Icon aria-hidden="true" className="w-7 h-7 text-[#24588F]" strokeWidth={2.3} />
       </span>
-      <span className="text-[20px] [:lang(zh)_&]:text-[22px] font-extrabold leading-[25px] text-[#18181B] text-balance">{label}</span>
+      <span className="text-[20px] [:lang(zh)_&]:text-[22px] font-extrabold leading-[25px] text-[#1F2933] text-balance">{label}</span>
     </button>
   );
 }
@@ -58,7 +56,7 @@ export function HomeScreen({ language, onUploadImage, onOpenCheck, onOpenEmergen
     <div className="flex flex-col gap-3">
       <section
         aria-labelledby="tiles-heading"
-        className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-3"
+        className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-3"
       >
         <h2 id="tiles-heading" className="sr-only">{l.tilesLabel}</h2>
         <input
@@ -70,13 +68,13 @@ export function HomeScreen({ language, onUploadImage, onOpenCheck, onOpenEmergen
           aria-label={l.tilePhoto}
         />
         <div className="grid grid-cols-2 gap-2.5">
-          <Tile icon={Camera} label={l.tilePhoto} color="#5CE094" onClick={() => imageInputRef.current?.click()} />
-          <Tile icon={MessageCircle} label={l.tileMessage} color="#D9CCF9" onClick={() => onOpenCheck('message')} />
-          <Tile icon={Phone} label={l.tilePhone} color="#FBE3A1" onClick={() => onOpenCheck('phone')} />
-          <Tile icon={Landmark} label={l.tileBank} color="#BFE3F7" onClick={() => onOpenCheck('bank')} />
+          <Tile icon={Camera} label={l.tilePhoto} onClick={() => imageInputRef.current?.click()} />
+          <Tile icon={MessageCircle} label={l.tileMessage} onClick={() => onOpenCheck('message')} />
+          <Tile icon={Phone} label={l.tilePhone} onClick={() => onOpenCheck('phone')} />
+          <Tile icon={Landmark} label={l.tileBank} onClick={() => onOpenCheck('bank')} />
         </div>
         {tooLarge && (
-          <p role="alert" className="mt-3 rounded-[18px] bg-[#FEF2F2] border-2 border-[#DC2626] px-4 py-3 text-[20px] font-semibold leading-[28px] text-[#7F1D1D]">
+          <p role="alert" className="mt-3 rounded-[18px] bg-[#FEF2F2] border-2 border-[#C62828] px-4 py-3 text-[20px] font-semibold leading-[28px] text-[#7F1D1D]">
             {t.imageTooLargeError}
           </p>
         )}
@@ -88,10 +86,10 @@ export function HomeScreen({ language, onUploadImage, onOpenCheck, onOpenEmergen
       <button
         type="button"
         onClick={onOpenEmergency}
-        className="w-full min-h-[80px] rounded-[26px] bg-[#DC2626] border-2 border-[#18181B] px-3 py-3 flex items-center gap-3 text-left cursor-pointer hover:bg-[#b91c1c] active:scale-[0.99] transition-transform"
+        className="w-full min-h-[80px] rounded-[26px] bg-[#C62828] border-2 border-[#1F2933] px-3 py-3 flex items-center gap-3 text-left cursor-pointer hover:bg-[#A61E1E] active:scale-[0.99] transition-transform"
       >
-        <span className="w-[52px] h-[52px] rounded-full bg-[#FFFFFF] border-2 border-[#18181B] flex items-center justify-center shrink-0">
-          <TriangleAlert aria-hidden="true" className="w-8 h-8 text-[#DC2626]" strokeWidth={2.4} />
+        <span className="w-[52px] h-[52px] rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
+          <TriangleAlert aria-hidden="true" className="w-8 h-8 text-[#C62828]" strokeWidth={2.4} />
         </span>
         <span className="min-w-0 flex-1 text-[#FFFFFF]">
           <span className={`block font-extrabold leading-[28px] ${language === 'ms' ? 'text-[21px]' : 'text-[24px]'}`}>{l.rescue}</span>

@@ -610,7 +610,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           title: 'Take a screenshot',
           caption: 'Press these 2 buttons together, then let go.',
         },
-        upload: { title: 'Tap the green button', caption: 'Then choose your screenshot.' },
+        upload: { title: 'Tap “Photo or screenshot”', caption: 'Then choose your screenshot.' },
         result: { title: 'Look at the colour' },
       },
       pictures: {
@@ -945,7 +945,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           title: 'Ambil tangkapan skrin',
           caption: 'Tekan 2 butang ini serentak, kemudian lepaskan.',
         },
-        upload: { title: 'Tekan butang hijau', caption: 'Kemudian pilih tangkapan skrin anda.' },
+        upload: { title: 'Tekan “Gambar atau skrin”', caption: 'Kemudian pilih tangkapan skrin anda.' },
         result: { title: 'Lihat warnanya' },
       },
       pictures: {
@@ -1280,7 +1280,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           title: '截图',
           caption: '同时按下这两个按键，然后松开。',
         },
-        upload: { title: '点绿色按钮', caption: '然后选择您的截图。' },
+        upload: { title: '点“上传照片截图”', caption: '然后选择您的截图。' },
         result: { title: '看颜色' },
       },
       pictures: {

@@ -75,20 +75,20 @@ const VERDICT_PALETTE: Record<
   }
 > = {
   STOP: {
-    bannerBg: '#DC2626',
+    bannerBg: '#C62828',
     bannerText: '#FFFFFF',
     surfaceBg: '#FEF2F2',
     bodyText: '#7F1D1D',
   },
   WAIT: {
-    bannerBg: '#D97706',
+    bannerBg: '#B45309',
     bannerText: '#FFFFFF',
     surfaceBg: '#FFFBEB',
     bodyText: '#78350F',
   },
   SAFE: {
-    bannerBg: '#5CE094',
-    bannerText: '#18181B',
+    bannerBg: '#15803D',
+    bannerText: '#FFFFFF',
     surfaceBg: '#ECFDF3',
     bodyText: '#14532D',
   },
@@ -266,10 +266,10 @@ export function ResultsScreen({
     return (
       <StackedCard surfaceColor="#FFFFFF" wrapperClassName="mb-2" className="p-6 sm:p-8">
         <div className="flex flex-col items-center text-center py-4">
-          <div className="w-16 h-16 rounded-full bg-[#EFEAFC] border-2 border-[#18181B] flex items-center justify-center">
-            <Loader2 className="w-9 h-9 text-[#8257E5] animate-spin" strokeWidth={2.5} />
+          <div className="w-16 h-16 rounded-full bg-[#E8F0F8] border-2 border-[#1F2933] flex items-center justify-center">
+            <Loader2 className="w-9 h-9 text-[#24588F] animate-spin" strokeWidth={2.5} />
           </div>
-          <h2 className="mt-5 text-[26px] font-extrabold leading-[35px] text-[#18181B]">
+          <h2 className="mt-5 text-[26px] font-extrabold leading-[35px] text-[#1F2933]">
             {submittedInput?.type === 'image'
               ? t.results.loadingPhotoTitle
               : t.results.loadingTitle}
@@ -280,7 +280,7 @@ export function ResultsScreen({
           <button
             type="button"
             onClick={onCancelLoading}
-            className="mt-6 min-h-[56px] px-8 py-3 rounded-full bg-[#FFFFFF] border-2 border-[#18181B] text-[21px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FAF5F0] active:scale-[0.98] transition-transform"
+            className="mt-6 min-h-[56px] px-8 py-3 rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] text-[21px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#F7F6F3] active:scale-[0.98] transition-transform"
           >
             {t.results.cancelButton}
           </button>
@@ -296,8 +296,8 @@ export function ResultsScreen({
         ? t.results.checkProblem[submittedInput?.type === 'audio' ? 'audio' : 'image'][error]
         : null;
     return (
-      <div className="rounded-[26px] bg-[#FEF2F2] border-2 border-[#DC2626] p-6 text-center">
-        <div className="mx-auto w-14 h-14 rounded-full bg-[#DC2626] border-2 border-[#18181B] flex items-center justify-center">
+      <div className="rounded-[26px] bg-[#FEF2F2] border-2 border-[#C62828] p-6 text-center">
+        <div className="mx-auto w-14 h-14 rounded-full bg-[#C62828] border-2 border-[#1F2933] flex items-center justify-center">
           <AlertOctagon className="w-7 h-7 text-[#FFFFFF]" strokeWidth={2.4} />
         </div>
         <h2 className="mt-4 text-[25px] font-extrabold leading-[34px] text-[#7F1D1D]">
@@ -310,14 +310,14 @@ export function ResultsScreen({
           <button
             type="button"
             onClick={onRetry}
-            className="min-h-[58px] px-8 py-3 rounded-full bg-[#5CE094] border-2 border-[#18181B] text-[21px] font-bold text-[#18181B] cursor-pointer hover:bg-[#4cd386] active:scale-[0.98] transition-transform"
+            className="min-h-[58px] px-8 py-3 rounded-full bg-[#24588F] border-2 border-[#1F2933] text-[21px] font-bold text-[#FFFFFF] cursor-pointer hover:bg-[#1B4672] active:scale-[0.98] transition-transform"
           >
             {t.results.tryAgainButton}
           </button>
           <button
             type="button"
             onClick={onCheckAnother}
-            className="min-h-[58px] px-8 py-3 rounded-full bg-[#FFFFFF] border-2 border-[#18181B] text-[21px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FAF5F0] active:scale-[0.98] transition-transform"
+            className="min-h-[58px] px-8 py-3 rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] text-[21px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#F7F6F3] active:scale-[0.98] transition-transform"
           >
             {t.results.checkAnotherButton}
           </button>
@@ -384,55 +384,55 @@ export function ResultsScreen({
         <div
           role="status"
           aria-live="polite"
-          className="rounded-full bg-[#EFEAFC] border-2 border-[#18181B] px-5 py-3 flex items-center justify-center gap-3 text-[19px] font-extrabold text-[#18181B]"
+          className="rounded-full bg-[#E8F0F8] border-2 border-[#1F2933] px-5 py-3 flex items-center justify-center gap-3 text-[19px] font-extrabold text-[#1F2933]"
         >
-          <Loader2 className="w-5 h-5 text-[#8257E5] animate-spin shrink-0" strokeWidth={2.6} />
+          <Loader2 className="w-5 h-5 text-[#24588F] animate-spin shrink-0" strokeWidth={2.6} />
           <span>{t.results.translatingBanner}</span>
         </div>
       )}
 
       {/* 1. Media Preview (if image, audio, phone, or bank) */}
       {submittedInput?.type === 'image' && submittedInput.imageUrl && (
-        <div className="rounded-[24px] bg-[#FFFFFF] border-2 border-[#18181B] p-3 flex justify-center">
+        <div className="rounded-[24px] bg-[#FFFFFF] border-2 border-[#1F2933] p-3 flex justify-center">
           <img
             src={submittedInput.imageUrl}
             alt={submittedInput.fileName || 'Uploaded screenshot'}
-            className="max-h-[180px] w-auto rounded-[16px] border-[1.5px] border-[#18181B] object-contain"
+            className="max-h-[180px] w-auto rounded-[16px] border-[1.5px] border-[#1F2933] object-contain"
           />
         </div>
       )}
 
       {submittedInput?.type === 'image' && !submittedInput.imageUrl && submittedInput.fileName && (
-        <div className="rounded-full bg-[#EFEAFC] border-[1.8px] border-[#18181B] px-5 py-3 flex items-center gap-3">
-          <Camera className="w-6 h-6 text-[#8257E5] shrink-0" strokeWidth={2.3} />
-          <span className="text-[19px] font-bold min-w-0 text-[#18181B] line-clamp-2 break-words">
+        <div className="rounded-full bg-[#E8F0F8] border-[1.8px] border-[#1F2933] px-5 py-3 flex items-center gap-3">
+          <Camera className="w-6 h-6 text-[#24588F] shrink-0" strokeWidth={2.3} />
+          <span className="text-[19px] font-bold min-w-0 text-[#1F2933] line-clamp-2 break-words">
             {t.results.checkingImagePrefix} {submittedInput.fileName}
           </span>
         </div>
       )}
 
       {submittedInput?.type === 'audio' && submittedInput.fileName && (
-        <div className="rounded-full bg-[#EFEAFC] border-[1.8px] border-[#18181B] px-5 py-3 flex items-center gap-3">
-          <FileAudio className="w-6 h-6 text-[#8257E5] shrink-0" strokeWidth={2.3} />
-          <span className="text-[19px] font-bold min-w-0 text-[#18181B] line-clamp-2 break-words">
+        <div className="rounded-full bg-[#E8F0F8] border-[1.8px] border-[#1F2933] px-5 py-3 flex items-center gap-3">
+          <FileAudio className="w-6 h-6 text-[#24588F] shrink-0" strokeWidth={2.3} />
+          <span className="text-[19px] font-bold min-w-0 text-[#1F2933] line-clamp-2 break-words">
             {t.results.checkingAudioPrefix} {submittedInput.fileName}
           </span>
         </div>
       )}
 
       {submittedInput?.type === 'phone' && submittedInput.phoneNumber && (
-        <div className="rounded-full bg-[#EFEAFC] border-[1.8px] border-[#18181B] px-5 py-3 flex items-center gap-3">
-          <Phone className="w-6 h-6 text-[#8257E5] shrink-0" strokeWidth={2.3} />
-          <span className="text-[19px] font-bold min-w-0 text-[#18181B] line-clamp-2 break-words tabular-nums">
+        <div className="rounded-full bg-[#E8F0F8] border-[1.8px] border-[#1F2933] px-5 py-3 flex items-center gap-3">
+          <Phone className="w-6 h-6 text-[#24588F] shrink-0" strokeWidth={2.3} />
+          <span className="text-[19px] font-bold min-w-0 text-[#1F2933] line-clamp-2 break-words tabular-nums">
             {t.results.checkingPhonePrefix} {submittedInput.phoneNumber}
           </span>
         </div>
       )}
 
       {submittedInput?.type === 'bank' && submittedInput.bankAccount && (
-        <div className="rounded-full bg-[#EFEAFC] border-[1.8px] border-[#18181B] px-5 py-3 flex items-center gap-3">
-          <Landmark className="w-6 h-6 text-[#8257E5] shrink-0" strokeWidth={2.3} />
-          <span className="text-[19px] font-bold min-w-0 text-[#18181B] line-clamp-2 break-words tabular-nums">
+        <div className="rounded-full bg-[#E8F0F8] border-[1.8px] border-[#1F2933] px-5 py-3 flex items-center gap-3">
+          <Landmark className="w-6 h-6 text-[#24588F] shrink-0" strokeWidth={2.3} />
+          <span className="text-[19px] font-bold min-w-0 text-[#1F2933] line-clamp-2 break-words tabular-nums">
             {t.results.checkingBankPrefix} {submittedInput.bankAccount}
             {submittedInput.bankName ? ` (${submittedInput.bankName})` : ''}
           </span>
@@ -442,7 +442,7 @@ export function ResultsScreen({
       {/* 2. Stacked Verdict Banner Card */}
       <StackedCard surfaceColor={palette.surfaceBg} wrapperClassName="mb-2">
         <div
-          className="px-6 py-4 border-b-2 border-[#18181B] flex items-center gap-3"
+          className="px-6 py-4 border-b-2 border-[#1F2933] flex items-center gap-3"
           style={{ backgroundColor: palette.bannerBg, color: palette.bannerText }}
         >
           <VerdictIcon className="w-7 h-7 shrink-0" strokeWidth={2.5} />
@@ -452,7 +452,7 @@ export function ResultsScreen({
         </div>
 
         <div className="p-6">
-          <span className="inline-flex items-center min-h-[36px] px-4 py-1 rounded-full bg-[#FFFFFF] border-[1.6px] border-[#18181B] text-[18px] font-bold text-[#18181B]">
+          <span className="inline-flex items-center min-h-[36px] px-4 py-1 rounded-full bg-[#FFFFFF] border-[1.6px] border-[#1F2933] text-[18px] font-bold text-[#1F2933]">
             {result.scam_category}
           </span>
 
@@ -472,7 +472,7 @@ export function ResultsScreen({
 
           {/* Local Device Flag Warning Badge */}
           {localFlag && (
-            <div className="mt-4 rounded-[20px] bg-[#FEF2F2] border-2 border-[#DC2626] p-4">
+            <div className="mt-4 rounded-[20px] bg-[#FEF2F2] border-2 border-[#C62828] p-4">
               <p className="text-[19px] sm:text-[20px] font-extrabold text-[#7F1D1D]">
                 {t.results.localFlagBadgeTitle}
               </p>
@@ -485,7 +485,7 @@ export function ResultsScreen({
                 <button
                   type="button"
                   onClick={handleRemoveLocalFlag}
-                  className="mt-2.5 inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border-[1.6px] border-[#18181B] text-[16px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FAF5F0]"
+                  className="mt-2.5 inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border-[1.6px] border-[#1F2933] text-[16px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#F7F6F3]"
                 >
                   {t.results.removeLocalFlagButton}
                 </button>
@@ -495,17 +495,17 @@ export function ResultsScreen({
 
           {/* Live PenipuMY Database Summary Badge Box (only shown when live database responded) */}
           {result.phone_lookup?.available && (
-            <div className="mt-4 rounded-[20px] bg-[#FFFFFF] border-[1.8px] border-[#18181B] p-4">
-              <p className="text-[18px] font-extrabold text-[#18181B]">
+            <div className="mt-4 rounded-[20px] bg-[#FFFFFF] border-[1.8px] border-[#1F2933] p-4">
+              <p className="text-[18px] font-extrabold text-[#1F2933]">
                 {t.results.dbSummaryTitle}
               </p>
 
               <div className="mt-2.5 flex flex-wrap gap-2">
                 <span
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] text-[18px] font-bold tabular-nums ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#1F2933] text-[18px] font-bold tabular-nums ${
                     result.phone_lookup.police_report_count > 0
                       ? 'bg-[#FEE2E2] text-[#7F1D1D]'
-                      : 'bg-[#FAF5F0] text-[#18181B]'
+                      : 'bg-[#F7F6F3] text-[#1F2933]'
                   }`}
                 >
                   <span>{t.results.dbPoliceReports}</span>
@@ -522,10 +522,10 @@ export function ResultsScreen({
                     result.phone_lookup.unverified_report_count;
                   return (
                     <span
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] text-[18px] font-bold tabular-nums ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#1F2933] text-[18px] font-bold tabular-nums ${
                         communityCount > 0
                           ? 'bg-[#FEF3C7] text-[#78350F]'
-                          : 'bg-[#FAF5F0] text-[#18181B]'
+                          : 'bg-[#F7F6F3] text-[#1F2933]'
                       }`}
                     >
                       <span>{t.results.dbCommunityReports}</span>
@@ -535,7 +535,7 @@ export function ResultsScreen({
                 })()}
 
                 {result.phone_lookup.business_tier === 'compromised' && (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] bg-[#FEE2E2] text-[18px] font-bold text-[#7F1D1D]">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#1F2933] bg-[#FEE2E2] text-[18px] font-bold text-[#7F1D1D]">
                     <span>{t.results.dbCompromisedBadge}</span>
                     {result.phone_lookup.business_name && (
                       <span>({result.phone_lookup.business_name})</span>
@@ -544,7 +544,7 @@ export function ResultsScreen({
                 )}
 
                 {result.phone_lookup.business_tier === 'verified_spoofing' && (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] bg-[#FFFBEB] text-[18px] font-bold text-[#78350F]">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#1F2933] bg-[#FFFBEB] text-[18px] font-bold text-[#78350F]">
                     <span>{t.results.dbSpoofingBadge}</span>
                     {result.phone_lookup.business_name && (
                       <span>({result.phone_lookup.business_name})</span>
@@ -576,17 +576,17 @@ export function ResultsScreen({
 
           {/* Live PenipuMY Bank Database Summary Badge Box */}
           {result.bank_lookup?.available && (
-            <div className="mt-4 rounded-[20px] bg-[#FFFFFF] border-[1.8px] border-[#18181B] p-4">
-              <p className="text-[18px] font-extrabold text-[#18181B]">
+            <div className="mt-4 rounded-[20px] bg-[#FFFFFF] border-[1.8px] border-[#1F2933] p-4">
+              <p className="text-[18px] font-extrabold text-[#1F2933]">
                 {t.results.dbSummaryTitle}
               </p>
 
               <div className="mt-2.5 flex flex-wrap gap-2">
                 <span
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] text-[18px] font-bold tabular-nums ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#1F2933] text-[18px] font-bold tabular-nums ${
                     result.bank_lookup.police_report_count > 0
                       ? 'bg-[#FEE2E2] text-[#7F1D1D]'
-                      : 'bg-[#FAF5F0] text-[#18181B]'
+                      : 'bg-[#F7F6F3] text-[#1F2933]'
                   }`}
                 >
                   <span>{t.results.dbPoliceReports}</span>
@@ -603,10 +603,10 @@ export function ResultsScreen({
                     result.bank_lookup.unverified_report_count;
                   return (
                     <span
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] text-[18px] font-bold tabular-nums ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#1F2933] text-[18px] font-bold tabular-nums ${
                         communityCount > 0
                           ? 'bg-[#FEF3C7] text-[#78350F]'
-                          : 'bg-[#FAF5F0] text-[#18181B]'
+                          : 'bg-[#F7F6F3] text-[#1F2933]'
                       }`}
                     >
                       <span>{t.results.dbCommunityReports}</span>
@@ -616,7 +616,7 @@ export function ResultsScreen({
                 })()}
 
                 {result.bank_lookup.bnm_alert && (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] bg-[#FEE2E2] text-[18px] font-bold text-[#7F1D1D]">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#1F2933] bg-[#FEE2E2] text-[18px] font-bold text-[#7F1D1D]">
                     <span>{t.results.dbBnmAlert}</span>
                     <span>{t.results.dbBnmYes}</span>
                   </span>
@@ -661,10 +661,10 @@ export function ResultsScreen({
           type="button"
           onClick={handleToggleSpeech}
           disabled={isTranslating}
-          className={`w-full min-h-[60px] px-6 py-3 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-3 text-[22px] font-bold cursor-pointer active:scale-[0.99] transition-transform disabled:opacity-60 disabled:cursor-not-allowed ${
+          className={`w-full min-h-[60px] px-6 py-3 rounded-full border-2 border-[#1F2933] flex items-center justify-center gap-3 text-[22px] font-bold cursor-pointer active:scale-[0.99] transition-transform disabled:opacity-60 disabled:cursor-not-allowed ${
             isSpeaking
-              ? 'bg-[#DC2626] text-[#FFFFFF] hover:bg-[#b91c1c]'
-              : 'bg-[#5CE094] text-[#18181B] hover:bg-[#4cd386]'
+              ? 'bg-[#C62828] text-[#FFFFFF] hover:bg-[#A61E1E]'
+              : 'bg-[#24588F] text-[#FFFFFF] hover:bg-[#1B4672]'
           }`}
         >
           {isSpeaking ? (
@@ -703,7 +703,7 @@ export function ResultsScreen({
         }
         if (merged.length === 0) return null;
         return (
-          <section className="rounded-[24px] bg-[#ECFDF3] border-2 border-[#18181B] p-5">
+          <section className="rounded-[24px] bg-[#ECFDF3] border-2 border-[#1F2933] p-5">
             <p className="text-[20px] font-extrabold text-[#14532D] mb-3">
               {t.results.extractedNumberTitle}
             </p>
@@ -713,7 +713,7 @@ export function ResultsScreen({
                   key={num}
                   type="button"
                   onClick={() => onCheckExtractedPhone(num)}
-                  className="min-h-[50px] px-5 py-2.5 rounded-full bg-[#5CE094] border-[1.8px] border-[#18181B] inline-flex items-center gap-2 text-[19px] font-bold text-[#18181B] cursor-pointer hover:bg-[#4cd386] active:scale-[0.98] transition-transform tabular-nums"
+                  className="min-h-[50px] px-5 py-2.5 rounded-full bg-[#24588F] border-[1.8px] border-[#1F2933] inline-flex items-center gap-2 text-[19px] font-bold text-[#FFFFFF] cursor-pointer hover:bg-[#1B4672] active:scale-[0.98] transition-transform tabular-nums"
                 >
                   <span>
                     {t.results.checkExtractedButtonPrefix} {num}
@@ -727,8 +727,8 @@ export function ResultsScreen({
 
       {/* 4. Why This Looks Risky / What We Checked Card */}
       {result.red_flags.length > 0 && (
-        <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6">
-          <h3 className="text-[23px] font-extrabold leading-[31px] text-[#18181B]">
+        <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-6">
+          <h3 className="text-[23px] font-extrabold leading-[31px] text-[#1F2933]">
             {result.verdict === 'SAFE'
               ? t.results.whatCheckedTitle
               : t.results.whyRiskyTitle}
@@ -739,7 +739,7 @@ export function ResultsScreen({
               <li key={idx} className="space-y-2">
                 {flag.quoted_clue && (
                   <div
-                    className={`rounded-[16px] border-[1.6px] border-[#18181B] px-4 py-3 text-[19px] font-bold leading-[27px] break-words ${
+                    className={`rounded-[16px] border-[1.6px] border-[#1F2933] px-4 py-3 text-[19px] font-bold leading-[27px] break-words ${
                       result.verdict === 'SAFE'
                         ? 'bg-[#ECFDF3] text-[#14532D]'
                         : result.verdict === 'WAIT'
@@ -750,10 +750,10 @@ export function ResultsScreen({
                     “{flag.quoted_clue}”
                   </div>
                 )}
-                <p className="flex items-start gap-2.5 text-[20px] leading-[29px] text-[#18181B]">
+                <p className="flex items-start gap-2.5 text-[20px] leading-[29px] text-[#1F2933]">
                   <span
                     aria-hidden="true"
-                    className="mt-2.5 w-2.5 h-2.5 rounded-full bg-[#18181B] shrink-0"
+                    className="mt-2.5 w-2.5 h-2.5 rounded-full bg-[#1F2933] shrink-0"
                   />
                   <span>{flag.plain_explanation}</span>
                 </p>
@@ -764,18 +764,18 @@ export function ResultsScreen({
       )}
 
       {/* 5. How to Check Safely Before Acting Card */}
-      <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6">
-        <h3 className="text-[23px] font-extrabold leading-[31px] text-[#18181B]">
+      <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-6">
+        <h3 className="text-[23px] font-extrabold leading-[31px] text-[#1F2933]">
           {t.results.safeStepsTitle}
         </h3>
 
         <ol className="mt-4 space-y-4">
           {result.safe_check_steps.map((step, idx) => (
             <li key={idx} className="flex items-start gap-3.5">
-              <span className="w-[34px] h-[34px] rounded-full bg-[#5CE094] border-[1.8px] border-[#18181B] flex items-center justify-center text-[19px] font-extrabold text-[#18181B] shrink-0 mt-0.5 tabular-nums">
+              <span className="w-[34px] h-[34px] rounded-full bg-[#24588F] border-[1.8px] border-[#1F2933] flex items-center justify-center text-[19px] font-extrabold text-[#FFFFFF] shrink-0 mt-0.5 tabular-nums">
                 {idx + 1}
               </span>
-              <span className="text-[20px] sm:text-[21px] leading-[30px] text-[#18181B]">
+              <span className="text-[20px] sm:text-[21px] leading-[30px] text-[#1F2933]">
                 {step}
               </span>
             </li>
@@ -783,7 +783,7 @@ export function ResultsScreen({
         </ol>
 
         {isPhoneOrBank && targetValue && (
-          <div className="mt-6 pt-5 border-t-[1.5px] border-[#18181B]/15 space-y-3">
+          <div className="mt-6 pt-5 border-t-[1.5px] border-[#1F2933]/15 space-y-3">
             {!policeCheckMissing && (
               <button
                 type="button"
@@ -793,7 +793,7 @@ export function ResultsScreen({
                     t.results.copiedSemakMuleToast
                   )
                 }
-                className="w-full min-h-[58px] px-5 py-3 rounded-full bg-[#EFEAFC] border-2 border-[#18181B] flex items-center justify-center gap-2 text-[20px] font-bold text-[#18181B] cursor-pointer hover:bg-[#e1d7f9] active:scale-[0.99] transition-transform text-center"
+                className="w-full min-h-[58px] px-5 py-3 rounded-full bg-[#E8F0F8] border-2 border-[#1F2933] flex items-center justify-center gap-2 text-[20px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#D8E5F2] active:scale-[0.99] transition-transform text-center"
               >
                 <span>{t.results.copySemakMuleButton}</span>
               </button>
@@ -807,7 +807,7 @@ export function ResultsScreen({
                   t.results.copiedPenipuMyToast
                 )
               }
-              className="w-full min-h-[58px] px-5 py-3 rounded-full bg-[#FAF5F0] border-2 border-[#18181B] flex items-center justify-center gap-2 text-[20px] font-bold text-[#18181B] cursor-pointer hover:bg-[#f0e8df] active:scale-[0.99] transition-transform text-center"
+              className="w-full min-h-[58px] px-5 py-3 rounded-full bg-[#F7F6F3] border-2 border-[#1F2933] flex items-center justify-center gap-2 text-[20px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#ECEAE4] active:scale-[0.99] transition-transform text-center"
             >
               <span>{t.results.copyPenipuMyButton}</span>
             </button>
@@ -817,17 +817,17 @@ export function ResultsScreen({
                 href="https://www.truecaller.com/scam-checker"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#FFFFFF] border-[1.8px] border-[#18181B] flex items-center justify-center gap-2 text-[19px] font-bold text-[#18181B] hover:bg-[#FAF5F0] active:scale-[0.99] transition-transform text-center"
+                className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#FFFFFF] border-[1.8px] border-[#1F2933] flex items-center justify-center gap-2 text-[19px] font-bold text-[#1F2933] hover:bg-[#F7F6F3] active:scale-[0.99] transition-transform text-center"
               >
                 <span>{t.results.truecallerButton}</span>
-                <ExternalLink className="w-4 h-4 text-[#8257E5] shrink-0" strokeWidth={2.5} />
+                <ExternalLink className="w-4 h-4 text-[#24588F] shrink-0" strokeWidth={2.5} />
               </a>
             )}
           </div>
         )}
 
         {relevantPortals.length > 0 && (
-          <div className="mt-6 pt-5 border-t-[1.5px] border-[#18181B]/15">
+          <div className="mt-6 pt-5 border-t-[1.5px] border-[#1F2933]/15">
             <p className="text-[19px] font-bold text-[#52525B] mb-3">
               {t.results.portalsTitle}
             </p>
@@ -838,10 +838,10 @@ export function ResultsScreen({
                   href={portal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[50px] px-5 py-2.5 rounded-full bg-[#EFEAFC] border-[1.8px] border-[#18181B] inline-flex items-center gap-2 text-[18px] sm:text-[19px] font-bold text-[#18181B] hover:bg-[#e1d7f9] active:scale-[0.98] transition-transform"
+                  className="min-h-[50px] px-5 py-2.5 rounded-full bg-[#E8F0F8] border-[1.8px] border-[#1F2933] inline-flex items-center gap-2 text-[18px] sm:text-[19px] font-bold text-[#1F2933] hover:bg-[#D8E5F2] active:scale-[0.98] transition-transform"
                 >
                   <span>{portal.label}</span>
-                  <ExternalLink className="w-4 h-4 text-[#8257E5] shrink-0" strokeWidth={2.5} />
+                  <ExternalLink className="w-4 h-4 text-[#24588F] shrink-0" strokeWidth={2.5} />
                 </a>
               ))}
             </div>
@@ -853,9 +853,9 @@ export function ResultsScreen({
       <button
         type="button"
         onClick={handleCopySummary}
-        className="w-full min-h-[60px] px-6 py-3.5 rounded-full bg-[#EFEAFC] border-2 border-[#18181B] flex items-center justify-center gap-3 text-[21px] sm:text-[22px] font-bold text-[#18181B] cursor-pointer hover:bg-[#e2d7fa] active:scale-[0.99] transition-transform"
+        className="w-full min-h-[60px] px-6 py-3.5 rounded-full bg-[#E8F0F8] border-2 border-[#1F2933] flex items-center justify-center gap-3 text-[21px] sm:text-[22px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#D8E5F2] active:scale-[0.99] transition-transform"
       >
-        <Clipboard className="w-5 h-5 text-[#8257E5] shrink-0" strokeWidth={2.5} />
+        <Clipboard className="w-5 h-5 text-[#24588F] shrink-0" strokeWidth={2.5} />
         <span>{t.results.copyResultButton}</span>
       </button>
 
@@ -863,7 +863,7 @@ export function ResultsScreen({
       <button
         type="button"
         onClick={handleSendToFamily}
-        className="w-full min-h-[60px] px-6 py-3.5 rounded-full bg-[#8257E5] border-2 border-[#18181B] flex items-center justify-center gap-3 text-[21px] sm:text-[22px] font-bold text-[#FFFFFF] cursor-pointer hover:bg-[#7446dd] active:scale-[0.99] transition-transform"
+        className="w-full min-h-[60px] px-6 py-3.5 rounded-full bg-[#24588F] border-2 border-[#1F2933] flex items-center justify-center gap-3 text-[21px] sm:text-[22px] font-bold text-[#FFFFFF] cursor-pointer hover:bg-[#1B4672] active:scale-[0.99] transition-transform"
       >
         <Share2 className="w-5 h-5 shrink-0" strokeWidth={2.5} />
         <span>{t.results.sendToFamilyButton}</span>
@@ -874,7 +874,7 @@ export function ResultsScreen({
         <button
           type="button"
           onClick={onCheckAnother}
-          className="w-full min-h-[58px] px-6 py-3 rounded-full bg-[#FFFFFF] border-2 border-[#18181B] flex items-center justify-center gap-2.5 text-[21px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FAF5F0] active:scale-[0.99] transition-transform"
+          className="w-full min-h-[58px] px-6 py-3 rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] flex items-center justify-center gap-2.5 text-[21px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#F7F6F3] active:scale-[0.99] transition-transform"
         >
           <RotateCcw className="w-5 h-5 shrink-0" strokeWidth={2.4} />
           <span>{t.results.checkAnotherButton}</span>
@@ -884,7 +884,7 @@ export function ResultsScreen({
           <button
             type="button"
             onClick={onOpenEmergency}
-            className="w-full min-h-[68px] px-6 py-3.5 rounded-full bg-[#FEF2F2] border-[2.2px] border-[#DC2626] flex items-center justify-center gap-3 text-[21px] font-extrabold text-[#DC2626] cursor-pointer hover:bg-[#fee2e2] active:scale-[0.99] transition-transform"
+            className="w-full min-h-[68px] px-6 py-3.5 rounded-full bg-[#FEF2F2] border-[2.2px] border-[#C62828] flex items-center justify-center gap-3 text-[21px] font-extrabold text-[#C62828] cursor-pointer hover:bg-[#fee2e2] active:scale-[0.99] transition-transform"
           >
             <ShieldAlert className="w-6 h-6 shrink-0" strokeWidth={2.5} />
             <span>{t.results.emergencyButton}</span>
@@ -901,13 +901,13 @@ export function ResultsScreen({
                   setFlagReasonInput(t.results.markScamQuickReasons[0]);
                   setIsFlagFormOpen(true);
                 }}
-                className="w-full min-h-[52px] px-5 py-2.5 rounded-full bg-[#FAF5F0] border-[1.8px] border-[#18181B] flex items-center justify-center gap-2 text-[19px] font-bold text-[#18181B] cursor-pointer hover:bg-[#EFEAFC] active:scale-[0.99] transition-transform"
+                className="w-full min-h-[52px] px-5 py-2.5 rounded-full bg-[#F7F6F3] border-[1.8px] border-[#1F2933] flex items-center justify-center gap-2 text-[19px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#E8F0F8] active:scale-[0.99] transition-transform"
               >
                 <span>{t.results.markAsScamButton}</span>
               </button>
             ) : (
-              <div className="rounded-[24px] bg-[#FFFFFF] border-2 border-[#18181B] p-5 space-y-3.5">
-                <p className="text-[20px] font-extrabold text-[#18181B]">
+              <div className="rounded-[24px] bg-[#FFFFFF] border-2 border-[#1F2933] p-5 space-y-3.5">
+                <p className="text-[20px] font-extrabold text-[#1F2933]">
                   {t.results.markScamCardTitle}
                 </p>
 
@@ -917,10 +917,10 @@ export function ResultsScreen({
                       key={preset}
                       type="button"
                       onClick={() => setFlagReasonInput(preset)}
-                      className={`min-h-[42px] px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] text-[17px] font-bold cursor-pointer transition-colors ${
+                      className={`min-h-[42px] px-3.5 py-1.5 rounded-full border-[1.6px] border-[#1F2933] text-[17px] font-bold cursor-pointer transition-colors ${
                         flagReasonInput === preset
-                          ? 'bg-[#8257E5] text-[#FFFFFF]'
-                          : 'bg-[#EFEAFC] text-[#18181B] hover:bg-[#e1d7f9]'
+                          ? 'bg-[#24588F] text-[#FFFFFF]'
+                          : 'bg-[#E8F0F8] text-[#1F2933] hover:bg-[#D8E5F2]'
                       }`}
                     >
                       {preset}
@@ -933,21 +933,21 @@ export function ResultsScreen({
                   value={flagReasonInput}
                   onChange={(e) => setFlagReasonInput(e.target.value)}
                   placeholder={t.results.markScamReasonPlaceholder}
-                  className="w-full min-h-[52px] px-4 py-2.5 rounded-full bg-[#FAF5F0] border-[1.8px] border-[#18181B] text-[19px] text-[#18181B] placeholder:text-[#52525B]"
+                  className="w-full min-h-[52px] px-4 py-2.5 rounded-full bg-[#F7F6F3] border-[1.8px] border-[#1F2933] text-[19px] text-[#1F2933] placeholder:text-[#52525B]"
                 />
 
                 <div className="flex flex-wrap gap-2.5">
                   <button
                     type="button"
                     onClick={handleSaveLocalFlag}
-                    className="flex-1 min-w-[180px] min-h-[52px] px-5 py-2.5 rounded-full bg-[#5CE094] border-2 border-[#18181B] text-[19px] font-extrabold text-[#18181B] cursor-pointer hover:bg-[#4cd386] active:scale-[0.98] transition-transform"
+                    className="flex-1 min-w-[180px] min-h-[52px] px-5 py-2.5 rounded-full bg-[#24588F] border-2 border-[#1F2933] text-[19px] font-extrabold text-[#FFFFFF] cursor-pointer hover:bg-[#1B4672] active:scale-[0.98] transition-transform"
                   >
                     {t.results.markScamSaveButton}
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsFlagFormOpen(false)}
-                    className="min-h-[52px] px-5 py-2.5 rounded-full bg-[#FFFFFF] border-[1.8px] border-[#18181B] text-[19px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FAF5F0]"
+                    className="min-h-[52px] px-5 py-2.5 rounded-full bg-[#FFFFFF] border-[1.8px] border-[#1F2933] text-[19px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#F7F6F3]"
                   >
                     {t.results.markScamCancelButton}
                   </button>

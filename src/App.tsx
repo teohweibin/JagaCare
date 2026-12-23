@@ -587,7 +587,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-[#18181B] relative">
+    <div className="min-h-screen bg-transparent text-[#1F2933] relative">
       <BackgroundShapes />
 
       <div className="relative z-10 mx-auto max-w-[680px] px-4 pb-[136px]">
@@ -733,7 +733,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[124px] left-1/2 -translate-x-1/2 z-50 w-[calc(100%-44px)] max-w-[540px] rounded-full bg-[#5CE094] border-2 border-[#18181B] px-5 py-3.5 flex items-center gap-3 text-[19px] font-bold text-[#18181B]"
+          className="fixed bottom-[124px] left-1/2 -translate-x-1/2 z-50 w-[calc(100%-44px)] max-w-[540px] rounded-full bg-[#24588F] border-2 border-[#1F2933] px-5 py-3.5 flex items-center gap-3 text-[19px] font-bold text-[#FFFFFF]"
         >
           <CheckCircle2 className="w-6 h-6 shrink-0" strokeWidth={2.5} />
           <span>{toastMessage}</span>

@@ -14,9 +14,9 @@ interface MeScreenProps {
 }
 
 const HISTORY_BADGE_STYLE: Record<Verdict, { bg: string; text: string }> = {
-  STOP: { bg: '#DC2626', text: '#FFFFFF' },
-  WAIT: { bg: '#D97706', text: '#FFFFFF' },
-  SAFE: { bg: '#5CE094', text: '#18181B' },
+  STOP: { bg: '#C62828', text: '#FFFFFF' },
+  WAIT: { bg: '#B45309', text: '#FFFFFF' },
+  SAFE: { bg: '#15803D', text: '#FFFFFF' },
 };
 
 function formatCheckTime(timestamp: number, language: Language): string {
@@ -46,32 +46,32 @@ export function MeScreen({
   const l = LAYOUT_COPY[language];
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="text-[27px] font-extrabold leading-[35px] text-[#18181B]">{l.meTitle}</h2>
+      <h2 className="text-[27px] font-extrabold leading-[35px] text-[#1F2933]">{l.meTitle}</h2>
 
-      <section className="rounded-[26px] bg-[#EFEAFC] border-2 border-[#18181B] p-5">
-        <h3 className="flex items-center gap-2.5 text-[22px] font-extrabold leading-[30px] text-[#18181B]">
-          <Users aria-hidden="true" className="w-7 h-7 text-[#6D3FD6] shrink-0" strokeWidth={2.3} />
+      <section className="rounded-[26px] bg-[#E8F0F8] border-2 border-[#1F2933] p-5">
+        <h3 className="flex items-center gap-2.5 text-[22px] font-extrabold leading-[30px] text-[#1F2933]">
+          <Users aria-hidden="true" className="w-7 h-7 text-[#24588F] shrink-0" strokeWidth={2.3} />
           {l.familyTitle}
         </h3>
         {familyContact ? (
-          <p className="mt-2 text-[24px] font-extrabold leading-[33px] text-[#18181B] break-words">
+          <p className="mt-2 text-[24px] font-extrabold leading-[33px] text-[#1F2933] break-words">
             {familyContact.name}
             <span className="block text-[21px] font-semibold tabular-nums">{familyContact.phone}</span>
           </p>
         ) : (
-          <p className="mt-2 text-[20px] leading-[29px] text-[#18181B]">{l.familyEmpty}</p>
+          <p className="mt-2 text-[20px] leading-[29px] text-[#1F2933]">{l.familyEmpty}</p>
         )}
         <button
           type="button"
           onClick={onOpenFamilyModal}
-          className="mt-4 w-full min-h-[58px] px-6 py-3 rounded-full bg-[#8257E5] border-2 border-[#18181B] text-[21px] font-extrabold text-[#FFFFFF] cursor-pointer hover:bg-[#7446dd] active:scale-[0.99] transition-transform"
+          className="mt-4 w-full min-h-[58px] px-6 py-3 rounded-full bg-[#24588F] border-2 border-[#1F2933] text-[21px] font-extrabold text-[#FFFFFF] cursor-pointer hover:bg-[#1B4672] active:scale-[0.99] transition-transform"
         >
           {familyContact ? l.familyChange : l.familyAdd}
         </button>
       </section>
 
-      <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-5">
-        <h3 className="text-[22px] font-extrabold leading-[30px] text-[#18181B]">{l.language}</h3>
+      <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-5">
+        <h3 className="text-[22px] font-extrabold leading-[30px] text-[#1F2933]">{l.language}</h3>
         <div className="mt-3 space-y-2.5">
           {LANGUAGE_OPTIONS.map(({ code, label }) => (
             <button
@@ -79,8 +79,8 @@ export function MeScreen({
               type="button"
               onClick={() => onSelectLanguage(code)}
               aria-pressed={language === code}
-              className={`w-full min-h-[54px] px-5 rounded-full border-2 border-[#18181B] flex items-center justify-between text-[21px] font-bold cursor-pointer ${
-                language === code ? 'bg-[#8257E5] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
+              className={`w-full min-h-[54px] px-5 rounded-full border-2 border-[#1F2933] flex items-center justify-between text-[21px] font-bold cursor-pointer ${
+                language === code ? 'bg-[#24588F] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#1F2933] hover:bg-[#E8F0F8]'
               }`}
             >
               {label}
@@ -93,16 +93,16 @@ export function MeScreen({
       {/* Recent checks (last 5) */}
       <section
         aria-labelledby="recent-checks-heading"
-        className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6"
+        className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="w-10 h-10 rounded-full bg-[#EFEAFC] border-[1.8px] border-[#18181B] flex items-center justify-center shrink-0">
-              <History className="w-5 h-5 text-[#8257E5]" strokeWidth={2.4} />
+            <span className="w-10 h-10 rounded-full bg-[#E8F0F8] border-[1.8px] border-[#1F2933] flex items-center justify-center shrink-0">
+              <History className="w-5 h-5 text-[#24588F]" strokeWidth={2.4} />
             </span>
             <h2
               id="recent-checks-heading"
-              className="text-[22px] font-extrabold leading-[31px] text-[#18181B]"
+              className="text-[22px] font-extrabold leading-[31px] text-[#1F2933]"
             >
               {t.home.recentChecksTitle}
             </h2>
@@ -112,7 +112,7 @@ export function MeScreen({
             <button
               type="button"
               onClick={onClearHistory}
-              className="min-h-[44px] px-4 py-1.5 rounded-full bg-[#FAF5F0] border-[1.8px] border-[#18181B] inline-flex items-center gap-1.5 text-[18px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FEF2F2] active:scale-[0.98] transition-transform"
+              className="min-h-[44px] px-4 py-1.5 rounded-full bg-[#F7F6F3] border-[1.8px] border-[#1F2933] inline-flex items-center gap-1.5 text-[18px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#FEF2F2] active:scale-[0.98] transition-transform"
             >
               <Trash2 className="w-4 h-4 shrink-0" strokeWidth={2.3} />
               <span>{t.home.recentChecksClear}</span>
@@ -140,12 +140,12 @@ export function MeScreen({
                   <button
                     type="button"
                     onClick={() => onSelectHistory(entry)}
-                    className="w-full min-h-[76px] rounded-[20px] border-[1.8px] border-[#18181B] bg-[#FAF5F0] hover:bg-[#EFEAFC] p-4 flex items-center justify-between gap-3 text-left cursor-pointer active:scale-[0.99] transition-transform"
+                    className="w-full min-h-[76px] rounded-[20px] border-[1.8px] border-[#1F2933] bg-[#F7F6F3] hover:bg-[#E8F0F8] p-4 flex items-center justify-between gap-3 text-left cursor-pointer active:scale-[0.99] transition-transform"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border-[1.5px] border-[#18181B] text-[16px] font-extrabold shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border-[1.5px] border-[#1F2933] text-[16px] font-extrabold shrink-0"
                           style={{ backgroundColor: badge.bg, color: badge.text }}
                         >
                           <VerdictIcon className="w-3.5 h-3.5 shrink-0" strokeWidth={2.6} />
@@ -158,7 +158,7 @@ export function MeScreen({
                         </span>
                       </div>
 
-                      <p className="mt-1.5 text-[20px] sm:text-[21px] font-extrabold leading-[28px] text-[#18181B] line-clamp-2">
+                      <p className="mt-1.5 text-[20px] sm:text-[21px] font-extrabold leading-[28px] text-[#1F2933] line-clamp-2">
                         {entry.result.headline}
                       </p>
 
@@ -168,7 +168,7 @@ export function MeScreen({
                     </div>
 
                     <ChevronRight
-                      className="w-6 h-6 text-[#18181B] shrink-0"
+                      className="w-6 h-6 text-[#1F2933] shrink-0"
                       strokeWidth={2.5}
                     />
                   </button>

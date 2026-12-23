@@ -38,10 +38,10 @@ export function Header({ screen, language, onBack, onSelectLanguage, onOpenFamil
     <button
       type="button"
       onClick={onClick}
-      className="min-w-[52px] flex flex-col items-center gap-0.5 text-[15px] font-bold leading-[19px] text-[#18181B] whitespace-nowrap cursor-pointer active:scale-[0.97] transition-transform"
+      className="min-w-[52px] flex flex-col items-center gap-0.5 text-[15px] font-bold leading-[19px] text-[#1F2933] whitespace-nowrap cursor-pointer active:scale-[0.97] transition-transform"
       {...extra}
     >
-      <span className="w-[46px] h-[46px] rounded-full bg-[#FFFFFF] border-2 border-[#18181B] flex items-center justify-center">
+      <span className="w-[46px] h-[46px] rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] flex items-center justify-center">
         <Icon aria-hidden="true" className="w-6 h-6" strokeWidth={2.3} />
       </span>
       {label}
@@ -52,19 +52,19 @@ export function Header({ screen, language, onBack, onSelectLanguage, onOpenFamil
     <header className="relative z-30 w-full pt-3 pb-3 flex items-start justify-between gap-2">
       {screen === 'home' ? (
         <div className="flex items-center gap-2 min-w-0 min-h-[46px]">
-          <span className="w-[42px] h-[42px] rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0">
-            <ShieldCheck aria-hidden="true" className="w-6 h-6 text-[#18181B]" strokeWidth={2.2} />
+          <span className="w-[42px] h-[42px] rounded-full bg-[#24588F] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
+            <ShieldCheck aria-hidden="true" className="w-6 h-6 text-[#FFFFFF]" strokeWidth={2.2} />
           </span>
-          <h1 className="text-[21px] sm:text-[26px] font-extrabold tracking-tight text-[#18181B]">JagaCare</h1>
+          <h1 className="text-[21px] sm:text-[26px] font-extrabold tracking-tight text-[#1F2933]">JagaCare</h1>
         </div>
       ) : (
         <button
           type="button"
           onClick={onBack}
-          className="flex items-center gap-2 min-h-[48px] text-[21px] font-bold text-[#18181B] cursor-pointer active:scale-[0.98] transition-transform"
+          className="flex items-center gap-2 min-h-[48px] text-[21px] font-bold text-[#1F2933] cursor-pointer active:scale-[0.98] transition-transform"
         >
-          <span className="w-[46px] h-[46px] rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0">
-            <ArrowLeft aria-hidden="true" className="w-6 h-6" strokeWidth={2.5} />
+          <span className="w-[46px] h-[46px] rounded-full bg-[#24588F] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
+            <ArrowLeft aria-hidden="true" className="w-6 h-6 text-[#FFFFFF]" strokeWidth={2.5} />
           </span>
           {l.back}
         </button>
@@ -81,7 +81,7 @@ export function Header({ screen, language, onBack, onSelectLanguage, onOpenFamil
             <div
               role="group"
               aria-label={l.language}
-              className="absolute right-[-56px] top-[74px] w-[230px] rounded-[24px] bg-[#FFFFFF] border-2 border-[#18181B] p-2.5 space-y-2 shadow-[0_8px_24px_rgba(24,24,27,0.25)]"
+              className="absolute right-[-56px] top-[74px] w-[230px] rounded-[24px] bg-[#FFFFFF] border-2 border-[#1F2933] p-2.5 space-y-2 shadow-[0_8px_24px_rgba(24,24,27,0.25)]"
             >
               {LANGUAGE_OPTIONS.map(({ code, label }) => (
                 <button
@@ -92,8 +92,8 @@ export function Header({ screen, language, onBack, onSelectLanguage, onOpenFamil
                     onSelectLanguage(code);
                     setIsMenuOpen(false);
                   }}
-                  className={`w-full min-h-[54px] px-4 rounded-full border-2 border-[#18181B] flex items-center justify-between text-[20px] font-bold cursor-pointer ${
-                    language === code ? 'bg-[#8257E5] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
+                  className={`w-full min-h-[54px] px-4 rounded-full border-2 border-[#1F2933] flex items-center justify-between text-[20px] font-bold cursor-pointer ${
+                    language === code ? 'bg-[#24588F] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#1F2933] hover:bg-[#E8F0F8]'
                   }`}
                 >
                   {label}
