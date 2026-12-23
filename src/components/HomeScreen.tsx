@@ -27,9 +27,9 @@ function Tile({ icon: Icon, label, onClick }: {
     <button
       type="button"
       onClick={onClick}
-      className="min-h-[clamp(118px,16.5svh,160px)] rounded-[22px] bg-[#E8F0F8] border-2 border-[#1F2933] px-1.5 py-2.5 flex flex-col items-center justify-center gap-2 text-center cursor-pointer active:scale-[0.98] transition-transform"
+      className="min-h-[clamp(118px,16.5svh,160px)] rounded-[22px] bg-[#E8F0F8] border-2 border-[#1F2933] px-1.5 py-2.5 [@media(max-height:760px)]:min-h-[104px] [@media(max-height:760px)]:py-1.5 flex flex-col items-center justify-center gap-2 [@media(max-height:760px)]:gap-1 text-center cursor-pointer active:scale-[0.98] transition-transform"
     >
-      <span className="w-[48px] h-[48px] rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
+      <span className="w-[48px] h-[48px] [@media(max-height:760px)]:w-10 [@media(max-height:760px)]:h-10 rounded-full bg-[#FFFFFF] border-2 border-[#1F2933] flex items-center justify-center shrink-0">
         <Icon aria-hidden="true" className="w-7 h-7 text-[#24588F]" strokeWidth={2.3} />
       </span>
       <span className="text-[20px] [:lang(zh)_&]:text-[22px] font-extrabold leading-[25px] text-[#1F2933] text-balance">{label}</span>
@@ -59,6 +59,7 @@ export function HomeScreen({ language, onUploadImage, onOpenCheck, onOpenEmergen
         className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-3"
       >
         <h2 id="tiles-heading" className="sr-only">{l.tilesLabel}</h2>
+        <p className="mb-2 text-[20px] font-bold leading-[26px] text-[#1F2933] text-center text-balance">{l.scope}</p>
         <input
           ref={imageInputRef}
           type="file"

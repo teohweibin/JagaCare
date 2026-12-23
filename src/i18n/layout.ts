@@ -1,14 +1,14 @@
 import type { Language } from '../types';
 
 export interface ScamAlert {
-  id: 'police' | 'family' | 'apk' | 'invest';
+  id: 'police' | 'family' | 'job' | 'apk' | 'invest';
   title: string;
   advice: string;
 }
 
 /** A photo on the home page with big words over it. Photo: public/posters/<id>.webp */
 export interface Poster {
-  id: 'rescue' | ScamAlert['id'];
+  id: 'rescue' | Exclude<ScamAlert['id'], 'job'>;
   title: string;
   text: string;
 }
@@ -20,6 +20,8 @@ interface LayoutCopy {
   languageShort: string;
   family: string;
   tilesLabel: string;
+  /** Which kinds of scam can be checked, shown above the four tiles. */
+  scope: string;
   tilePhoto: string;
   tileMessage: string;
   tilePhone: string;
@@ -51,7 +53,7 @@ export const LANGUAGE_OPTIONS: Array<{ code: Language; label: string }> = [
 ];
 
 // Raise this when alertItems change, so the bell shows its red dot again.
-export const ALERTS_VERSION = '2026-12';
+export const ALERTS_VERSION = '2026-12-job';
 
 export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
   en: {
@@ -61,6 +63,7 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
     languageShort: 'EN',
     family: 'Family',
     tilesLabel: 'What do you want to check?',
+    scope: 'Fake job, love, police or investment? Check it here.',
     tilePhoto: 'Photo or screenshot',
     tileMessage: 'Check message',
     tilePhone: 'Check phone number',
@@ -78,10 +81,11 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
     familyAdd: 'Add family member',
     familyChange: 'Change',
     alertsTitle: 'Scams to watch for',
-    alertsText: 'Four common tricks, and what to do.',
+    alertsText: 'Five common tricks, and what to do.',
     alertItems: [
       { id: 'police', title: '“Police” or “bank” calls you', advice: 'They say you are in trouble and must move your money. Hang up. Real police never ask for this.' },
       { id: 'family', title: '“Mum, this is my new number”', advice: 'Call your child on the old number before you send any money.' },
+      { id: 'job', title: '“Easy job, high pay”', advice: 'Do not pay to get a job. Do not send photos of your IC to a stranger. Ask your family first.' },
       { id: 'apk', title: 'A file ending in .apk', advice: 'Wedding cards, parcels or bills sent as .apk can take over your phone. Do not open them.' },
       { id: 'invest', title: '“Guaranteed” fast profit', advice: 'No real investment can promise this. Do not pay to join.' },
     ],
@@ -102,11 +106,12 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
     languageShort: 'BM',
     family: 'Keluarga',
     tilesLabel: 'Apa yang anda mahu semak?',
+    scope: 'Kerja, cinta, polis, pelaburan palsu? Semak di sini.',
     tilePhoto: 'Gambar atau skrin',
     tileMessage: 'Semak mesej',
     tilePhone: 'Semak no. telefon',
     tileBank: 'Semak akaun bank',
-    photoNote: 'Gambar dibaca oleh AI Google. Tutup nombor kad dan kata laluan dahulu.',
+    photoNote: 'AI Google membaca gambar. Tutup nombor kad dan kata laluan.',
     rescue: 'Panduan Penyelamatan Tenang',
     navLabel: 'Menu utama',
     me: 'Saya',
@@ -119,10 +124,11 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
     familyAdd: 'Tambah ahli keluarga',
     familyChange: 'Tukar',
     alertsTitle: 'Awas penipuan ini',
-    alertsText: 'Empat helah biasa, dan apa yang perlu dibuat.',
+    alertsText: 'Lima helah biasa, dan apa yang perlu dibuat.',
     alertItems: [
       { id: 'police', title: '“Polis” atau “bank” menelefon', advice: 'Mereka kata anda ada masalah dan mesti pindahkan wang. Letak telefon. Polis sebenar tidak pernah minta begini.' },
       { id: 'family', title: '“Mak, ini nombor baru saya”', advice: 'Telefon anak anda di nombor lama sebelum hantar wang.' },
+      { id: 'job', title: '“Kerja mudah, gaji tinggi”', advice: 'Jangan bayar untuk dapat kerja. Jangan hantar gambar IC kepada orang tidak dikenali. Tanya keluarga dahulu.' },
       { id: 'apk', title: 'Fail yang berakhir dengan .apk', advice: 'Kad kahwin, bungkusan atau bil dalam bentuk .apk boleh mengawal telefon anda. Jangan buka.' },
       { id: 'invest', title: 'Untung cepat yang “dijamin”', advice: 'Tiada pelaburan sebenar boleh menjanjikannya. Jangan bayar untuk sertai.' },
     ],
@@ -143,6 +149,7 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
     languageShort: '中文',
     family: '家人',
     tilesLabel: '您想查什么？',
+    scope: '假工作、假爱情、假警察、假投资，都可以在这里查。',
     tilePhoto: '上传照片截图',
     tileMessage: '检查消息',
     tilePhone: '查电话号码',
@@ -160,10 +167,11 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
     familyAdd: '添加家人',
     familyChange: '更改',
     alertsTitle: '小心这些骗局',
-    alertsText: '四种常见骗术，以及该怎么做。',
+    alertsText: '五种常见骗术，以及该怎么做。',
     alertItems: [
       { id: 'police', title: '“警察”或“银行”打电话来', advice: '对方说您惹上麻烦，要您转走存款。请挂断电话，真正的警察绝不会这样要求。' },
       { id: 'family', title: '“妈，这是我的新号码”', advice: '转钱之前，先打孩子原来的号码。' },
+      { id: 'job', title: '“工作轻松，薪水很高”', advice: '找工作不用先付钱。不要把身份证照片发给陌生人。先问问家人。' },
       { id: 'apk', title: '以 .apk 结尾的文件', advice: '用 .apk 发来的喜帖、包裹单或账单，可能会控制您的手机。不要打开。' },
       { id: 'invest', title: '“保证”快速赚钱', advice: '真正的投资不可能这样保证。不要付钱加入。' },
     ],

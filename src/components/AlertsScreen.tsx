@@ -1,4 +1,4 @@
-import { FileWarning, PhoneCall, TrendingUp, Users } from 'lucide-react';
+import { BriefcaseBusiness, FileWarning, PhoneCall, TrendingUp, Users } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { Language } from '../types';
 import { LAYOUT_COPY } from '../i18n/layout';
@@ -9,6 +9,7 @@ import { getPracticeScores } from '../utils/practiceScores';
 const ICONS: Record<ScamAlert['id'], LucideIcon> = {
   police: PhoneCall,
   family: Users,
+  job: BriefcaseBusiness,
   apk: FileWarning,
   invest: TrendingUp,
 };
