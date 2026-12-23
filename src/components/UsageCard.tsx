@@ -4,6 +4,7 @@ import type { Language } from '../types';
 import { USAGE_COPY } from '../i18n/usage';
 import { TRANSLATIONS } from '../i18n/translations';
 import { getPracticeScores } from '../utils/practiceScores';
+import { getSessionDay } from '../utils/session';
 import { getUsageCounts, resetUsageCounts } from '../utils/usageCounts';
 import type { ScamTrendKey } from '../utils/scamTrends';
 
@@ -31,6 +32,7 @@ export function UsageCard({ language }: { language: Language }) {
     [t.rescueOpens, String(counts.rescueOpens)],
     [t.firstScore, score(scores[0])],
     [t.lastScore, score(scores.length > 1 ? scores[scores.length - 1] : undefined)],
+    ...(getSessionDay() ? [[t.sessionChecks, String(counts.sessionChecks)] as [string, string]] : []),
   ];
   const typeRows = types.map(([key, n]): [string, string] => [typeLabels[key], String(n)]);
   const message = [`JagaCare: ${t.title}`, ...[...rows, ...typeRows].map(([label, value]) => `${label}: ${value}`)].join('\n');

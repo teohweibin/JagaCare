@@ -2,14 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, ShieldAlert, X } from 'lucide-react';
 import type { Language } from '../types';
 import { PRACTICE_COPY, PRACTICE_SETS } from '../i18n/practice';
-import { countUse } from '../utils/usageCounts';
+import { SESSION_COPY } from '../i18n/session';
+import { countUse, startSession } from '../utils/usageCounts';
 import { getPracticeScores, savePracticeScore } from '../utils/practiceScores';
 
 const BIG_BUTTON =
   'w-full min-h-[64px] px-6 py-3 rounded-full border-2 border-[#1F2933] flex items-center justify-center gap-3 text-[22px] font-extrabold leading-[29px] text-center cursor-pointer active:scale-[0.99] transition-transform';
 
 /** "Spot the Scam": five practice messages, then the senior passes their own advice to family. */
-export function PracticeScreen({ language }: { language: Language }) {
+export function PracticeScreen({ language, onSessionDone }: {
+  language: Language;
+  /** Set only at a community session: the score goes to the helper, then the app opens. */
+  onSessionDone?: () => void;
+}) {
   const t = PRACTICE_COPY[language];
   const [pastScores, setPastScores] = useState(getPracticeScores);
   const [index, setIndex] = useState(0);
@@ -26,6 +31,39 @@ export function PracticeScreen({ language }: { language: Language }) {
     window.scrollTo({ top: 0 });
     headingRef.current?.focus({ preventScroll: true });
   }, [index]);
+
+  if (finished && onSessionDone) {
+    const s = SESSION_COPY[language];
+    const locale = language === 'zh' ? 'zh-CN' : language === 'ms' ? 'ms-MY' : 'en-MY';
+    const day = new Date().toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+    return (
+      <div className="flex flex-col gap-5">
+        <section className="rounded-[26px] bg-[#ECFDF3] border-2 border-[#1F2933] p-6 text-center">
+          <h2 ref={headingRef} tabIndex={-1} className="text-[28px] font-extrabold leading-[36px] text-[#14532D] outline-none">
+            {t.resultTitle}
+          </h2>
+          <p className="mt-2 text-[48px] font-extrabold leading-[56px] text-[#1F2933] tabular-nums">
+            {score}/{total}
+          </p>
+        </section>
+        <section className="rounded-[26px] bg-[#E8F0F8] border-2 border-[#1F2933] p-6">
+          <h3 className="text-[24px] font-extrabold leading-[32px] text-[#1F2933]">{s.sendTitle}</h3>
+          <p className="mt-2 text-[20px] leading-[29px] text-[#1F2933]">{s.sendText}</p>
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(s.message(score, total, day))}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${BIG_BUTTON} mt-4 bg-[#24588F] text-[#FFFFFF] hover:bg-[#1B4672]`}
+          >
+            {s.send}
+          </a>
+        </section>
+        <button type="button" onClick={onSessionDone} className={`${BIG_BUTTON} bg-[#FFFFFF] text-[#1F2933] hover:bg-[#F7F6F3]`}>
+          {s.open}
+        </button>
+      </div>
+    );
+  }
 
   if (finished) {
     const text = advice ?? t.adviceStart;
@@ -99,7 +137,10 @@ export function PracticeScreen({ language }: { language: Language }) {
   const correct = answered && answers[index] === question.isScam;
 
   const handleNext = () => {
-    if (index === total - 1) savePracticeScore(score);
+    if (index === total - 1) {
+      savePracticeScore(score);
+      if (onSessionDone) startSession();
+    }
     setIndex(index + 1);
   };
 

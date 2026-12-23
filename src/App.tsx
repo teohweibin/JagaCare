@@ -11,7 +11,9 @@ import type {
 } from './types';
 import { TRANSLATIONS } from './i18n/translations';
 import { ALERTS_VERSION } from './i18n/layout';
-import { countCheck, countUse } from './utils/usageCounts';
+import { countCheck, countUse, startSession } from './utils/usageCounts';
+import { getSessionDay, isSessionLink, needsFirstQuiz } from './utils/session';
+import { SessionScreen } from './components/SessionScreen';
 import {
   buildHijackWarningUrl,
   buildWhatsAppShareUrl,
@@ -167,6 +169,14 @@ export default function App() {
   const [history, setHistory] = useState<HistoryEntry[]>(getInitialHistory);
   // This public demo always starts each fresh page visit with its guide.
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(true);
+
+  // Community sessions only: the first quiz comes before the rest of the app.
+  const [isSessionStarting, setIsSessionStarting] = useState(needsFirstQuiz);
+
+  // This phone did its first quiz earlier, so only mark today as the session day.
+  useEffect(() => {
+    if (isSessionLink() && !getSessionDay() && !needsFirstQuiz()) startSession();
+  }, []);
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const translateAbortRef = useRef<AbortController | null>(null);
@@ -599,6 +609,22 @@ export default function App() {
       showToast(t.familyModal.savedToast);
     }
   };
+
+  if (isSessionStarting) {
+    return (
+      <div className="min-h-screen text-[#1F2933] mx-auto max-w-[680px] px-4 pt-6 pb-10">
+        <SessionScreen
+          language={language}
+          onSelectLanguage={handleSelectLanguage}
+          onDone={() => {
+            startSession();
+            setIsSessionStarting(false);
+            window.scrollTo({ top: 0 });
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-transparent text-[#1F2933] relative">

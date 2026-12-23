@@ -9,6 +9,7 @@ export interface UsageCopy {
   familyShares: string;
   adviceShares: string;
   rescueOpens: string;
+  sessionChecks: string;
   firstScore: string;
   lastScore: string;
   notYet: string;
@@ -30,6 +31,7 @@ export const USAGE_COPY: Record<Language, UsageCopy> = {
     familyShares: 'Sent to family',
     adviceShares: 'Advice sent',
     rescueOpens: 'Rescue guide opened',
+    sessionChecks: 'Checks on session day (practice)',
     firstScore: 'First practice score',
     lastScore: 'Latest practice score',
     notYet: 'Not yet',
@@ -49,6 +51,7 @@ export const USAGE_COPY: Record<Language, UsageCopy> = {
     familyShares: 'Dihantar kepada keluarga',
     adviceShares: 'Nasihat dihantar',
     rescueOpens: 'Panduan penyelamatan dibuka',
+    sessionChecks: 'Semakan pada hari sesi (latihan)',
     firstScore: 'Markah latihan pertama',
     lastScore: 'Markah latihan terkini',
     notYet: 'Belum ada',
@@ -68,6 +71,7 @@ export const USAGE_COPY: Record<Language, UsageCopy> = {
     familyShares: '发给家人',
     adviceShares: '发送忠告',
     rescueOpens: '打开急救指南',
+    sessionChecks: '活动当天的检查（练习）',
     firstScore: '第一次练习分数',
     lastScore: '最近一次练习分数',
     notYet: '还没有',
