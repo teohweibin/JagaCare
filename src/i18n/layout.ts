@@ -42,8 +42,6 @@ interface LayoutCopy {
   posters: Poster[];
   posterPrevious: string;
   posterNext: string;
-  posterPause: string;
-  posterPlay: string;
 }
 
 export const LANGUAGE_OPTIONS: Array<{ code: Language; label: string }> = [
@@ -96,8 +94,6 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
     ],
     posterPrevious: 'Previous poster',
     posterNext: 'Next poster',
-    posterPause: 'Pause',
-    posterPlay: 'Play',
   },
   ms: {
     back: 'Kembali',
@@ -139,8 +135,6 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
     ],
     posterPrevious: 'Poster sebelumnya',
     posterNext: 'Poster seterusnya',
-    posterPause: 'Jeda',
-    posterPlay: 'Main',
   },
   zh: {
     back: '返回',
@@ -182,7 +176,5 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
     ],
     posterPrevious: '上一张',
     posterNext: '下一张',
-    posterPause: '暂停',
-    posterPlay: '播放',
   },
 };

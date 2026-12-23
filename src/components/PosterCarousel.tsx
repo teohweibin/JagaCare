@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Language } from '../types';
 import { LAYOUT_COPY } from '../i18n/layout';
 import type { Poster } from '../i18n/layout';
@@ -92,14 +92,6 @@ export function PosterCarousel({ language, onOpenAlerts, onOpenEmergency }: {
             <span key={id} className={`h-3 rounded-full border-2 border-[#18181B] ${i === index ? 'w-7 bg-[#8257E5]' : 'w-3 bg-[#FFFFFF]'}`} />
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => setPlaying(!playing)}
-          className={`${control} px-3 gap-1.5 text-[18px] font-bold`}
-        >
-          {playing ? <Pause aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} /> : <Play aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />}
-          {playing ? l.posterPause : l.posterPlay}
-        </button>
         <button type="button" onClick={() => step(1)} aria-label={l.posterNext} className={control}>
           <ChevronRight aria-hidden="true" className="w-7 h-7" strokeWidth={2.6} />
         </button>
