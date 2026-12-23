@@ -28,3 +28,20 @@
     outline-offset: 2px;
   }
 }
+
+/* Guide pictures: a slow tap/press so it is clear where to touch. */
+@media (prefers-reduced-motion: no-preference) {
+  .guide-tap { animation: guide-tap 1.6s ease-in-out infinite; }
+  .guide-press-left { animation: guide-press-left 1.6s ease-in-out infinite; }
+  .guide-press-right { animation: guide-press-right 1.6s ease-in-out infinite; }
+}
+
+@keyframes guide-tap {
+  50% { transform: translateY(-10px); }
+}
+@keyframes guide-press-left {
+  50% { transform: translateX(-6px); }
+}
+@keyframes guide-press-right {
+  50% { transform: translateX(6px); }
+}

@@ -3,18 +3,22 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  MessageCircle,
-  Search,
-  Send,
   ShieldCheck,
   Square,
-  Users,
 } from 'lucide-react';
 import type { Language, TrustedFamilyContact } from '../types';
 import { TRANSLATIONS } from '../i18n/translations';
 import { configureUtteranceVoice, countDigits } from '../utils/formatters';
 import { BackgroundShapes } from './BackgroundShapes';
 import { StackedCard } from './StackedCard';
+import {
+  FamilyPicture,
+  ResultPicture,
+  ScreenshotPicture,
+  StopPicture,
+  UploadPicture,
+} from './OnboardingPictures';
+import type { PhoneKind } from './OnboardingPictures';
 
 interface OnboardingGuideProps {
   isOpen: boolean;
@@ -31,6 +35,18 @@ const LANGUAGE_OPTIONS: Array<{ code: Language; label: string }> = [
   { code: 'zh', label: '中文' },
 ];
 
+const STEPS = ['stop', 'screenshot', 'upload', 'result', 'family'] as const;
+const LAST_STEP = STEPS.length - 1;
+
+const PHONE_OPTIONS: Array<{ kind: PhoneKind; label: string }> = [
+  { kind: 'android', label: 'Android / Samsung' },
+  { kind: 'iphone', label: 'iPhone' },
+];
+
+function detectPhoneKind(): PhoneKind {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) ? 'iphone' : 'android';
+}
+
 export function OnboardingGuide({
   isOpen,
   language,
@@ -39,7 +55,8 @@ export function OnboardingGuide({
   onSaveFamilyAndFinish,
   onClose,
 }: OnboardingGuideProps) {
-  const [step, setStep] = useState<0 | 1 | 2>(0);
+  const [step, setStep] = useState(0);
+  const [phoneKind, setPhoneKind] = useState<PhoneKind>(detectPhoneKind);
   const [familyName, setFamilyName] = useState('');
   const [familyPhone, setFamilyPhone] = useState('');
   const [formError, setFormError] = useState('');
@@ -47,6 +64,7 @@ export function OnboardingGuide({
 
   const t = TRANSLATIONS[language];
   const ob = t.onboarding;
+  const stepId = STEPS[step];
 
   const stopSpeech = () => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -97,12 +115,16 @@ export function OnboardingGuide({
     window.speechSynthesis.cancel();
 
     let textToSpeak = '';
-    if (step === 0) {
-      textToSpeak = `${ob.slide1.title}. ${ob.slide1.message}`;
-    } else if (step === 1) {
-      textToSpeak = `${ob.slide2.title}. ${ob.slide2.card1Title}. ${ob.slide2.card1Desc} ${ob.slide2.card2Title}. ${ob.slide2.card2Desc} ${ob.slide2.tip}`;
-    } else {
+    if (stepId === 'family') {
       textToSpeak = `${ob.slide3.title}. ${ob.slide3.subtitle} ${ob.slide3.homeScreenTip}`;
+    } else if (stepId === 'result') {
+      const { stop, wait, safe } = ob.pictures;
+      textToSpeak = [
+        ob.steps.result.title,
+        ...[stop, wait, safe].map((row) => `${row.label}. ${row.meaning}`),
+      ].join('. ');
+    } else {
+      textToSpeak = `${ob.steps[stepId].title}. ${ob.steps[stepId].caption}`;
     }
 
     const utterance = new SpeechSynthesisUtterance(textToSpeak);
@@ -115,7 +137,7 @@ export function OnboardingGuide({
     window.speechSynthesis.speak(utterance);
   };
 
-  const goToStep = (nextStep: 0 | 1 | 2) => {
+  const goToStep = (nextStep: number) => {
     stopSpeech();
     setFormError('');
     setStep(nextStep);
@@ -195,101 +217,79 @@ export function OnboardingGuide({
                         onSelectLanguage(opt.code);
                       }}
                       aria-pressed={isActive}
-                      className={`min-h-[48px] px-2.5 py-2 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-1 text-[15px] sm:text-[16px] font-bold cursor-pointer transition-colors active:scale-[0.98] ${
+                      className={`min-h-[48px] px-1.5 py-1.5 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-1 text-[15px] sm:text-[16px] font-bold cursor-pointer transition-colors active:scale-[0.98] ${
                         isActive
                           ? 'bg-[#8257E5] text-[#FFFFFF]'
                           : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
                       }`}
                     >
-                      {isActive && <Check className="w-4 h-4 shrink-0" strokeWidth={3} />}
-                      <span className="truncate">{opt.label}</span>
+                      {isActive && <Check className="hidden sm:block w-4 h-4 shrink-0" strokeWidth={3} />}
+                      <span className="leading-[19px]">{opt.label}</span>
                     </button>
                   );
                 })}
               </div>
             )}
 
-            {/* SLIDE 1: Check Before You Act */}
-            {step === 0 && (
+            {/* Picture steps: one picture, one title, one short line */}
+            {stepId !== 'family' && (
               <div className="text-center">
-                <div className="mx-auto inline-flex flex-col items-center gap-3 rounded-[24px] bg-[#EFEAFC] border-[1.8px] border-[#18181B] px-6 py-5">
-                  <div className="relative flex items-center justify-center">
-                    <div className="w-20 h-20 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center">
-                      <ShieldCheck className="w-11 h-11 text-[#18181B]" strokeWidth={2.2} />
-                    </div>
-                    <div className="w-11 h-11 rounded-full bg-[#F6C344] border-2 border-[#18181B] flex items-center justify-center -ml-4 mt-8">
-                      <Search className="w-5 h-5 text-[#18181B]" strokeWidth={2.6} />
-                    </div>
+                {stepId === 'screenshot' && (
+                  <div
+                    role="group"
+                    aria-label={ob.phoneChoiceLabel}
+                    className="mb-4 grid grid-cols-2 gap-2"
+                  >
+                    {PHONE_OPTIONS.map(({ kind, label }) => (
+                      <button
+                        key={kind}
+                        type="button"
+                        onClick={() => setPhoneKind(kind)}
+                        aria-pressed={phoneKind === kind}
+                        className={`min-h-[48px] px-2 py-2 rounded-full border-2 border-[#18181B] text-[16px] font-bold cursor-pointer ${
+                          phoneKind === kind
+                            ? 'bg-[#8257E5] text-[#FFFFFF]'
+                            : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
                   </div>
+                )}
 
-                  <div className="flex flex-wrap items-center justify-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF3] border-[1.5px] border-[#18181B] text-[15px] font-bold text-[#14532D]">
-                      <MessageCircle className="w-4 h-4" strokeWidth={2.4} />
-                      WhatsApp
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] border-[1.5px] border-[#18181B] text-[15px] font-bold text-[#18181B]">
-                      <Send className="w-4 h-4 text-[#8257E5]" strokeWidth={2.4} />
-                      Telegram
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFBEB] border-[1.5px] border-[#18181B] text-[15px] font-bold text-[#78350F]">
-                      SMS
-                    </span>
-                  </div>
-                </div>
+                {stepId === 'stop' && <StopPicture text={ob.pictures} />}
+                {stepId === 'screenshot' && (
+                  <ScreenshotPicture text={ob.pictures} phone={phoneKind} />
+                )}
+                {stepId === 'upload' && (
+                  <UploadPicture brand={t.brandTitle} buttonLabel={t.home.uploadPhotoTitle} />
+                )}
 
-                <h2 className="mt-5 text-[24px] sm:text-[26px] font-extrabold leading-[32px] text-[#18181B] text-balance">
-                  {ob.slide1.title}
+                <h2
+                  className={`text-[26px] font-extrabold leading-[33px] text-[#18181B] text-balance ${
+                    stepId === 'result' ? 'mb-4' : 'mt-4'
+                  }`}
+                >
+                  {ob.steps[stepId].title}
                 </h2>
-                <p className="mt-3 text-[18px] sm:text-[19px] leading-[28px] text-[#18181B]">
-                  {ob.slide1.message}
-                </p>
+                {stepId === 'result' ? (
+                  <ResultPicture text={ob.pictures} />
+                ) : (
+                  <p className="mt-1.5 text-[20px] leading-[28px] text-[#18181B] text-balance">
+                    {ob.steps[stepId].caption}
+                  </p>
+                )}
               </div>
             )}
 
-            {/* SLIDE 2: 2 Easy Ways to Check */}
-            {step === 1 && (
+            {/* Last step: save a family contact (Optional) */}
+            {stepId === 'family' && (
               <div>
-                <h2 className="text-[24px] sm:text-[26px] font-extrabold leading-[32px] text-[#18181B] text-center text-balance">
-                  {ob.slide2.title}
+                <FamilyPicture text={ob.pictures} />
+                <h2 className="mt-4 text-[24px] font-extrabold leading-[31px] text-[#18181B]">
+                  {ob.slide3.title}
                 </h2>
-
-                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="rounded-[22px] bg-[#ECFDF3] border-[1.8px] border-[#18181B] p-4">
-                    <h3 className="text-[19px] font-extrabold leading-[26px] text-[#18181B]">
-                      {ob.slide2.card1Title}
-                    </h3>
-                    <p className="mt-2 text-[18px] leading-[26px] text-[#14532D]">
-                      {ob.slide2.card1Desc}
-                    </p>
-                  </div>
-
-                  <div className="rounded-[22px] bg-[#EFEAFC] border-[1.8px] border-[#18181B] p-4">
-                    <h3 className="text-[19px] font-extrabold leading-[26px] text-[#18181B]">
-                      {ob.slide2.card2Title}
-                    </h3>
-                    <p className="mt-2 text-[18px] leading-[26px] text-[#18181B]">
-                      {ob.slide2.card2Desc}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-4 rounded-[18px] bg-[#FFFBEB] border-[1.6px] border-[#18181B] px-4 py-3.5 text-[18px] font-semibold leading-[26px] text-[#78350F]">
-                  {ob.slide2.tip}
-                </div>
-              </div>
-            )}
-
-            {/* SLIDE 3: Set Up Your Safety Net (Optional) */}
-            {step === 2 && (
-              <div>
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-full bg-[#EFEAFC] border-2 border-[#18181B] flex items-center justify-center shrink-0">
-                    <Users className="w-6 h-6 text-[#8257E5]" strokeWidth={2.2} />
-                  </div>
-                  <h2 className="text-[23px] sm:text-[25px] font-extrabold leading-[31px] text-[#18181B]">
-                    {ob.slide3.title}
-                  </h2>
-                </div>
 
                 <p className="mt-2.5 text-[18px] leading-[26px] text-[#52525B]">
                   {ob.slide3.subtitle}
@@ -351,10 +351,6 @@ export function OnboardingGuide({
                     </div>
                   )}
                 </form>
-
-                <div className="mt-4 rounded-[18px] bg-[#ECFDF3] border-[1.6px] border-[#18181B] px-4 py-3.5 text-[17px] sm:text-[18px] font-semibold leading-[26px] text-[#14532D]">
-                  {ob.slide3.homeScreenTip}
-                </div>
               </div>
             )}
 
@@ -380,34 +376,30 @@ export function OnboardingGuide({
               </button>
             </div>
 
-            {/* 3 Progress Dots */}
-            <div
-              className="mt-5 flex items-center justify-center gap-2.5"
-              aria-label={`Step ${step + 1} of 3`}
-            >
-              {[0, 1, 2].map((dotIdx) => {
-                const active = step === dotIdx;
-                return (
-                  <button
-                    key={dotIdx}
-                    type="button"
-                    aria-label={`Go to step ${dotIdx + 1}`}
-                    onClick={() => goToStep(dotIdx as 0 | 1 | 2)}
-                    className={`h-3.5 rounded-full border-[1.8px] border-[#18181B] cursor-pointer transition-all ${
-                      active ? 'w-9 bg-[#8257E5]' : 'w-3.5 bg-[#FFFFFF]'
+            {/* Progress */}
+            <div className="mt-4 flex flex-col items-center gap-2">
+              <p className="text-[17px] font-bold text-[#52525B]">
+                {ob.stepLabel(step + 1, STEPS.length)}
+              </p>
+              <div aria-hidden="true" className="flex items-center gap-2.5">
+                {STEPS.map((id, idx) => (
+                  <span
+                    key={id}
+                    className={`h-3.5 rounded-full border-[1.8px] border-[#18181B] transition-all ${
+                      step === idx ? 'w-9 bg-[#8257E5]' : 'w-3.5 bg-[#FFFFFF]'
                     }`}
                   />
-                );
-              })}
+                ))}
+              </div>
             </div>
 
             {/* Navigation Buttons */}
-            {step < 2 ? (
+            {step < LAST_STEP ? (
               <div className="mt-5 flex items-center gap-3">
                 {step > 0 && (
                   <button
                     type="button"
-                    onClick={() => goToStep((step - 1) as 0 | 1)}
+                    onClick={() => goToStep(step - 1)}
                     aria-label={ob.backButtonLabel}
                     className="w-[58px] h-[58px] rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0 cursor-pointer hover:bg-[#4cd386] active:scale-[0.97] transition-transform"
                   >
@@ -417,7 +409,7 @@ export function OnboardingGuide({
 
                 <button
                   type="button"
-                  onClick={() => goToStep((step + 1) as 1 | 2)}
+                  onClick={() => goToStep(step + 1)}
                   className="flex-1 min-h-[58px] px-6 py-3 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center gap-2 text-[20px] font-bold text-[#18181B] cursor-pointer hover:bg-[#4cd386] active:scale-[0.99] transition-transform"
                 >
                   <span>{ob.nextButton}</span>
@@ -429,7 +421,7 @@ export function OnboardingGuide({
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => goToStep(1)}
+                    onClick={() => goToStep(step - 1)}
                     aria-label={ob.backButtonLabel}
                     className="w-[58px] h-[58px] rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0 cursor-pointer hover:bg-[#4cd386] active:scale-[0.97] transition-transform"
                   >
@@ -452,6 +444,10 @@ export function OnboardingGuide({
                 >
                   {ob.slide3.skipForNowButton}
                 </button>
+
+                <div className="rounded-[18px] bg-[#ECFDF3] border-[1.6px] border-[#18181B] px-4 py-3.5 text-[17px] sm:text-[18px] font-semibold leading-[26px] text-[#14532D]">
+                  {ob.slide3.homeScreenTip}
+                </div>
               </div>
             )}
           </StackedCard>

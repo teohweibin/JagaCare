@@ -214,18 +214,22 @@ export interface TranslationBundle {
     stopReadingButton: string;
     backButtonLabel: string;
     nextButton: string;
-    slide1: {
-      title: string;
-      message: string;
-      channelsLabel: string;
+    stepLabel: (current: number, total: number) => string;
+    phoneChoiceLabel: string;
+    steps: {
+      stop: { title: string; caption: string };
+      screenshot: { title: string; caption: string };
+      upload: { title: string; caption: string };
+      result: { title: string };
     };
-    slide2: {
-      title: string;
-      card1Title: string;
-      card1Desc: string;
-      card2Title: string;
-      card2Desc: string;
-      tip: string;
+    pictures: {
+      scamMessage: string;
+      scamLink: string;
+      stop: { label: string; meaning: string };
+      wait: { label: string; meaning: string };
+      safe: { label: string; meaning: string };
+      askFamily: string;
+      familyReply: string;
     };
     slide3: {
       title: string;
@@ -493,24 +497,30 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       stopReadingButton: 'Stop Reading',
       backButtonLabel: 'Back',
       nextButton: 'Next',
-      slide1: {
-        title: 'Check Before You Act',
-        message:
-          "Got a worrying WhatsApp, Telegram, or SMS message? Don't rush. Check it here safely before clicking links, replying, or transferring money.",
-        channelsLabel: 'Works for WhatsApp, Telegram & SMS',
+      stepLabel: (current, total) => `Step ${current} of ${total}`,
+      phoneChoiceLabel: 'Which phone do you have?',
+      steps: {
+        stop: { title: 'Worrying message? Stop.', caption: 'Do not tap the link. Do not reply.' },
+        screenshot: {
+          title: 'Take a screenshot',
+          caption: 'Press these 2 buttons together, then let go.',
+        },
+        upload: { title: 'Tap the green button', caption: 'Then choose your screenshot.' },
+        result: { title: 'Look at the colour' },
       },
-      slide2: {
-        title: '2 Easy Ways to Check',
-        card1Title: '📷 Easiest: Take a Screenshot',
-        card1Desc: 'Take a screenshot of the chat or fake letter and upload it here.',
-        card2Title: '📋 Or Paste Text / Voice Note',
-        card2Desc: 'Copy the message text or upload a suspicious voice note.',
-        tip: 'Tip: Tap 🔊 Read Aloud on any result if you prefer listening instead of reading.',
+      pictures: {
+        scamMessage: 'Your bank account is blocked!',
+        scamLink: 'Tap here now',
+        stop: { label: 'STOP', meaning: 'Do not reply or pay.' },
+        wait: { label: 'WAIT', meaning: 'Check with family first.' },
+        safe: { label: 'NO OBVIOUS DANGER', meaning: 'Still be careful.' },
+        askFamily: 'Is this a scam?',
+        familyReply: 'Don\'t pay! I\'ll call you.',
       },
       slide3: {
-        title: 'Set Up Your Safety Net (Optional)',
+        title: 'Add a family member (optional)',
         subtitle:
-          'Save a trusted family member now so you can ask them to double-check suspicious messages in one tap.',
+          'One tap to ask them for help on WhatsApp.',
         homeScreenTip:
           "📱 Tip: Save this app to your phone's Home Screen (tap your browser menu ⋮ or Share icon → 'Add to Home Screen') so it's always easy to find next to WhatsApp!",
         saveAndStartButton: 'Save & Start Checking',
@@ -756,24 +766,30 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       stopReadingButton: 'Berhenti Membaca',
       backButtonLabel: 'Kembali',
       nextButton: 'Seterusnya',
-      slide1: {
-        title: 'Semak Sebelum Bertindak',
-        message:
-          'Terima mesej WhatsApp, Telegram, atau SMS yang merisaukan? Jangan tergesa-gesa. Semak di sini dengan selamat sebelum tekan pautan, membalas, atau pindah wang.',
-        channelsLabel: 'Untuk WhatsApp, Telegram & SMS',
+      stepLabel: (current, total) => `Langkah ${current} daripada ${total}`,
+      phoneChoiceLabel: 'Telefon anda yang mana?',
+      steps: {
+        stop: { title: 'Mesej merisaukan? Berhenti.', caption: 'Jangan tekan pautan. Jangan balas.' },
+        screenshot: {
+          title: 'Ambil tangkapan skrin',
+          caption: 'Tekan 2 butang ini serentak, kemudian lepaskan.',
+        },
+        upload: { title: 'Tekan butang hijau', caption: 'Kemudian pilih tangkapan skrin anda.' },
+        result: { title: 'Lihat warnanya' },
       },
-      slide2: {
-        title: '2 Cara Mudah Untuk Semak',
-        card1Title: '📷 Paling Mudah: Tangkapan Skrin',
-        card1Desc: 'Ambil tangkapan skrin sembang atau surat palsu dan muat naik di sini.',
-        card2Title: '📋 Atau Tampal Teks / Nota Suara',
-        card2Desc: 'Salin teks mesej atau muat naik rakaman suara yang mencurigakan.',
-        tip: 'Petua: Tekan 🔊 Baca Dengan Kuat pada mana-mana keputusan jika anda lebih suka mendengar.',
+      pictures: {
+        scamMessage: 'Akaun bank anda disekat!',
+        scamLink: 'Tekan di sini',
+        stop: { label: 'BERHENTI', meaning: 'Jangan balas atau bayar.' },
+        wait: { label: 'TUNGGU', meaning: 'Tanya keluarga dahulu.' },
+        safe: { label: 'TIADA BAHAYA KETARA', meaning: 'Tetap berhati-hati.' },
+        askFamily: 'Ini penipuan ke?',
+        familyReply: 'Jangan bayar! Saya telefon.',
       },
       slide3: {
-        title: 'Sediakan Ahli Keluarga Dipercayai (Pilihan)',
+        title: 'Tambah ahli keluarga (pilihan)',
         subtitle:
-          'Simpan nombor ahli keluarga sekarang supaya anda boleh hantar mesej mencurigakan kepada mereka dengan satu tekan.',
+          'Satu tekan untuk minta bantuan mereka di WhatsApp.',
         homeScreenTip:
           "📱 Petua: Simpan aplikasi ini ke Skrin Utama telefon anda (tekan menu pelayar ⋮ atau ikon Kongsi → 'Tambah ke Skrin Utama') supaya mudah dicari di sebelah WhatsApp!",
         saveAndStartButton: 'Simpan & Mula Semak',
@@ -1019,24 +1035,30 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       stopReadingButton: '停止朗读',
       backButtonLabel: '上一步',
       nextButton: '下一步',
-      slide1: {
-        title: '先查一查，再行动',
-        message:
-          '收到让人担心的 WhatsApp、Telegram 或短信？千万别着急。先在这里安全查一查，再去点击链接、回复或转账。',
-        channelsLabel: '适用于 WhatsApp、Telegram 和短信',
+      stepLabel: (current, total) => `第 ${current} 步，共 ${total} 步`,
+      phoneChoiceLabel: '您用的是哪种手机？',
+      steps: {
+        stop: { title: '收到可疑消息？先停下', caption: '不要点链接，不要回复。' },
+        screenshot: {
+          title: '截图',
+          caption: '同时按下这两个按键，然后松开。',
+        },
+        upload: { title: '点绿色按钮', caption: '然后选择您的截图。' },
+        result: { title: '看颜色' },
       },
-      slide2: {
-        title: '2 种超简单的检查方法',
-        card1Title: '📷 最简单：上传截图',
-        card1Desc: '把聊天界面或可疑信件截图下来，直接上传到这里检查。',
-        card2Title: '📋 或粘贴文字 / 语音消息',
-        card2Desc: '复制可疑消息文字，或上传别人发来的语音录音。',
-        tip: '小贴士：如果您更喜欢用听的，任何检查结果页面都可以点击 🔊 语音朗读。',
+      pictures: {
+        scamMessage: '您的银行账户已被冻结！',
+        scamLink: '立即点击这里',
+        stop: { label: '停止', meaning: '不要回复，不要付钱。' },
+        wait: { label: '等一等', meaning: '先问问家人。' },
+        safe: { label: '暂未发现明显危险', meaning: '仍要小心。' },
+        askFamily: '这是诈骗吗？',
+        familyReply: '别付钱！我打给您。',
       },
       slide3: {
-        title: '设置您的家人守护网（可选）',
+        title: '添加一位家人（可选）',
         subtitle:
-          '现在先保存一位信任家人的名字和 WhatsApp 号码，以后一键就能把可疑消息发给家人帮忙确认。',
+          '以后一按就能用 WhatsApp 请家人帮忙。',
         homeScreenTip:
           '📱 小贴士：把本应用添加到手机主屏幕（点击浏览器菜单 ⋮ 或分享图标 →「添加到主屏幕」），以后放在 WhatsApp 旁边随时一按就能用！',
         saveAndStartButton: '保存并开始检查',
