@@ -182,7 +182,7 @@ export function OnboardingGuide({
             <div className="w-11 h-11 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6 text-[#18181B]" strokeWidth={2.3} />
             </div>
-            <span className="text-[22px] font-extrabold text-[#18181B] truncate">
+            <span className="text-[22px] font-extrabold leading-[26px] text-[#18181B]">
               {t.brandTitle}
             </span>
           </div>
@@ -190,7 +190,7 @@ export function OnboardingGuide({
           <button
             type="button"
             onClick={handleClose}
-            className="min-h-[48px] px-5 py-2 rounded-full bg-[#FFFFFF] border-2 border-[#18181B] text-[17px] font-bold text-[#18181B] cursor-pointer hover:bg-[#EFEAFC] active:scale-[0.98] transition-transform shrink-0"
+            className="min-h-[48px] px-5 py-2 rounded-full bg-[#FFFFFF] border-2 border-[#18181B] text-[19px] font-bold text-[#18181B] cursor-pointer hover:bg-[#EFEAFC] active:scale-[0.98] transition-transform shrink-0"
           >
             {ob.skipButton}
           </button>
@@ -217,7 +217,7 @@ export function OnboardingGuide({
                         onSelectLanguage(opt.code);
                       }}
                       aria-pressed={isActive}
-                      className={`min-h-[48px] px-1.5 py-1.5 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-1 text-[15px] sm:text-[16px] font-bold cursor-pointer transition-colors active:scale-[0.98] ${
+                      className={`min-h-[48px] px-1.5 py-1.5 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-1 text-[17px] sm:text-[18px] font-bold cursor-pointer transition-colors active:scale-[0.98] ${
                         isActive
                           ? 'bg-[#8257E5] text-[#FFFFFF]'
                           : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
@@ -246,7 +246,7 @@ export function OnboardingGuide({
                         type="button"
                         onClick={() => setPhoneKind(kind)}
                         aria-pressed={phoneKind === kind}
-                        className={`min-h-[48px] px-2 py-2 rounded-full border-2 border-[#18181B] text-[16px] font-bold cursor-pointer ${
+                        className={`min-h-[48px] px-2 py-2 rounded-full border-2 border-[#18181B] text-[18px] font-bold cursor-pointer ${
                           phoneKind === kind
                             ? 'bg-[#8257E5] text-[#FFFFFF]'
                             : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
@@ -267,7 +267,7 @@ export function OnboardingGuide({
                 )}
 
                 <h2
-                  className={`text-[26px] font-extrabold leading-[33px] text-[#18181B] text-balance ${
+                  className={`text-[28px] font-extrabold leading-[36px] text-[#18181B] text-balance ${
                     stepId === 'result' ? 'mb-4' : 'mt-4'
                   }`}
                 >
@@ -276,7 +276,7 @@ export function OnboardingGuide({
                 {stepId === 'result' ? (
                   <ResultPicture text={ob.pictures} />
                 ) : (
-                  <p className="mt-1.5 text-[20px] leading-[28px] text-[#18181B] text-balance">
+                  <p className="mt-1.5 text-[22px] leading-[31px] text-[#18181B] text-balance">
                     {ob.steps[stepId].caption}
                   </p>
                 )}
@@ -287,11 +287,11 @@ export function OnboardingGuide({
             {stepId === 'family' && (
               <div>
                 <FamilyPicture text={ob.pictures} />
-                <h2 className="mt-4 text-[24px] font-extrabold leading-[31px] text-[#18181B]">
+                <h2 className="mt-4 text-[26px] font-extrabold leading-[34px] text-[#18181B]">
                   {ob.slide3.title}
                 </h2>
 
-                <p className="mt-2.5 text-[18px] leading-[26px] text-[#52525B]">
+                <p className="mt-2.5 text-[20px] leading-[29px] text-[#52525B]">
                   {ob.slide3.subtitle}
                 </p>
 
@@ -304,7 +304,7 @@ export function OnboardingGuide({
                   <div>
                     <label
                       htmlFor="onboarding-family-name"
-                      className="block text-[18px] font-bold text-[#18181B] mb-1.5"
+                      className="block text-[20px] font-bold text-[#18181B] mb-1.5"
                     >
                       {t.familyModal.nameLabel}
                     </label>
@@ -317,14 +317,14 @@ export function OnboardingGuide({
                         if (formError) setFormError('');
                       }}
                       placeholder={t.familyModal.namePlaceholder}
-                      className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#EFEAFC] border-[1.6px] border-[#18181B] text-[18px] text-[#18181B] placeholder:text-[#52525B]"
+                      className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#EFEAFC] border-[1.6px] border-[#18181B] text-[20px] text-[#18181B] placeholder:text-[#52525B]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="onboarding-family-phone"
-                      className="block text-[18px] font-bold text-[#18181B] mb-1.5"
+                      className="block text-[20px] font-bold text-[#18181B] mb-1.5"
                     >
                       {t.familyModal.phoneLabel}
                     </label>
@@ -338,14 +338,14 @@ export function OnboardingGuide({
                         if (formError) setFormError('');
                       }}
                       placeholder={t.familyModal.phonePlaceholder}
-                      className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#EFEAFC] border-[1.6px] border-[#18181B] text-[18px] text-[#18181B] placeholder:text-[#52525B]"
+                      className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#EFEAFC] border-[1.6px] border-[#18181B] text-[20px] text-[#18181B] placeholder:text-[#52525B]"
                     />
                   </div>
 
                   {formError && (
                     <div
                       role="alert"
-                      className="rounded-[18px] bg-[#FEF2F2] border-[1.8px] border-[#DC2626] px-4 py-3 text-[18px] font-semibold text-[#7F1D1D]"
+                      className="rounded-[18px] bg-[#FEF2F2] border-[1.8px] border-[#DC2626] px-4 py-3 text-[20px] font-semibold text-[#7F1D1D]"
                     >
                       {formError}
                     </div>
@@ -359,7 +359,7 @@ export function OnboardingGuide({
               <button
                 type="button"
                 onClick={handleToggleSpeech}
-                className={`w-full min-h-[54px] px-5 py-2.5 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-2 text-[18px] font-bold cursor-pointer active:scale-[0.99] transition-transform ${
+                className={`w-full min-h-[54px] px-5 py-2.5 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-2 text-[20px] font-bold cursor-pointer active:scale-[0.99] transition-transform ${
                   isSpeaking
                     ? 'bg-[#DC2626] text-[#FFFFFF]'
                     : 'bg-[#FAF5F0] text-[#18181B] hover:bg-[#EFEAFC]'
@@ -378,7 +378,7 @@ export function OnboardingGuide({
 
             {/* Progress */}
             <div className="mt-4 flex flex-col items-center gap-2">
-              <p className="text-[17px] font-bold text-[#52525B]">
+              <p className="text-[19px] font-bold text-[#52525B]">
                 {ob.stepLabel(step + 1, STEPS.length)}
               </p>
               <div aria-hidden="true" className="flex items-center gap-2.5">
@@ -410,7 +410,7 @@ export function OnboardingGuide({
                 <button
                   type="button"
                   onClick={() => goToStep(step + 1)}
-                  className="flex-1 min-h-[58px] px-6 py-3 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center gap-2 text-[20px] font-bold text-[#18181B] cursor-pointer hover:bg-[#4cd386] active:scale-[0.99] transition-transform"
+                  className="flex-1 min-h-[58px] px-6 py-3 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center gap-2 text-[22px] font-bold text-[#18181B] cursor-pointer hover:bg-[#4cd386] active:scale-[0.99] transition-transform"
                 >
                   <span>{ob.nextButton}</span>
                   <ArrowRight className="w-5 h-5 shrink-0" strokeWidth={2.6} />
@@ -431,7 +431,7 @@ export function OnboardingGuide({
                   <button
                     type="submit"
                     form="onboarding-family-form"
-                    className="flex-1 min-h-[58px] px-6 py-3 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center text-[19px] sm:text-[20px] font-bold text-[#18181B] cursor-pointer hover:bg-[#4cd386] active:scale-[0.99] transition-transform"
+                    className="flex-1 min-h-[58px] px-6 py-3 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center text-[21px] sm:text-[22px] font-bold text-[#18181B] cursor-pointer hover:bg-[#4cd386] active:scale-[0.99] transition-transform"
                   >
                     {ob.slide3.saveAndStartButton}
                   </button>
@@ -440,12 +440,12 @@ export function OnboardingGuide({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="w-full min-h-[54px] px-6 py-2.5 rounded-full bg-[#FFFFFF] border-2 border-[#18181B] text-[18px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FAF5F0] active:scale-[0.99] transition-transform"
+                  className="w-full min-h-[54px] px-6 py-2.5 rounded-full bg-[#FFFFFF] border-2 border-[#18181B] text-[20px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FAF5F0] active:scale-[0.99] transition-transform"
                 >
                   {ob.slide3.skipForNowButton}
                 </button>
 
-                <div className="rounded-[18px] bg-[#ECFDF3] border-[1.6px] border-[#18181B] px-4 py-3.5 text-[17px] sm:text-[18px] font-semibold leading-[26px] text-[#14532D]">
+                <div className="rounded-[18px] bg-[#ECFDF3] border-[1.6px] border-[#18181B] px-4 py-3.5 text-[19px] sm:text-[20px] font-semibold leading-[29px] text-[#14532D]">
                   {ob.slide3.homeScreenTip}
                 </div>
               </div>

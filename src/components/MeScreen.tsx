@@ -46,32 +46,32 @@ export function MeScreen({
   const l = LAYOUT_COPY[language];
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="text-[25px] font-extrabold leading-[32px] text-[#18181B]">{l.meTitle}</h2>
+      <h2 className="text-[27px] font-extrabold leading-[35px] text-[#18181B]">{l.meTitle}</h2>
 
       <section className="rounded-[26px] bg-[#EFEAFC] border-2 border-[#18181B] p-5">
-        <h3 className="flex items-center gap-2.5 text-[20px] font-extrabold leading-[27px] text-[#18181B]">
+        <h3 className="flex items-center gap-2.5 text-[22px] font-extrabold leading-[30px] text-[#18181B]">
           <Users aria-hidden="true" className="w-7 h-7 text-[#6D3FD6] shrink-0" strokeWidth={2.3} />
           {l.familyTitle}
         </h3>
         {familyContact ? (
-          <p className="mt-2 text-[22px] font-extrabold leading-[30px] text-[#18181B] break-words">
+          <p className="mt-2 text-[24px] font-extrabold leading-[33px] text-[#18181B] break-words">
             {familyContact.name}
-            <span className="block text-[19px] font-semibold tabular-nums">{familyContact.phone}</span>
+            <span className="block text-[21px] font-semibold tabular-nums">{familyContact.phone}</span>
           </p>
         ) : (
-          <p className="mt-2 text-[18px] leading-[26px] text-[#18181B]">{l.familyEmpty}</p>
+          <p className="mt-2 text-[20px] leading-[29px] text-[#18181B]">{l.familyEmpty}</p>
         )}
         <button
           type="button"
           onClick={onOpenFamilyModal}
-          className="mt-4 w-full min-h-[58px] px-6 py-3 rounded-full bg-[#8257E5] border-2 border-[#18181B] text-[19px] font-extrabold text-[#FFFFFF] cursor-pointer hover:bg-[#7446dd] active:scale-[0.99] transition-transform"
+          className="mt-4 w-full min-h-[58px] px-6 py-3 rounded-full bg-[#8257E5] border-2 border-[#18181B] text-[21px] font-extrabold text-[#FFFFFF] cursor-pointer hover:bg-[#7446dd] active:scale-[0.99] transition-transform"
         >
           {familyContact ? l.familyChange : l.familyAdd}
         </button>
       </section>
 
       <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-5">
-        <h3 className="text-[20px] font-extrabold leading-[27px] text-[#18181B]">{l.language}</h3>
+        <h3 className="text-[22px] font-extrabold leading-[30px] text-[#18181B]">{l.language}</h3>
         <div className="mt-3 space-y-2.5">
           {LANGUAGE_OPTIONS.map(({ code, label }) => (
             <button
@@ -79,7 +79,7 @@ export function MeScreen({
               type="button"
               onClick={() => onSelectLanguage(code)}
               aria-pressed={language === code}
-              className={`w-full min-h-[54px] px-5 rounded-full border-2 border-[#18181B] flex items-center justify-between text-[19px] font-bold cursor-pointer ${
+              className={`w-full min-h-[54px] px-5 rounded-full border-2 border-[#18181B] flex items-center justify-between text-[21px] font-bold cursor-pointer ${
                 language === code ? 'bg-[#8257E5] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
               }`}
             >
@@ -102,7 +102,7 @@ export function MeScreen({
             </span>
             <h2
               id="recent-checks-heading"
-              className="text-[20px] font-extrabold leading-[28px] text-[#18181B]"
+              className="text-[22px] font-extrabold leading-[31px] text-[#18181B]"
             >
               {t.home.recentChecksTitle}
             </h2>
@@ -112,7 +112,7 @@ export function MeScreen({
             <button
               type="button"
               onClick={onClearHistory}
-              className="min-h-[44px] px-4 py-1.5 rounded-full bg-[#FAF5F0] border-[1.8px] border-[#18181B] inline-flex items-center gap-1.5 text-[16px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FEF2F2] active:scale-[0.98] transition-transform"
+              className="min-h-[44px] px-4 py-1.5 rounded-full bg-[#FAF5F0] border-[1.8px] border-[#18181B] inline-flex items-center gap-1.5 text-[18px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FEF2F2] active:scale-[0.98] transition-transform"
             >
               <Trash2 className="w-4 h-4 shrink-0" strokeWidth={2.3} />
               <span>{t.home.recentChecksClear}</span>
@@ -121,7 +121,7 @@ export function MeScreen({
         </div>
 
         {history.length === 0 ? (
-          <p className="mt-3 text-[18px] leading-[26px] text-[#52525B]">
+          <p className="mt-3 text-[20px] leading-[29px] text-[#52525B]">
             {t.home.recentChecksEmpty}
           </p>
         ) : (
@@ -145,24 +145,24 @@ export function MeScreen({
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border-[1.5px] border-[#18181B] text-[14px] font-extrabold shrink-0"
+                          className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border-[1.5px] border-[#18181B] text-[16px] font-extrabold shrink-0"
                           style={{ backgroundColor: badge.bg, color: badge.text }}
                         >
                           <VerdictIcon className="w-3.5 h-3.5 shrink-0" strokeWidth={2.6} />
                           <span>{t.home.verdictLabels[entry.result.verdict]}</span>
                         </span>
 
-                        <span className="text-[15px] font-semibold text-[#52525B] tabular-nums">
+                        <span className="text-[17px] font-semibold text-[#52525B] tabular-nums">
                           {t.home.inputTypeLabels[entry.inputType]} ·{' '}
                           {formatCheckTime(entry.checkedAt, language)}
                         </span>
                       </div>
 
-                      <p className="mt-1.5 text-[18px] sm:text-[19px] font-extrabold leading-[25px] text-[#18181B] truncate">
+                      <p className="mt-1.5 text-[20px] sm:text-[21px] font-extrabold leading-[28px] text-[#18181B] line-clamp-2">
                         {entry.result.headline}
                       </p>
 
-                      <p className="mt-0.5 text-[16px] leading-[22px] text-[#52525B] truncate">
+                      <p className="mt-0.5 text-[18px] leading-[25px] text-[#52525B] line-clamp-2">
                         {entry.inputPreview}
                       </p>
                     </div>

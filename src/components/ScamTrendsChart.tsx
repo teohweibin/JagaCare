@@ -244,12 +244,12 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
           <div className="min-w-0 flex-1">
             <h3
               id="scam-trends-heading"
-              className="text-[21px] font-extrabold leading-[28px] text-[#18181B]"
+              className="text-[23px] font-extrabold leading-[31px] text-[#18181B]"
             >
               {t.title}
             </h3>
             {totalChecks > 0 && (
-              <p className="mt-1 text-[15px] sm:text-[16px] font-semibold text-[#52525B] tabular-nums">
+              <p className="mt-1 text-[17px] sm:text-[18px] font-semibold text-[#52525B] tabular-nums">
                 <span>
                   {totalChecks} {checksLabel}
                 </span>
@@ -263,7 +263,7 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
         </div>
 
         {data.length === 0 ? (
-          <p className="mt-4 text-[17px] leading-[25px] text-[#52525B]">
+          <p className="mt-4 text-[19px] leading-[28px] text-[#52525B]">
             {t.emptyText}
           </p>
         ) : (
@@ -277,7 +277,7 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
               />
             </div>
 
-            <div className="mt-3 pt-3 border-t-[1.5px] border-[#18181B]/15 text-[15px] leading-[22px] text-[#52525B] font-medium tabular-nums">
+            <div className="mt-3 pt-3 border-t-[1.5px] border-[#18181B]/15 text-[17px] leading-[25px] text-[#52525B] font-medium tabular-nums">
               {activeDatum ? (
                 <p className="text-[#18181B] font-bold">
                   {activeDatum.label}: {activeDatum.count} / {totalChecks} ({activeDatum.percentage}%)

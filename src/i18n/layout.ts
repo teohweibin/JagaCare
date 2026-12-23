@@ -6,6 +6,13 @@ export interface ScamAlert {
   advice: string;
 }
 
+/** A photo on the home page with big words over it. Photo: public/posters/<id>.webp */
+export interface Poster {
+  id: 'rescue' | ScamAlert['id'];
+  title: string;
+  text: string;
+}
+
 interface LayoutCopy {
   back: string;
   guide: string;
@@ -32,6 +39,11 @@ interface LayoutCopy {
   alertsTitle: string;
   alertsText: string;
   alertItems: ScamAlert[];
+  posters: Poster[];
+  posterPrevious: string;
+  posterNext: string;
+  posterPause: string;
+  posterPlay: string;
 }
 
 export const LANGUAGE_OPTIONS: Array<{ code: Language; label: string }> = [
@@ -75,6 +87,17 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
       { id: 'apk', title: 'A file ending in .apk', advice: 'Wedding cards, parcels or bills sent as .apk can take over your phone. Do not open them.' },
       { id: 'invest', title: '“Guaranteed” fast profit', advice: 'No real investment can promise this. Do not pay to join.' },
     ],
+    posters: [
+      { id: 'rescue', title: 'Already sent money?', text: 'Call your bank first, then 997.' },
+      { id: 'police', title: '“Police” want your money?', text: 'Hang up. Real police never ask for this.' },
+      { id: 'family', title: '“Mum, this is my new number”', text: 'Call your child’s old number first.' },
+      { id: 'apk', title: 'Got an .apk file?', text: 'Do not open it. It can take over your phone.' },
+      { id: 'invest', title: '“Guaranteed” profit?', text: 'It is a scam. Do not pay.' },
+    ],
+    posterPrevious: 'Previous poster',
+    posterNext: 'Next poster',
+    posterPause: 'Pause',
+    posterPlay: 'Play',
   },
   ms: {
     back: 'Kembali',
@@ -107,6 +130,17 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
       { id: 'apk', title: 'Fail yang berakhir dengan .apk', advice: 'Kad kahwin, bungkusan atau bil dalam bentuk .apk boleh mengawal telefon anda. Jangan buka.' },
       { id: 'invest', title: 'Untung cepat yang “dijamin”', advice: 'Tiada pelaburan sebenar boleh menjanjikannya. Jangan bayar untuk sertai.' },
     ],
+    posters: [
+      { id: 'rescue', title: 'Sudah hantar wang?', text: 'Telefon bank dahulu, kemudian 997.' },
+      { id: 'police', title: '“Polis” minta wang?', text: 'Letak telefon. Polis sebenar tidak minta begini.' },
+      { id: 'family', title: '“Mak, ini nombor baru saya”', text: 'Telefon nombor lama anak anda dahulu.' },
+      { id: 'apk', title: 'Dapat fail .apk?', text: 'Jangan buka. Ia boleh mengawal telefon anda.' },
+      { id: 'invest', title: 'Untung “dijamin”?', text: 'Ini penipuan. Jangan bayar.' },
+    ],
+    posterPrevious: 'Poster sebelumnya',
+    posterNext: 'Poster seterusnya',
+    posterPause: 'Jeda',
+    posterPlay: 'Main',
   },
   zh: {
     back: '返回',
@@ -139,5 +173,16 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
       { id: 'apk', title: '以 .apk 结尾的文件', advice: '用 .apk 发来的喜帖、包裹单或账单，可能会控制您的手机。不要打开。' },
       { id: 'invest', title: '“保证”快速赚钱', advice: '真正的投资不可能这样保证。不要付钱加入。' },
     ],
+    posters: [
+      { id: 'rescue', title: '已经转钱了？', text: '先打银行，再打 997。' },
+      { id: 'police', title: '“警察”叫您转钱？', text: '马上挂断，真警察不会这样要求。' },
+      { id: 'family', title: '“妈，我换号码了”', text: '先打孩子的旧号码问清楚。' },
+      { id: 'apk', title: '收到 .apk 文件？', text: '不要打开，手机可能被控制。' },
+      { id: 'invest', title: '“保证”赚钱？', text: '这是骗局，不要付钱。' },
+    ],
+    posterPrevious: '上一张',
+    posterNext: '下一张',
+    posterPause: '暂停',
+    posterPlay: '播放',
   },
 };

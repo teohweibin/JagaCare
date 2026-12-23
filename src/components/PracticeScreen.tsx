@@ -5,7 +5,7 @@ import { PRACTICE_COPY, PRACTICE_SETS } from '../i18n/practice';
 import { getPracticeScores, savePracticeScore } from '../utils/practiceScores';
 
 const BIG_BUTTON =
-  'w-full min-h-[64px] px-6 py-3 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-3 text-[20px] font-extrabold leading-[26px] text-center cursor-pointer active:scale-[0.99] transition-transform';
+  'w-full min-h-[64px] px-6 py-3 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-3 text-[22px] font-extrabold leading-[29px] text-center cursor-pointer active:scale-[0.99] transition-transform';
 
 /** "Spot the Scam": five practice messages, then the senior passes their own advice to family. */
 export function PracticeScreen({ language }: { language: Language }) {
@@ -38,13 +38,13 @@ export function PracticeScreen({ language }: { language: Language }) {
     return (
       <div className="flex flex-col gap-6">
         <section className="rounded-[26px] bg-[#ECFDF3] border-2 border-[#18181B] p-6 text-center">
-          <h2 ref={headingRef} tabIndex={-1} className="text-[26px] font-extrabold leading-[33px] text-[#14532D] outline-none">
+          <h2 ref={headingRef} tabIndex={-1} className="text-[28px] font-extrabold leading-[36px] text-[#14532D] outline-none">
             {t.resultTitle}
           </h2>
           <div className="mt-4 flex justify-center gap-4">
             {scores.map(({ label, value }) => (
               <div key={label} className="flex-1 max-w-[180px] rounded-[20px] bg-[#FFFFFF] border-2 border-[#18181B] px-3 py-4">
-                <p className="text-[17px] font-bold text-[#52525B]">{label}</p>
+                <p className="text-[19px] font-bold text-[#52525B]">{label}</p>
                 <p className="mt-1 text-[36px] font-extrabold leading-[42px] text-[#18181B] tabular-nums">
                   {value}/{total}
                 </p>
@@ -54,9 +54,9 @@ export function PracticeScreen({ language }: { language: Language }) {
         </section>
 
         <section className="rounded-[26px] bg-[#EFEAFC] border-2 border-[#18181B] p-6">
-          <h3 className="text-[22px] font-extrabold leading-[29px] text-[#18181B]">{t.teachTitle}</h3>
-          <p className="mt-2 text-[18px] leading-[26px] text-[#18181B]">{t.teachText}</p>
-          <label htmlFor="practice-advice" className="mt-4 block text-[17px] font-bold text-[#18181B]">
+          <h3 className="text-[24px] font-extrabold leading-[32px] text-[#18181B]">{t.teachTitle}</h3>
+          <p className="mt-2 text-[20px] leading-[29px] text-[#18181B]">{t.teachText}</p>
+          <label htmlFor="practice-advice" className="mt-4 block text-[19px] font-bold text-[#18181B]">
             {t.adviceLabel}
           </label>
           <textarea
@@ -65,7 +65,7 @@ export function PracticeScreen({ language }: { language: Language }) {
             maxLength={300}
             value={text}
             onChange={(e) => setAdvice(e.target.value)}
-            className="mt-2 w-full rounded-[18px] bg-[#FFFFFF] border-2 border-[#18181B] px-4 py-3 text-[19px] leading-[27px] text-[#18181B]"
+            className="mt-2 w-full rounded-[18px] bg-[#FFFFFF] border-2 border-[#18181B] px-4 py-3 text-[21px] leading-[30px] text-[#18181B]"
           />
           <a
             href={shareUrl}
@@ -104,22 +104,22 @@ export function PracticeScreen({ language }: { language: Language }) {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h2 ref={headingRef} tabIndex={-1} className="text-[25px] font-extrabold leading-[32px] text-[#18181B] outline-none">
+        <h2 ref={headingRef} tabIndex={-1} className="text-[27px] font-extrabold leading-[35px] text-[#18181B] outline-none">
           {t.title}
         </h2>
-        <p className="mt-1 text-[18px] font-semibold text-[#52525B]">{t.progress(index + 1, total)}</p>
+        <p className="mt-1 text-[20px] font-semibold text-[#52525B]">{t.progress(index + 1, total)}</p>
       </div>
 
       <section className="rounded-[26px] bg-[#EFEAFC] border-2 border-[#18181B] p-5">
-        <p className="text-[17px] font-bold text-[#52525B]">{question.sender[language]}</p>
-        <p className="mt-2 rounded-[20px] rounded-tl-[6px] bg-[#FFFFFF] border-2 border-[#18181B] px-4 py-3.5 text-[20px] font-semibold leading-[29px] text-[#18181B] break-words">
+        <p className="text-[19px] font-bold text-[#52525B]">{question.sender[language]}</p>
+        <p className="mt-2 rounded-[20px] rounded-tl-[6px] bg-[#FFFFFF] border-2 border-[#18181B] px-4 py-3.5 text-[22px] font-semibold leading-[32px] text-[#18181B] break-words">
           {question.message[language]}
         </p>
       </section>
 
       {!answered && (
         <div className="space-y-3">
-          <p className="text-[21px] font-extrabold text-[#18181B] text-center">{t.question}</p>
+          <p className="text-[23px] font-extrabold text-[#18181B] text-center">{t.question}</p>
           <button
             type="button"
             onClick={() => setAnswers([...answers, true])}
@@ -144,7 +144,7 @@ export function PracticeScreen({ language }: { language: Language }) {
           <section
             className={`rounded-[26px] border-2 border-[#18181B] p-5 ${correct ? 'bg-[#ECFDF3]' : 'bg-[#FFFBEB]'}`}
           >
-            <p className="flex items-center gap-3 text-[22px] font-extrabold leading-[29px] text-[#18181B]">
+            <p className="flex items-center gap-3 text-[24px] font-extrabold leading-[32px] text-[#18181B]">
               <span className={`w-10 h-10 rounded-full border-2 border-[#18181B] flex items-center justify-center shrink-0 ${correct ? 'bg-[#5CE094]' : 'bg-[#F6C344]'}`}>
                 {correct ? (
                   <Check aria-hidden="true" className="w-6 h-6" strokeWidth={3} />
@@ -154,7 +154,7 @@ export function PracticeScreen({ language }: { language: Language }) {
               </span>
               {correct ? t.right : t.wrong}
             </p>
-            <p className="mt-3 text-[20px] leading-[29px] text-[#18181B]">
+            <p className="mt-3 text-[22px] leading-[32px] text-[#18181B]">
               <strong>{question.isScam ? t.isScam : t.isOk}</strong> {question.why[language]}
             </p>
           </section>

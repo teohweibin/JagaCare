@@ -38,7 +38,7 @@ export function Header({ screen, language, onBack, onSelectLanguage, onOpenFamil
     <button
       type="button"
       onClick={onClick}
-      className="min-w-[52px] flex flex-col items-center gap-0.5 text-[14px] font-bold leading-[18px] text-[#18181B] whitespace-nowrap cursor-pointer active:scale-[0.97] transition-transform"
+      className="min-w-[52px] flex flex-col items-center gap-0.5 text-[15px] font-bold leading-[19px] text-[#18181B] whitespace-nowrap cursor-pointer active:scale-[0.97] transition-transform"
       {...extra}
     >
       <span className="w-[46px] h-[46px] rounded-full bg-[#FFFFFF] border-2 border-[#18181B] flex items-center justify-center">
@@ -61,7 +61,7 @@ export function Header({ screen, language, onBack, onSelectLanguage, onOpenFamil
         <button
           type="button"
           onClick={onBack}
-          className="flex items-center gap-2 min-h-[48px] text-[19px] font-bold text-[#18181B] cursor-pointer active:scale-[0.98] transition-transform"
+          className="flex items-center gap-2 min-h-[48px] text-[21px] font-bold text-[#18181B] cursor-pointer active:scale-[0.98] transition-transform"
         >
           <span className="w-[46px] h-[46px] rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0">
             <ArrowLeft aria-hidden="true" className="w-6 h-6" strokeWidth={2.5} />
@@ -92,7 +92,7 @@ export function Header({ screen, language, onBack, onSelectLanguage, onOpenFamil
                     onSelectLanguage(code);
                     setIsMenuOpen(false);
                   }}
-                  className={`w-full min-h-[54px] px-4 rounded-full border-2 border-[#18181B] flex items-center justify-between text-[18px] font-bold cursor-pointer ${
+                  className={`w-full min-h-[54px] px-4 rounded-full border-2 border-[#18181B] flex items-center justify-between text-[20px] font-bold cursor-pointer ${
                     language === code ? 'bg-[#8257E5] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
                   }`}
                 >

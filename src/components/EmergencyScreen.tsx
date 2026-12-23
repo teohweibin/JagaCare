@@ -16,7 +16,7 @@ interface EmergencyScreenProps {
 }
 
 const STEP_BUTTON =
-  'mt-3 w-full min-h-[60px] px-5 py-3 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-2.5 text-[19px] font-extrabold leading-[25px] text-center cursor-pointer active:scale-[0.99] transition-transform';
+  'mt-3 w-full min-h-[60px] px-5 py-3 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-2.5 text-[21px] font-extrabold leading-[28px] text-center cursor-pointer active:scale-[0.99] transition-transform';
 
 const SCENARIO_ORDER: EmergencyScenario[] = ['money', 'apk', 'otp'];
 
@@ -50,10 +50,10 @@ export function EmergencyScreen({
             <ShieldAlert className="w-7 h-7 text-[#FFFFFF]" strokeWidth={2.4} />
           </div>
           <div>
-            <h2 className="text-[24px] font-extrabold leading-[31px] text-[#7F1D1D]">
+            <h2 className="text-[26px] font-extrabold leading-[34px] text-[#7F1D1D]">
               {t.alertTitle}
             </h2>
-            <p className="mt-1 text-[18px] leading-[26px] font-medium text-[#7F1D1D]">
+            <p className="mt-1 text-[20px] leading-[29px] font-medium text-[#7F1D1D]">
               {t.alertSub}
             </p>
           </div>
@@ -62,7 +62,7 @@ export function EmergencyScreen({
 
       {/* 3 Pill Scenario Selector Tabs */}
       <div>
-      <h3 id="scenario-question" className="mb-3 text-[22px] font-extrabold leading-[29px] text-[#18181B]">
+      <h3 id="scenario-question" className="mb-3 text-[24px] font-extrabold leading-[32px] text-[#18181B]">
         {t.questionTitle}
       </h3>
       <div
@@ -79,7 +79,7 @@ export function EmergencyScreen({
               role="tab"
               aria-selected={isActive}
               onClick={() => setScenario(key)}
-              className={`flex-1 min-h-[58px] px-4 py-2.5 rounded-full text-[18px] font-bold leading-[24px] cursor-pointer transition-colors active:scale-[0.98] ${
+              className={`flex-1 min-h-[58px] px-4 py-2.5 rounded-full text-[20px] font-bold leading-[27px] cursor-pointer transition-colors active:scale-[0.98] ${
                 isActive
                   ? 'bg-[#DC2626] text-[#FFFFFF] border-2 border-[#18181B]'
                   : 'bg-[#FFFFFF] text-[#DC2626] border-2 border-[#DC2626] hover:bg-[#FEF2F2]'
@@ -100,20 +100,20 @@ export function EmergencyScreen({
             className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-4"
           >
             <div className="flex items-start gap-3">
-              <span className="w-10 h-10 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center text-[20px] font-extrabold text-[#18181B] shrink-0 tabular-nums">
+              <span className="w-10 h-10 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center text-[22px] font-extrabold text-[#18181B] shrink-0 tabular-nums">
                 {idx + 1}
               </span>
-              <p className="min-w-0 pt-1.5 text-[20px] font-extrabold leading-[28px] text-[#18181B]">
+              <p className="min-w-0 pt-1.5 text-[22px] font-extrabold leading-[31px] text-[#18181B]">
                 {step.todo}
               </p>
             </div>
 
             <div className="mt-3 rounded-[18px] bg-[#FFF6DB] px-4 py-3">
-              <p className="flex items-center gap-2 text-[18px] font-extrabold leading-[25px] text-[#78350F]">
+              <p className="flex items-center gap-2 text-[20px] font-extrabold leading-[28px] text-[#78350F]">
                 <Lightbulb aria-hidden="true" className="w-5 h-5 shrink-0" strokeWidth={2.5} />
                 {t.whyLabel}
               </p>
-              <p className="mt-0.5 text-[18px] leading-[27px] text-[#18181B]">{step.why}</p>
+              <p className="mt-0.5 text-[20px] leading-[30px] text-[#18181B]">{step.why}</p>
             </div>
 
             {step.action === 'bank' && (
@@ -161,10 +161,10 @@ export function EmergencyScreen({
 
       {/* Official Malaysian Bank Hotlines Card */}
       <section ref={banksRef} className="scroll-mt-3 rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6">
-        <h3 className="text-[21px] font-extrabold leading-[28px] text-[#18181B]">
+        <h3 className="text-[23px] font-extrabold leading-[31px] text-[#18181B]">
           {t.bankHotlinesTitle}
         </h3>
-        <p className="mt-1 text-[17px] leading-[24px] text-[#52525B]">
+        <p className="mt-1 text-[19px] leading-[27px] text-[#52525B]">
           {t.bankHotlinesSub}
         </p>
 
@@ -176,14 +176,14 @@ export function EmergencyScreen({
               className="w-full min-h-[60px] px-5 py-3 rounded-[22px] bg-[#EFEAFC] border-[1.8px] border-[#18181B] flex items-center justify-between gap-3 hover:bg-[#e1d7f9] active:scale-[0.99] transition-transform"
             >
               <span className="min-w-0">
-                <span className="block text-[18px] font-bold leading-[24px] text-[#18181B]">
+                <span className="block text-[20px] font-bold leading-[27px] text-[#18181B]">
                   {bank.name}
                 </span>
-                <span className="block text-[21px] font-extrabold leading-[29px] text-[#6D3FD6] tabular-nums">
+                <span className="block text-[23px] font-extrabold leading-[32px] text-[#6D3FD6] tabular-nums">
                   {bank.displayPhone}
                 </span>
                 {bank.hours && (
-                  <span className="block text-[16px] font-medium leading-[22px] text-[#3F3F46]">
+                  <span className="block text-[18px] font-medium leading-[25px] text-[#3F3F46]">
                     {bank.hours === '24h' ? t.bankHours24 : t.bankHours(bank.hours.open, bank.hours.close)}
                   </span>
                 )}

@@ -19,20 +19,20 @@ export function AlertsScreen({ language, onOpenPractice }: { language: Language;
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h2 className="text-[25px] font-extrabold leading-[32px] text-[#18181B]">{l.alertsTitle}</h2>
-        <p className="mt-1 text-[18px] leading-[26px] text-[#52525B]">{l.alertsText}</p>
+        <h2 className="text-[27px] font-extrabold leading-[35px] text-[#18181B]">{l.alertsTitle}</h2>
+        <p className="mt-1 text-[20px] leading-[29px] text-[#52525B]">{l.alertsText}</p>
       </div>
 
       <section
         aria-labelledby="practice-heading"
         className="rounded-[26px] bg-[#EFEAFC] border-2 border-[#18181B] p-5"
       >
-        <h3 id="practice-heading" className="text-[22px] font-extrabold leading-[29px] text-[#18181B]">{p.homeTitle}</h3>
-        <p className="mt-1.5 text-[18px] leading-[26px] text-[#18181B]">{p.homeText}</p>
+        <h3 id="practice-heading" className="text-[24px] font-extrabold leading-[32px] text-[#18181B]">{p.homeTitle}</h3>
+        <p className="mt-1.5 text-[20px] leading-[29px] text-[#18181B]">{p.homeText}</p>
         <button
           type="button"
           onClick={onOpenPractice}
-          className="mt-4 w-full min-h-[60px] px-6 py-3 rounded-full bg-[#8257E5] border-2 border-[#18181B] text-[20px] font-extrabold text-[#FFFFFF] cursor-pointer hover:bg-[#7446dd] active:scale-[0.99] transition-transform"
+          className="mt-4 w-full min-h-[60px] px-6 py-3 rounded-full bg-[#8257E5] border-2 border-[#18181B] text-[22px] font-extrabold text-[#FFFFFF] cursor-pointer hover:bg-[#7446dd] active:scale-[0.99] transition-transform"
         >
           {getPracticeScores().length > 0 ? p.homeAgain : p.homeButton}
         </button>
@@ -47,8 +47,8 @@ export function AlertsScreen({ language, onOpenPractice }: { language: Language;
                 <Icon aria-hidden="true" className="w-6 h-6 text-[#DC2626]" strokeWidth={2.4} />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[20px] font-extrabold leading-[26px] text-[#18181B]">{title}</h3>
-                <p className="mt-1 text-[18px] leading-[26px] text-[#18181B]">{advice}</p>
+                <h3 className="text-[22px] font-extrabold leading-[29px] text-[#18181B]">{title}</h3>
+                <p className="mt-1 text-[20px] leading-[29px] text-[#18181B]">{advice}</p>
               </div>
             </li>
           );

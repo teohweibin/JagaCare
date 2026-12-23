@@ -45,3 +45,8 @@
 @keyframes guide-press-right {
   50% { transform: translateX(6px); }
 }
+
+
+/* Home posters: swipe sideways without a scrollbar. */
+.poster-track { scrollbar-width: none; }
+.poster-track::-webkit-scrollbar { display: none; }
