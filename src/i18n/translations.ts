@@ -15,6 +15,8 @@ export interface BankHotline {
   name: string;
   displayPhone: string;
   telHref: string;
+  /** Hours the bank publishes for this line. Left out when the bank does not say. */
+  hours?: '24h' | { open: number; close: number };
 }
 
 export interface PortalInfo {
@@ -233,6 +235,8 @@ export interface TranslationBundle {
     hijackWarningMessage: string;
     bankHotlinesTitle: string;
     bankHotlinesSub: string;
+    bankHours24: string;
+    bankHours: (open: number, close: number) => string;
   };
   onboarding: {
     skipButton: string;
@@ -267,14 +271,29 @@ export interface TranslationBundle {
   };
 }
 
+// From the banks' own websites on 23 Dec 2026, using the scam or fraud line where there is one. CIMB,
+// RHB, Hong Leong, HSBC, OCBC and GXBank were read from search summaries of those sites. Call to check before a public event: a wrong number here could cost someone their savings.
 export const BANK_HOTLINES: BankHotline[] = [
-  { name: 'Maybank 24/7 Fraud', displayPhone: '1300-88-6688', telHref: 'tel:1300886688' },
-  { name: 'CIMB Fraud Hotline', displayPhone: '03-6204-7788', telHref: 'tel:0362047788' },
-  { name: 'Public Bank Hotline', displayPhone: '03-2177-3555', telHref: 'tel:0321773555' },
-  { name: 'RHB Customer Care', displayPhone: '03-9206-8118', telHref: 'tel:0392068118' },
-  { name: 'Hong Leong Bank', displayPhone: '03-7626-8899', telHref: 'tel:0376268899' },
-  { name: 'AmBank Contact Centre', displayPhone: '03-2178-8888', telHref: 'tel:0321788888' },
-  { name: 'Bank Islam Hotline', displayPhone: '03-2690-0900', telHref: 'tel:0326900900' },
+  { name: 'Maybank', displayPhone: '03-5891-4744', telHref: 'tel:0358914744', hours: '24h' },
+  { name: 'CIMB', displayPhone: '03-6204-7788', telHref: 'tel:0362047788', hours: '24h' },
+  { name: 'Public Bank', displayPhone: '03-2177-3555', telHref: 'tel:0321773555', hours: '24h' },
+  { name: 'RHB', displayPhone: '03-9206-8118', telHref: 'tel:0392068118', hours: '24h' },
+  { name: 'Hong Leong Bank', displayPhone: '03-7626-8899', telHref: 'tel:0376268899', hours: '24h' },
+  { name: 'AmBank', displayPhone: '03-2178-8888', telHref: 'tel:0321788888', hours: { open: 9, close: 21 } },
+  { name: 'Bank Islam', displayPhone: '03-2690-0900', telHref: 'tel:0326900900', hours: '24h' },
+  { name: 'BSN', displayPhone: '03-2613-1900', telHref: 'tel:0326131900' },
+  { name: 'Bank Rakyat', displayPhone: '1300-80-5454', telHref: 'tel:1300805454' },
+  { name: 'Affin Bank', displayPhone: '03-8230-2222', telHref: 'tel:0382302222', hours: { open: 8, close: 24 } },
+  { name: 'Alliance Bank', displayPhone: '03-5516-9800', telHref: 'tel:0355169800', hours: '24h' },
+  { name: 'Agrobank', displayPhone: '1300-88-2476', telHref: 'tel:1300882476', hours: { open: 9, close: 19 } },
+  { name: 'Bank Muamalat', displayPhone: '03-2615-8000', telHref: 'tel:0326158000' },
+  { name: 'MBSB Bank', displayPhone: '03-2083-7900', telHref: 'tel:0320837900', hours: '24h' },
+  { name: 'HSBC', displayPhone: '03-8800-7420', telHref: 'tel:0388007420', hours: '24h' },
+  { name: 'OCBC', displayPhone: '03-8317-5000', telHref: 'tel:0383175000', hours: '24h' },
+  { name: 'UOB', displayPhone: '03-2612-8100', telHref: 'tel:0326128100', hours: '24h' },
+  { name: 'Standard Chartered', displayPhone: '03-7849-6888', telHref: 'tel:0378496888', hours: '24h' },
+  { name: 'GXBank', displayPhone: '03-7498-3188', telHref: 'tel:0374983188', hours: '24h' },
+  { name: 'Touch ’n Go eWallet', displayPhone: '03-5022-3888', telHref: 'tel:0350223888', hours: '24h' },
 ];
 
 export const PORTAL_URLS: Record<PortalInfo['id'], string> = {
@@ -520,7 +539,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         money: {
           tabLabel: 'Sent Money / Bank Info',
           steps: [
-            "Call your bank's 24/7 Fraud Hotline using the official numbers below (never use phone numbers from the scam message).",
+            "Call your bank's hotline using the official numbers below (never use phone numbers from the scam message).",
             "Call Malaysia's National Scam Response Centre (NSRC) at 997 immediately (open 24/7).",
             'Take screenshots of all chat messages, phone numbers, and transfer receipts for a police report.',
           ],
@@ -546,8 +565,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       warnFamilyCta: 'Warn Family About Account Hijack',
       hijackWarningMessage:
         'URGENT: My WhatsApp or Telegram may have been hijacked. Please ignore any messages asking for money or OTP codes from my account until I call you.',
-      bankHotlinesTitle: 'Official Malaysian Bank 24/7 Hotlines',
-      bankHotlinesSub: 'Tap any number below to call directly',
+      bankHotlinesTitle: 'Official Malaysian Bank Hotlines',
+      bankHotlinesSub: 'Tap your bank to call. No answer or closed? Call 997, open 24 hours.',
+      bankHours24: 'Open 24 hours',
+      bankHours: (open, close) => `Open ${open}am to ${close === 24 ? 'midnight' : `${close - 12}pm`}`,
     },
     onboarding: {
       skipButton: 'Skip',
@@ -821,7 +842,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         money: {
           tabLabel: 'Hantar Wang / Maklumat Bank',
           steps: [
-            'Hubungi Talian Penipuan 24/7 bank anda menggunakan nombor rasmi di bawah (jangan guna nombor dari mesej penipu).',
+            'Hubungi talian bank anda menggunakan nombor rasmi di bawah (jangan guna nombor dari mesej penipu).',
             'Hubungi Pusat Respons Penipuan Kebangsaan (NSRC) di talian 997 dengan segera (24/7).',
             'Simpan tangkapan skrin semua mesej sembang, nombor telefon, dan resit pemindahan wang untuk laporan polis.',
           ],
@@ -847,8 +868,11 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       warnFamilyCta: 'Beri Amaran Akaun Digodam Kepada Keluarga',
       hijackWarningMessage:
         'SEGERA: WhatsApp atau Telegram saya mungkin telah diambil alih. Sila abaikan sebarang mesej daripada akaun saya yang meminta wang atau kod OTP sehingga saya menghubungi anda.',
-      bankHotlinesTitle: 'Talian Rasmi 24/7 Bank Malaysia',
-      bankHotlinesSub: 'Tekan mana-mana nombor di bawah untuk terus menelefon',
+      bankHotlinesTitle: 'Talian Rasmi Bank Malaysia',
+      bankHotlinesSub: 'Tekan bank anda untuk menelefon. Tidak dijawab atau tutup? Hubungi 997, dibuka 24 jam.',
+      bankHours24: 'Dibuka 24 jam',
+      bankHours: (open, close) =>
+        `${open} pagi hingga ${close === 24 ? '12 tengah malam' : `${close - 12} malam`}`,
     },
     onboarding: {
       skipButton: 'Langkau',
@@ -1122,7 +1146,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         money: {
           tabLabel: '已转账 / 给了银行资料',
           steps: [
-            '马上使用下方官方电话拨打银行 24 小时防诈骗热线（千万不要拨打骗子消息里的号码）。',
+            '马上使用下方官方电话拨打您银行的热线（千万不要拨打骗子消息里的号码）。',
             '立刻拨打马来西亚国家诈骗应对中心（NSRC）24 小时热线 997。',
             '把聊天记录、对方电话号码和转账收据都截图保存，方便报警报案。',
           ],
@@ -1148,8 +1172,11 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       warnFamilyCta: '通知家人账号可能被盗',
       hijackWarningMessage:
         '紧急通知：我的 WhatsApp 或 Telegram 账号可能被盗用了。在接到我亲自电话确认之前，千万不要相信我账号发出的借钱、转账或索要验证码消息！',
-      bankHotlinesTitle: '马来西亚各大银行 24 小时官方热线',
-      bankHotlinesSub: '点击下方任意号码即可直接拨打',
+      bankHotlinesTitle: '马来西亚各大银行官方热线',
+      bankHotlinesSub: '点击您的银行即可拨打。没人接或已休息？请打 997，24 小时服务。',
+      bankHours24: '24 小时服务',
+      bankHours: (open, close) =>
+        `早上 ${open} 点至${close === 24 ? '午夜 12 点' : `晚上 ${close - 12} 点`}`,
     },
     onboarding: {
       skipButton: '跳过',

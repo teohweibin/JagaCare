@@ -128,7 +128,7 @@ export function EmergencyScreen({
         )}
       </section>
 
-      {/* Official Malaysian Bank 24/7 Hotlines Card */}
+      {/* Official Malaysian Bank Hotlines Card */}
       <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6">
         <h3 className="text-[21px] font-extrabold leading-[28px] text-[#18181B]">
           {t.bankHotlinesTitle}
@@ -142,14 +142,23 @@ export function EmergencyScreen({
             <a
               key={bank.name}
               href={bank.telHref}
-              className="w-full min-h-[54px] px-5 py-3 rounded-full bg-[#EFEAFC] border-[1.8px] border-[#18181B] flex items-center justify-between gap-3 hover:bg-[#e1d7f9] active:scale-[0.99] transition-transform"
+              className="w-full min-h-[60px] px-5 py-3 rounded-[22px] bg-[#EFEAFC] border-[1.8px] border-[#18181B] flex items-center justify-between gap-3 hover:bg-[#e1d7f9] active:scale-[0.99] transition-transform"
             >
-              <span className="text-[17px] sm:text-[18px] font-bold text-[#18181B]">
-                {bank.name}
+              <span className="min-w-0">
+                <span className="block text-[18px] font-bold leading-[24px] text-[#18181B]">
+                  {bank.name}
+                </span>
+                <span className="block text-[21px] font-extrabold leading-[29px] text-[#6D3FD6] tabular-nums">
+                  {bank.displayPhone}
+                </span>
+                {bank.hours && (
+                  <span className="block text-[16px] font-medium leading-[22px] text-[#3F3F46]">
+                    {bank.hours === '24h' ? t.bankHours24 : t.bankHours(bank.hours.open, bank.hours.close)}
+                  </span>
+                )}
               </span>
-              <span className="inline-flex items-center gap-2 text-[17px] sm:text-[18px] font-extrabold text-[#8257E5] shrink-0 tabular-nums">
-                <PhoneCall className="w-4 h-4 shrink-0" strokeWidth={2.5} />
-                <span>{bank.displayPhone}</span>
+              <span className="w-12 h-12 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0">
+                <PhoneCall aria-hidden="true" className="w-6 h-6 text-[#18181B]" strokeWidth={2.4} />
               </span>
             </a>
           ))}
