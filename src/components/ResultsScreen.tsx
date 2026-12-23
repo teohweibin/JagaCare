@@ -290,19 +290,21 @@ export function ResultsScreen({
   }
 
   if (error) {
-    // Photo problems are stored as a code so the message follows the chosen language.
-    const photoProblem =
-      error === 'unreadable' || error === 'failed' ? t.results.imageProblem[error] : null;
+    // Stored as a code so the message follows the chosen language.
+    const problem =
+      error === 'unreadable' || error === 'failed'
+        ? t.results.checkProblem[submittedInput?.type === 'audio' ? 'audio' : 'image'][error]
+        : null;
     return (
       <div className="rounded-[26px] bg-[#FEF2F2] border-2 border-[#DC2626] p-6 text-center">
         <div className="mx-auto w-14 h-14 rounded-full bg-[#DC2626] border-2 border-[#18181B] flex items-center justify-center">
           <AlertOctagon className="w-7 h-7 text-[#FFFFFF]" strokeWidth={2.4} />
         </div>
         <h2 className="mt-4 text-[23px] font-extrabold leading-[31px] text-[#7F1D1D]">
-          {photoProblem?.title ?? t.results.errorTitle}
+          {problem?.title ?? t.results.errorTitle}
         </h2>
         <p className="mt-2 text-[18px] leading-[26px] text-[#7F1D1D]">
-          {photoProblem?.text ?? error}
+          {problem?.text ?? error}
         </p>
         <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
           <button

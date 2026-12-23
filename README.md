@@ -6,9 +6,11 @@
 
 **Try it:** [jaga-care.vercel.app](https://jaga-care.vercel.app/)
 
-This repository deploys to Vercel as a free product demo. Message checks use local example-based rules to show the **STOP**, **WAIT**, and **SAFE** journeys; there is no Gemini request for them. Voice notes are not read or uploaded; the demo explains this on its result screen.
+This repository deploys to Vercel as a free product demo.
 
-**Photo and screenshot checks.** The Vercel function `api/check-image.ts` sends the photo to Google Gemini, which returns a verdict and an explanation in all three languages. To turn it on, add `GEMINI_API_KEY` (from [Google AI Studio](https://aistudio.google.com/apikey)) in Vercel → Project → Settings → Environment Variables, then redeploy. `GEMINI_MODEL` optionally changes the model. JagaCare does not store the photo, but on Gemini's free tier Google may use submitted content to improve its products; the paid tier does not. Without the key, the app says it could not check the photo.
+**Messages, photos and voice notes.** The Vercel function `api/check-content.ts` sends the content to Google Gemini, which returns a verdict and an explanation in all three languages. To turn it on, add `GEMINI_API_KEY` (from [Google AI Studio](https://aistudio.google.com/apikey)) in Vercel → Project → Settings → Environment Variables, then redeploy. `GEMINI_MODEL` optionally changes the main model; a lighter model takes over when it is busy. The code never shows **SAFE** when the content asks for money, codes, links or apps. If Gemini can't be reached, messages fall back to simple word rules that can say **STOP** or **WAIT** but never **SAFE**, and photos and voice notes say they could not be checked. JagaCare does not store the content, but on Gemini's free tier Google may use it to improve its products; the paid tier does not.
+
+**Spot the Scam practice.** Two matched sets of five messages (`src/i18n/practice.ts`) give a first and a later score, kept only on the device. Afterwards the senior can send their own advice to family on WhatsApp.
 
 **Live PenipuMY lookups (optional).** The **Phone** and **Bank** tabs ask two small Vercel functions, `api/check-phone.ts` and `api/check-bank.ts`, for live scam reports from [PenipuMY](https://penipu.my). Police reports, verified reports, a fraud mark, or a BNM alert turn the verdict into **STOP**, and the report counts are shown on the result. To turn this on, add `PENIPUMY_KEY` in Vercel → Project → Settings → Environment Variables, then redeploy. The key is only read on the server and is never sent to the browser. Without the key, or if PenipuMY can't be reached, the app quietly falls back to the local rules.
 
@@ -28,7 +30,7 @@ Built around Malaysian scam patterns: fake PDRM/LHDN calls, Macau Scam, mule acc
 | --- | --- | --- |
 | Message | Pasted text | Analyses wording, links, urgency tactics |
 | Message | Screenshot (≤20 MB) | Reads the image for fake bank alerts, fake receipts, suspicious links |
-| Message | Voice note (≤18 MB) | Listens for scam scripts and pressure tactics |
+| Message | Voice note (≤4 MB) | Listens for scam scripts and pressure tactics |
 | Phone | Malaysian or foreign number | Rule checks + live PenipuMY scam-report lookup |
 | Bank | Account number + bank | Mule-account guidance; never returns SAFE |
 
@@ -67,7 +69,7 @@ The server computes its own assessment before calling the model and injects it a
 ### Prerequisites
 
 - Node 20+
-- No API key is needed for the public demo. For live PenipuMY lookups set `PENIPUMY_KEY`, and for photo checks `GEMINI_API_KEY` (in Vercel, or in a local `.env` file, which `npm run dev` reads)
+- No API key is needed for the public demo. For live PenipuMY lookups set `PENIPUMY_KEY`, and for AI checks `GEMINI_API_KEY` (in Vercel, or in a local `.env` file, which `npm run dev` reads)
 
 ### Install
 
@@ -131,7 +133,7 @@ A result looks like:
 ```
 api/check-phone.ts         Vercel function: PenipuMY phone lookup
 api/check-bank.ts          Vercel function: PenipuMY bank account lookup
-api/check-image.ts         Vercel function: reads a screenshot with Gemini
+api/check-content.ts       Vercel function: checks messages, photos and voice notes with Gemini
 api/_lib/penipumy.ts       Shared PenipuMY client (reads PENIPUMY_KEY on the server)
 server.ts                  Express server (full Gemini version), safety rules
 index.html                 Vite entry

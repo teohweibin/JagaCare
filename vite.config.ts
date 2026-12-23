@@ -4,7 +4,7 @@ import path from 'path';
 import {defineConfig, loadEnv} from 'vite';
 import type {Plugin} from 'vite';
 
-// Runs the Vercel functions in api/ during `npm run dev`, so live lookups and photo checks work locally.
+// Runs the Vercel functions in api/ during `npm run dev`, so live lookups and AI checks work locally.
 // The keys are read from .env into this Node process only; they never reach the browser.
 function localApi(): Plugin {
   return {
@@ -12,7 +12,7 @@ function localApi(): Plugin {
     apply: 'serve',
     configureServer(server) {
       Object.assign(process.env, loadEnv(server.config.mode, server.config.root, ['PENIPUMY_', 'GEMINI_']));
-      for (const route of ['check-phone', 'check-bank', 'check-image']) {
+      for (const route of ['check-phone', 'check-bank', 'check-content']) {
         server.middlewares.use(`/api/${route}`, async (req, res) => {
           try {
             const handlers = await server.ssrLoadModule(`/api/${route}.ts`);

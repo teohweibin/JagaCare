@@ -17,12 +17,13 @@ import {
 } from './utils/formatters';
 import { analyzeDemo, translateDemo } from './utils/demoAnalysis';
 import type { LiveLookup } from './utils/demoAnalysis';
-import { checkImage } from './utils/imageCheck';
+import { checkContent } from './utils/contentCheck';
 import { BackgroundShapes } from './components/BackgroundShapes';
 import { Header } from './components/Header';
 import { HomeScreen } from './components/HomeScreen';
 import { ResultsScreen, triggerExternalUrl } from './components/ResultsScreen';
 import { EmergencyScreen } from './components/EmergencyScreen';
+import { PracticeScreen } from './components/PracticeScreen';
 import { FamilyModal } from './components/FamilyModal';
 import { OnboardingGuide } from './components/OnboardingGuide';
 
@@ -196,7 +197,7 @@ export default function App() {
       const target = (event.state as { screen?: Screen } | null)?.screen;
       // Go back to the screen this history entry belongs to (e.g. Emergency → Results),
       // but only to Results if there is still a result to show.
-      if (target === 'emergency' || (target === 'results' && hasResultRef.current)) {
+      if (target === 'emergency' || target === 'practice' || (target === 'results' && hasResultRef.current)) {
         setScreen(target);
         return;
       }
@@ -276,11 +277,11 @@ export default function App() {
       try {
         const activeLang = langOverride ?? language;
         const [parsedResult] = await Promise.all([
-          input.type === 'image' && input.rawFile
-            ? checkImage(input.rawFile, activeLang, controller.signal)
-            : fetchLiveLookup(input, controller.signal).then((lookup) =>
+          input.type === 'phone' || input.type === 'bank'
+            ? fetchLiveLookup(input, controller.signal).then((lookup) =>
                 analyzeDemo(input, activeLang, lookup)
-              ),
+              )
+            : checkContent(input, activeLang, controller.signal),
           new Promise<void>((resolve, reject) => {
             const timeout = window.setTimeout(resolve, 650);
             controller.signal.addEventListener('abort', () => {
@@ -612,6 +613,7 @@ export default function App() {
               onUploadImage={handleUploadImage}
               onUploadAudio={handleUploadAudio}
               onOpenEmergency={() => navigateTo('emergency')}
+              onOpenPractice={() => navigateTo('practice')}
               onSelectHistory={handleSelectHistory}
               onClearHistory={handleClearHistory}
             />
@@ -639,6 +641,8 @@ export default function App() {
               onCheckExtractedPhone={handleUseExtractedPhone}
             />
           )}
+
+          {screen === 'practice' && <PracticeScreen language={language} />}
 
           {screen === 'emergency' && (
             <EmergencyScreen

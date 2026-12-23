@@ -38,6 +38,7 @@ export interface TranslationBundle {
     uploadPhotoTitle: string;
     uploadPhotoSub: string;
     uploadPhotoPrivacy: string;
+    messagePrivacy: string;
     pasteSectionTitle: string;
     pasteButton: string;
     clearButton: string;
@@ -50,8 +51,10 @@ export interface TranslationBundle {
     imageTooLargeError: string;
     tryExampleLabel: string;
     examples: ExampleItem[];
-    emergencyTitle: string;
-    emergencySub: string;
+    rescueTitle: string;
+    rescueText: string;
+    rescueButton: string;
+    rescueNow: string;
     recentChecksTitle: string;
     recentChecksClear: string;
     recentChecksEmpty: string;
@@ -113,7 +116,10 @@ export interface TranslationBundle {
   results: {
     loadingTitle: string;
     loadingPhotoTitle: string;
-    imageProblem: Record<'unreadable' | 'failed', { title: string; text: string }>;
+    checkProblem: Record<
+      'image' | 'audio',
+      Record<'unreadable' | 'failed', { title: string; text: string }>
+    >;
     loadingSub: string;
     cancelButton: string;
     errorTitle: string;
@@ -294,6 +300,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       uploadPhotoTitle: 'Upload Screenshot or Photo',
       uploadPhotoSub: 'Chat screenshots, letters, QR codes, or receipts',
       uploadPhotoPrivacy: 'The photo is sent to Google’s AI to be read. Hide bank card numbers and passwords first.',
+      messagePrivacy: 'Messages and voice notes are sent to Google’s AI to be checked. Leave out passwords and codes.',
       pasteSectionTitle: 'Paste Message Text',
       pasteButton: 'Paste',
       clearButton: 'Clear',
@@ -302,7 +309,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       clipboardError: 'Could not read your clipboard automatically. Please tap inside the box and paste.',
       checkMessageButton: 'Check Message',
       uploadAudioButton: 'Upload Voice Note / Audio',
-      audioTooLargeError: 'This audio file is too large. Please choose a file smaller than 18MB.',
+      audioTooLargeError: 'This audio file is too large. Please choose a file smaller than 4MB.',
       imageTooLargeError: 'This photo is too large. Please choose an image smaller than 20MB.',
       tryExampleLabel: 'Try an example:',
       examples: [
@@ -322,8 +329,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           text: 'Hi Ma, I just reached KL safely. Remember to take your afternoon medicine and drink more water. I will bring dinner back at 6:30pm!',
         },
       ],
-      emergencyTitle: 'Help! I Already Paid or Clicked a Link',
-      emergencySub: 'Calm step-by-step rescue & 997 hotline',
+      rescueTitle: 'Learn this before a scam happens',
+      rescueText: 'If you are ever scammed, call your bank and 997 straight away.',
+      rescueButton: 'Read the Calm Rescue Guide',
+      rescueNow: 'Already paid or clicked a link? Open it now.',
       recentChecksTitle: 'Recent Checks (Last 5)',
       recentChecksClear: 'Clear',
       recentChecksEmpty: 'No checks yet. Your last 5 message checks will be saved here so you can view them again anytime.',
@@ -385,9 +394,15 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     results: {
       loadingTitle: 'Checking safely for you...',
       loadingPhotoTitle: 'Reading your photo...',
-      imageProblem: {
-        unreadable: { title: 'We could not read this photo', text: 'Please take a clearer screenshot and try again. Do not reply or pay yet.' },
-        failed: { title: 'We could not check this photo', text: 'This does not mean it is safe. Do not reply or pay yet. Try again, or ask your family to look at it.' },
+      checkProblem: {
+        image: {
+          unreadable: { title: 'We could not read this photo', text: 'Please take a clearer screenshot and try again. Do not reply or pay yet.' },
+          failed: { title: 'We could not check this photo', text: 'This does not mean it is safe. Do not reply or pay yet. Try again, or ask your family to look at it.' },
+        },
+        audio: {
+          unreadable: { title: 'We could not hear this clearly', text: 'Please try a clearer recording. Do not reply or pay yet.' },
+          failed: { title: 'We could not check this voice note', text: 'This does not mean it is safe. Do not reply or pay yet. Try again, or ask your family to look at it.' },
+        },
       },
       loadingSub: 'Please wait a moment. Do not reply or click anything yet.',
       cancelButton: 'Cancel',
@@ -500,7 +515,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
     emergency: {
       alertTitle: 'Calm Rescue Guide',
-      alertSub: 'Take a deep breath. Follow these clear steps right now.',
+      alertSub: 'Learn these steps before you need them. If it has already happened, take a deep breath and follow them now.',
       scenarios: {
         money: {
           tabLabel: 'Sent Money / Bank Info',
@@ -586,6 +601,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       uploadPhotoTitle: 'Muat Naik Tangkapan Skrin atau Gambar',
       uploadPhotoSub: 'Tangkapan skrin sembang, surat, kod QR, atau resit',
       uploadPhotoPrivacy: 'Gambar dihantar kepada AI Google untuk dibaca. Tutup nombor kad bank dan kata laluan dahulu.',
+      messagePrivacy: 'Mesej dan nota suara dihantar kepada AI Google untuk disemak. Jangan masukkan kata laluan dan kod.',
       pasteSectionTitle: 'Tampal Teks Mesej',
       pasteButton: 'Tampal',
       clearButton: 'Padam',
@@ -594,7 +610,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       clipboardError: 'Tidak dapat membaca papan keratan secara automatik. Sila tekan kotak dan tampal.',
       checkMessageButton: 'Semak Mesej',
       uploadAudioButton: 'Muat Naik Nota Suara / Audio',
-      audioTooLargeError: 'Fail audio ini terlalu besar. Sila pilih fail yang kurang daripada 18MB.',
+      audioTooLargeError: 'Fail audio ini terlalu besar. Sila pilih fail yang kurang daripada 4MB.',
       imageTooLargeError: 'Gambar ini terlalu besar. Sila pilih gambar yang kurang daripada 20MB.',
       tryExampleLabel: 'Cuba contoh:',
       examples: [
@@ -614,8 +630,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           text: 'Hai Mak, saya baru sampai di KL dengan selamat. Ingat makan ubat petang dan minum banyak air ya. Nanti saya bawa balik makan malam pukul 6:30 petang!',
         },
       ],
-      emergencyTitle: 'Tolong! Saya Sudah Bayar atau Tekan Pautan',
-      emergencySub: 'Panduan penyelamatan tenang & talian 997',
+      rescueTitle: 'Baca ini sebelum kena tipu',
+      rescueText: 'Jika anda ditipu, terus hubungi bank anda dan 997.',
+      rescueButton: 'Baca Panduan Penyelamatan Tenang',
+      rescueNow: 'Sudah bayar atau tekan pautan? Buka sekarang.',
       recentChecksTitle: 'Semakan Terkini (5 Terakhir)',
       recentChecksClear: 'Padam',
       recentChecksEmpty: 'Belum ada semakan lagi. 5 semakan mesej terakhir anda akan disimpan di sini supaya anda boleh melihatnya semula bila-bila masa.',
@@ -677,9 +695,15 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     results: {
       loadingTitle: 'Sedang menyemak dengan selamat...',
       loadingPhotoTitle: 'Sedang membaca gambar anda...',
-      imageProblem: {
-        unreadable: { title: 'Kami tidak dapat membaca gambar ini', text: 'Sila ambil tangkapan skrin yang lebih jelas dan cuba lagi. Jangan balas atau bayar dahulu.' },
-        failed: { title: 'Kami tidak dapat menyemak gambar ini', text: 'Ini tidak bermaksud ia selamat. Jangan balas atau bayar dahulu. Cuba lagi, atau minta keluarga melihatnya.' },
+      checkProblem: {
+        image: {
+          unreadable: { title: 'Kami tidak dapat membaca gambar ini', text: 'Sila ambil tangkapan skrin yang lebih jelas dan cuba lagi. Jangan balas atau bayar dahulu.' },
+          failed: { title: 'Kami tidak dapat menyemak gambar ini', text: 'Ini tidak bermaksud ia selamat. Jangan balas atau bayar dahulu. Cuba lagi, atau minta keluarga melihatnya.' },
+        },
+        audio: {
+          unreadable: { title: 'Kami tidak dapat mendengar ini dengan jelas', text: 'Sila cuba rakaman yang lebih jelas. Jangan balas atau bayar dahulu.' },
+          failed: { title: 'Kami tidak dapat menyemak nota suara ini', text: 'Ini tidak bermaksud ia selamat. Jangan balas atau bayar dahulu. Cuba lagi, atau minta keluarga melihatnya.' },
+        },
       },
       loadingSub: 'Sila tunggu sebentar. Jangan balas atau tekan apa-apa lagi.',
       cancelButton: 'Batal',
@@ -792,7 +816,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
     emergency: {
       alertTitle: 'Panduan Penyelamatan Tenang',
-      alertSub: 'Tarik nafas dalam-dalam. Ikuti langkah jelas ini sekarang.',
+      alertSub: 'Pelajari langkah ini sebelum anda memerlukannya. Jika sudah terjadi, tarik nafas dalam-dalam dan ikutinya sekarang.',
       scenarios: {
         money: {
           tabLabel: 'Hantar Wang / Maklumat Bank',
@@ -878,6 +902,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       uploadPhotoTitle: '上传截图或照片',
       uploadPhotoSub: '聊天截图、信件、二维码或转账收据',
       uploadPhotoPrivacy: '照片会传给 Google 的 AI 来读取。请先遮住银行卡号和密码。',
+      messagePrivacy: '消息和语音会传给 Google 的 AI 来检查。请不要包含密码和验证码。',
       pasteSectionTitle: '粘贴消息文字',
       pasteButton: '粘贴',
       clearButton: '清空',
@@ -886,7 +911,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       clipboardError: '无法自动读取剪贴板，请点击输入框后手动粘贴。',
       checkMessageButton: '检查消息',
       uploadAudioButton: '上传语音 / 录音文件',
-      audioTooLargeError: '这个语音文件太大了，请选择小于 18MB 的文件。',
+      audioTooLargeError: '这个语音文件太大了，请选择小于 4MB 的文件。',
       imageTooLargeError: '这张图片太大了，请选择小于 20MB 的图片。',
       tryExampleLabel: '试试例子：',
       examples: [
@@ -906,8 +931,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           text: '妈，我刚安全到吉隆坡了。记得吃下午的药，多喝水。我晚上6点半带晚饭回来！',
         },
       ],
-      emergencyTitle: '救命！我已经转钱或点了链接',
-      emergencySub: '冷静急救步骤与 997 热线',
+      rescueTitle: '被骗之前，先学会这一招',
+      rescueText: '万一被骗，马上打给银行和 997。',
+      rescueButton: '阅读冷静急救指南',
+      rescueNow: '已经转钱或点了链接？现在就打开。',
       recentChecksTitle: '最近检查记录（最近 5 条）',
       recentChecksClear: '清空',
       recentChecksEmpty: '还没有检查记录。您最近检查过的 5 条消息会自动保存在这里，方便随时回来查看。',
@@ -969,9 +996,15 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     results: {
       loadingTitle: '正在为您安全检查中……',
       loadingPhotoTitle: '正在读取您的照片……',
-      imageProblem: {
-        unreadable: { title: '我们看不清这张照片', text: '请重新截一张更清楚的图再试。先不要回复或付钱。' },
-        failed: { title: '我们没能检查这张照片', text: '这不代表安全。先不要回复或付钱。请再试一次，或请家人帮忙看看。' },
+      checkProblem: {
+        image: {
+          unreadable: { title: '我们看不清这张照片', text: '请重新截一张更清楚的图再试。先不要回复或付钱。' },
+          failed: { title: '我们没能检查这张照片', text: '这不代表安全。先不要回复或付钱。请再试一次，或请家人帮忙看看。' },
+        },
+        audio: {
+          unreadable: { title: '我们听不清这段录音', text: '请换一段更清楚的录音再试。先不要回复或付钱。' },
+          failed: { title: '我们没能检查这段录音', text: '这不代表安全。先不要回复或付钱。请再试一次，或请家人帮忙看看。' },
+        },
       },
       loadingSub: '请稍等片刻，先不要回复或点击任何链接。',
       cancelButton: '取消',
@@ -1084,7 +1117,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
     emergency: {
       alertTitle: '冷静急救指南',
-      alertSub: '请先深呼吸，现在就一步一步照着下面做。',
+      alertSub: '请先学会这些步骤，以备不时之需。如果已经发生，请深呼吸，现在就照着做。',
       scenarios: {
         money: {
           tabLabel: '已转账 / 给了银行资料',

@@ -1,6 +1,6 @@
 export type Language = 'en' | 'ms' | 'zh';
 
-export type Screen = 'home' | 'results' | 'emergency';
+export type Screen = 'home' | 'results' | 'emergency' | 'practice';
 
 export type Verdict = 'STOP' | 'WAIT' | 'SAFE';
 

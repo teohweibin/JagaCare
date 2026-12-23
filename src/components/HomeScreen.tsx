@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import {
   AlertOctagon,
   AlertTriangle,
+  BookOpen,
   Camera,
   Check,
   CheckCircle2,
@@ -16,6 +17,8 @@ import {
   X,
 } from 'lucide-react';
 import type { ClaimedIdentity, HistoryEntry, Language, Verdict } from '../types';
+import { PRACTICE_COPY } from '../i18n/practice';
+import { getPracticeScores } from '../utils/practiceScores';
 import { TRANSLATIONS } from '../i18n/translations';
 import { extractPhoneNumbers } from '../utils/formatters';
 import { getLocalScamFlag } from '../utils/localFlags';
@@ -50,12 +53,13 @@ interface HomeScreenProps {
   onUploadImage: (file: File) => void;
   onUploadAudio: (file: File) => void;
   onOpenEmergency: () => void;
+  onOpenPractice: () => void;
   onSelectHistory: (entry: HistoryEntry) => void;
   onClearHistory: () => void;
 }
 
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
-const MAX_AUDIO_BYTES = 18 * 1024 * 1024;
+const MAX_AUDIO_BYTES = 4 * 1024 * 1024; // Vercel's upload limit is 4.5 MB
 
 const CLAIMED_OPTIONS: ClaimedIdentity[] = [
   'bank',
@@ -116,6 +120,7 @@ export function HomeScreen({
   onUploadImage,
   onUploadAudio,
   onOpenEmergency,
+  onOpenPractice,
   onSelectHistory,
   onClearHistory,
 }: HomeScreenProps) {
@@ -167,6 +172,41 @@ export function HomeScreen({
 
   return (
     <div className="flex flex-col gap-6">
+      {/* Calm Rescue Guide: first on the page so people learn it before they need it */}
+      <section
+        aria-labelledby="rescue-guide-heading"
+        className="rounded-[26px] bg-[#DC2626] border-2 border-[#18181B] p-5"
+      >
+        <h2
+          id="rescue-guide-heading"
+          className="text-[23px] font-extrabold leading-[30px] text-[#FFFFFF]"
+        >
+          {t.home.rescueTitle}
+        </h2>
+        <div className="mt-3 flex items-center gap-3.5">
+          <span
+            aria-hidden="true"
+            className="rounded-[16px] bg-[#FFFFFF] border-2 border-[#18181B] px-3 py-2 text-[38px] font-extrabold leading-[42px] text-[#DC2626] tabular-nums shrink-0"
+          >
+            997
+          </span>
+          <p className="text-[19px] font-bold leading-[26px] text-[#FFFFFF]">
+            {t.home.rescueText}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onOpenEmergency}
+          className="mt-4 w-full min-h-[60px] px-5 py-3 rounded-full bg-[#F6C344] border-2 border-[#18181B] flex items-center justify-center gap-2.5 text-[19px] font-extrabold leading-[25px] text-[#18181B] text-center cursor-pointer hover:bg-[#efb92f] active:scale-[0.99] transition-transform"
+        >
+          <BookOpen aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.4} />
+          <span>{t.home.rescueButton}</span>
+        </button>
+        <p className="mt-2 text-[17px] font-bold leading-[24px] text-[#FFFFFF] text-center">
+          {t.home.rescueNow}
+        </p>
+      </section>
+
       {/* Stacked Hero Card */}
       <StackedCard surfaceColor="#FFFFFF" wrapperClassName="mb-2" className="p-6">
         <div className="flex items-center justify-between gap-4">
@@ -178,7 +218,10 @@ export function HomeScreen({
               {t.hero.subtitle}
             </p>
           </div>
-          <HeroIllustration />
+          {/* On phones the picture squeezes the text and pushes the upload button off screen. */}
+          <div className="hidden sm:block shrink-0">
+            <HeroIllustration />
+          </div>
         </div>
       </StackedCard>
 
@@ -374,6 +417,9 @@ export function HomeScreen({
                 <span>{t.home.uploadAudioButton}</span>
               </button>
             </div>
+            <p className="px-2 text-[16px] leading-[23px] text-[#52525B] text-center">
+              {t.home.messagePrivacy}
+            </p>
           </div>
 
           {/* 3 Quick Example Chips */}
@@ -667,24 +713,27 @@ export function HomeScreen({
         </section>
       )}
 
-      {/* Action 3: Prominent Emergency Pill Button */}
-      <button
-        type="button"
-        onClick={onOpenEmergency}
-        className="w-full min-h-[72px] px-6 py-4 rounded-full bg-[#FEF2F2] border-[2.2px] border-[#DC2626] flex items-center gap-4 text-left cursor-pointer hover:bg-[#fee2e2] active:scale-[0.99] transition-transform"
+      {/* Spot the Scam: practice before a real scam arrives */}
+      <section
+        aria-labelledby="practice-heading"
+        className="rounded-[26px] bg-[#EFEAFC] border-2 border-[#18181B] p-5"
       >
-        <span className="w-12 h-12 rounded-full bg-[#DC2626] border-[1.8px] border-[#18181B] flex items-center justify-center shrink-0">
-          <AlertTriangle className="w-6 h-6 text-[#FFFFFF]" strokeWidth={2.5} />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-[19px] sm:text-[20px] font-extrabold leading-[26px] text-[#DC2626]">
-            {t.home.emergencyTitle}
-          </span>
-          <span className="block mt-0.5 text-[16px] font-semibold leading-[22px] text-[#7F1D1D]">
-            {t.home.emergencySub}
-          </span>
-        </span>
-      </button>
+        <h2 id="practice-heading" className="text-[22px] font-extrabold leading-[29px] text-[#18181B]">
+          {PRACTICE_COPY[language].homeTitle}
+        </h2>
+        <p className="mt-1.5 text-[18px] leading-[26px] text-[#18181B]">
+          {PRACTICE_COPY[language].homeText}
+        </p>
+        <button
+          type="button"
+          onClick={onOpenPractice}
+          className="mt-4 w-full min-h-[60px] px-6 py-3 rounded-full bg-[#8257E5] border-2 border-[#18181B] text-[20px] font-extrabold text-[#FFFFFF] cursor-pointer hover:bg-[#7446dd] active:scale-[0.99] transition-transform"
+        >
+          {getPracticeScores().length > 0
+            ? PRACTICE_COPY[language].homeAgain
+            : PRACTICE_COPY[language].homeButton}
+        </button>
+      </section>
 
       {/* Recent Checks History Section (Last 5) */}
       <section
