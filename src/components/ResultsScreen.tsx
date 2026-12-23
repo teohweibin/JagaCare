@@ -1,3 +1,4 @@
+import { countUse } from '../utils/usageCounts';
 import { useEffect, useState } from 'react';
 import {
   AlertOctagon,
@@ -190,6 +191,7 @@ export function ResultsScreen({
       onRequestFamilyContact();
       return;
     }
+    countUse('familyShares');
     const url = buildWhatsAppShareUrl(familyContact.phone, result, language);
     triggerExternalUrl(url);
   };

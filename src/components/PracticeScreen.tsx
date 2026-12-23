@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, ShieldAlert, X } from 'lucide-react';
 import type { Language } from '../types';
 import { PRACTICE_COPY, PRACTICE_SETS } from '../i18n/practice';
+import { countUse } from '../utils/usageCounts';
 import { getPracticeScores, savePracticeScore } from '../utils/practiceScores';
 
 const BIG_BUTTON =
@@ -69,6 +70,7 @@ export function PracticeScreen({ language }: { language: Language }) {
           />
           <a
             href={shareUrl}
+            onClick={() => countUse('adviceShares')}
             target="_blank"
             rel="noopener noreferrer"
             className={`${BIG_BUTTON} mt-4 bg-[#24588F] text-[#FFFFFF] hover:bg-[#1B4672]`}

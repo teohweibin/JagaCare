@@ -2,6 +2,7 @@ import { AlertOctagon, AlertTriangle, Check, CheckCircle2, ChevronRight, History
 import type { HistoryEntry, Language, TrustedFamilyContact, Verdict } from '../types';
 import { LANGUAGE_OPTIONS, LAYOUT_COPY } from '../i18n/layout';
 import { TRANSLATIONS } from '../i18n/translations';
+import { UsageCard } from './UsageCard';
 
 interface MeScreenProps {
   language: Language;
@@ -178,6 +179,8 @@ export function MeScreen({
           </ul>
         )}
       </section>
+
+      <UsageCard language={language} />
     </div>
   );
 }

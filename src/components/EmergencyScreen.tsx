@@ -11,6 +11,7 @@ import { RESCUE_PICTURES } from '../i18n/rescuePictures';
 import { RescueStepPicture, ScenarioIcon } from './RescuePictures';
 import { BankCallScript } from './BankCallScript';
 import { buildHijackWarningUrl } from '../utils/formatters';
+import { countUse } from '../utils/usageCounts';
 import { triggerExternalUrl } from './ResultsScreen';
 
 interface EmergencyScreenProps {
@@ -42,6 +43,7 @@ export function EmergencyScreen({
       onRequestFamilyContact();
       return;
     }
+    countUse('familyShares');
     const url = buildHijackWarningUrl(familyContact.phone, language);
     triggerExternalUrl(url);
   };

@@ -11,6 +11,7 @@ import type {
 } from './types';
 import { TRANSLATIONS } from './i18n/translations';
 import { ALERTS_VERSION } from './i18n/layout';
+import { countCheck, countUse } from './utils/usageCounts';
 import {
   buildHijackWarningUrl,
   buildWhatsAppShareUrl,
@@ -260,6 +261,11 @@ export default function App() {
     [navigateTo, stopChecking]
   );
 
+  const handleOpenEmergency = () => {
+    countUse('rescueOpens');
+    navigateTo('emergency');
+  };
+
   const handleBack = () => window.history.back();
   const handleBackHome = () => handleMenu('home');
 
@@ -346,6 +352,12 @@ export default function App() {
               : undefined,
           result: parsedResult,
         };
+
+        // The built-in example messages are for trying the app, so they do not count as real use.
+        const isExample = Object.values(TRANSLATIONS).some((copy) =>
+          copy.home.examples.some((example) => example.text.trim() === input.text?.trim())
+        );
+        if (!isExample) countCheck(newEntry);
 
         setHistory((prev) => {
           const updated = [newEntry, ...prev].slice(0, MAX_HISTORY_ITEMS);
@@ -573,11 +585,13 @@ export default function App() {
     if (pendingShareAction === 'result' && analysisResult) {
       setPendingShareAction('none');
       showToast(t.familyModal.sharedToast);
+      countUse('familyShares');
       const url = buildWhatsAppShareUrl(contact.phone, analysisResult, language);
       triggerExternalUrl(url);
     } else if (pendingShareAction === 'hijack') {
       setPendingShareAction('none');
       showToast(t.familyModal.sharedToast);
+      countUse('familyShares');
       const url = buildHijackWarningUrl(contact.phone, language);
       triggerExternalUrl(url);
     } else {
@@ -612,7 +626,7 @@ export default function App() {
                 setCheckTab(tab);
                 navigateTo('check');
               }}
-              onOpenEmergency={() => navigateTo('emergency')}
+              onOpenEmergency={handleOpenEmergency}
               onOpenAlerts={() => handleMenu('alerts')}
             />
           )}
@@ -677,7 +691,7 @@ export default function App() {
               onCancelLoading={handleBack}
               onRetry={handleRetry}
               onCheckAnother={handleBackHome}
-              onOpenEmergency={() => navigateTo('emergency')}
+              onOpenEmergency={handleOpenEmergency}
               onRequestFamilyContact={() => {
                 setPendingShareAction('result');
                 setIsFamilyModalOpen(true);
