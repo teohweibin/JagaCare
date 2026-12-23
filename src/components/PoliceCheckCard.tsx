@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { ChevronDown, ExternalLink, Pointer, SearchX } from 'lucide-react';
+import { ChevronDown, ExternalLink, SearchX } from 'lucide-react';
+import { PointingHand } from './PointingHand';
 import { PORTAL_URLS } from '../i18n/translations';
 import type { TranslationBundle } from '../i18n/translations';
 import type { FlagTargetKind } from '../utils/localFlags';
@@ -34,9 +35,8 @@ function copyNow(value: string): boolean {
 
 function TapHand() {
   return (
-    <Pointer
+    <PointingHand
       className="guide-tap absolute right-3 -bottom-5 w-11 h-11 text-[#1F2933] [filter:drop-shadow(0_0_1.5px_#fff)_drop-shadow(0_0_1.5px_#fff)]"
-      fill="#F6C344"
       strokeWidth={2}
     />
   );

@@ -8,10 +8,10 @@ import {
   Landmark,
   MessageCircle,
   Phone as PhoneIcon,
-  Pointer,
   ShieldCheck,
   X,
 } from 'lucide-react';
+import { PointingHand } from './PointingHand';
 import type { TranslationBundle } from '../i18n/translations';
 
 // "How to" pictures for the guide. They are drawn with HTML instead of image files so the
@@ -77,9 +77,8 @@ function PressHand({ side, top }: { side: 'left' | 'right'; top: number }) {
       className={`absolute ${side === 'left' ? 'right-full mr-[15px] guide-press-right' : 'left-full ml-[15px] guide-press-left'}`}
       style={{ top }}
     >
-      <Pointer
+      <PointingHand
         className={`w-9 h-9 text-[#1F2933] ${side === 'left' ? 'rotate-90' : '-rotate-90'}`}
-        fill="#F6C344"
         strokeWidth={2}
       />
     </div>
@@ -162,7 +161,7 @@ export function UploadPicture({ brand }: { brand: string }) {
         </div>
       </Phone>
       <div className="guide-tap absolute left-1/2 top-[104px] -ml-12">
-        <Pointer className="w-[68px] h-[68px] text-[#1F2933]" fill="#F6C344" strokeWidth={1.8} />
+        <PointingHand className="w-[68px] h-[68px] text-[#1F2933]" strokeWidth={1.8} />
       </div>
     </Scene>
   );

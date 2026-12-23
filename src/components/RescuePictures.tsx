@@ -15,7 +15,6 @@ import {
   MessageCircle,
   Phone as PhoneIcon,
   Plane,
-  Pointer,
   ReceiptText,
   RotateCcw,
   Smartphone,
@@ -25,6 +24,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
+import { PointingHand } from './PointingHand';
 import type { LucideIcon } from 'lucide-react';
 import type { EmergencyScenario } from '../types';
 import type { RescuePictureText } from '../i18n/rescuePictures';
@@ -78,7 +78,7 @@ function Tile({ Icon, badge, tone = 'plain' }: { Icon: LucideIcon; badge?: keyof
 const Arrow = () => <ArrowRight className="w-6 h-6 shrink-0 text-[#1F2933]" strokeWidth={3} />;
 
 function TapHand({ className }: { className: string }) {
-  return <Pointer className={`guide-tap absolute w-12 h-12 text-[#1F2933] ${className}`} fill="#F6C344" strokeWidth={2} />;
+  return <PointingHand className={`guide-tap absolute w-12 h-12 text-[#1F2933] ${className}`} strokeWidth={2} />;
 }
 
 function Labelled({ label, children }: { label: string; children: ReactNode }) {
