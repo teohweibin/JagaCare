@@ -6,9 +6,17 @@ export interface ExampleItem {
   text: string;
 }
 
+export interface EmergencyStep {
+  todo: string;
+  /** The reason, in plain words. People follow a step they understand. */
+  why: string;
+  /** A button shown inside the step. */
+  action?: 'bank' | '997' | 'family';
+}
+
 export interface EmergencyScenarioContent {
   tabLabel: string;
-  steps: string[];
+  steps: EmergencyStep[];
 }
 
 export interface BankHotline {
@@ -208,6 +216,10 @@ export interface TranslationBundle {
   emergency: {
     alertTitle: string;
     alertSub: string;
+    questionTitle: string;
+    whyLabel: string;
+    showBanksCta: string;
+    callFamilyCta: (name: string) => string;
     scenarios: {
       money: EmergencyScenarioContent;
       apk: EmergencyScenarioContent;
@@ -500,35 +512,83 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
     emergency: {
       alertTitle: 'Calm Rescue Guide',
-      alertSub: 'Learn these steps before you need them. If it has already happened, take a deep breath and follow them now.',
+      alertSub: 'It is not your fault. Scammers trick many people. Take a deep breath and do one step at a time.',
+      questionTitle: 'What happened?',
+      whyLabel: 'Why?',
+      showBanksCta: 'See my bank’s number',
+      callFamilyCta: (name) => `Call ${name}`,
       scenarios: {
         money: {
-          tabLabel: 'Sent Money / Bank Info',
+          tabLabel: 'I sent money',
           steps: [
-            "Call your bank's hotline using the official numbers below (never use phone numbers from the scam message).",
-            "Call Malaysia's National Scam Response Centre (NSRC) at 997 immediately (open 24/7).",
-            'Take screenshots of all chat messages, phone numbers, and transfer receipts for a police report.',
+            {
+              todo: 'Call your bank now. Say: “I was scammed. Please stop the money.”',
+              why: 'The bank may still be able to stop the money and lock your account. The faster you call, the better the chance.',
+              action: 'bank',
+            },
+            {
+              todo: 'Then call 997. It is open 24 hours.',
+              why: '997 is the government’s scam centre. It works with the police and the banks to find and freeze the money, even after it goes to another bank.',
+              action: '997',
+            },
+            {
+              todo: 'Do not delete anything. Take screenshots of the chat, the phone number and the receipt.',
+              why: 'The bank and police need these as proof. They show where your money went.',
+            },
+            {
+              todo: 'Do not pay anyone who says they can get your money back.',
+              why: 'This is often a second scam. The bank, police and 997 do not ask for a fee to help you.',
+            },
           ],
         },
         apk: {
-          tabLabel: 'Installed App / .APK',
+          tabLabel: 'I installed an app or opened a file',
           steps: [
-            'Turn OFF Wi-Fi and Mobile Data immediately (turn on Airplane Mode).',
-            'Do NOT open any banking or eWallet apps on this phone.',
-            'Ask a trusted family member to help remove the unknown app or reset the phone, and call your bank from a different phone.',
+            {
+              todo: 'Turn on Airplane Mode. Swipe down from the top of the screen and tap the aeroplane picture ✈. Check that Wi-Fi is off too.',
+              why: 'The app may let the scammer control your phone from far away. With no internet, they are cut off.',
+            },
+            {
+              todo: 'Use another phone to call your bank, then 997. Borrow one from family or a neighbour.',
+              why: 'The bank can lock your account before money is taken. The scammer may be able to see what you do on your own phone.',
+              action: 'bank',
+            },
+            {
+              todo: 'Do not open your bank or eWallet app on this phone.',
+              why: 'The bad app may see your password when you type it.',
+            },
+            {
+              todo: 'Do not delete the app or reset the phone yet. Ask 997 or the police first.',
+              why: 'The phone may hold proof that helps the police. After you report it, ask family or a phone shop to clean the phone.',
+            },
           ],
         },
         otp: {
-          tabLabel: 'Shared OTP / WhatsApp',
+          tabLabel: 'I gave someone a code (OTP / TAC)',
           steps: [
-            'Call your bank immediately to freeze online access and protect your savings.',
-            'Warn your family and friends right away that your WhatsApp or Telegram may be hijacked.',
-            'Never share another 6-digit code with anyone, even if they claim to be from a bank or friend.',
+            {
+              todo: 'Was it a bank code? Call your bank now. Say: “Please lock my account.”',
+              why: 'The code is like the key to your money. The scammer can use it within minutes.',
+              action: 'bank',
+            },
+            {
+              todo: 'Was it a WhatsApp code? Phone your family and friends now.',
+              why: 'The scammer can use your WhatsApp to pretend to be you and ask them for money.',
+              action: 'family',
+            },
+            {
+              todo: 'Open WhatsApp and log in again with your own number. Ask family to help if you need it.',
+              why: 'WhatsApp will send you a new code. When you log in with it, the scammer is logged out.',
+            },
+            {
+              todo: 'Never tell anyone a code again, even if they say they are the bank or a friend.',
+              why: 'Real banks, police and friends never need your code. Only a scammer asks for it.',
+            },
           ],
         },
       },
-      call997Cta: 'Call NSRC 997 Now (24/7)',
-      warnFamilyCta: 'Warn Family About Account Hijack',
+      call997Cta: 'Call 997 now',
+      warnFamilyCta: 'Warn family on WhatsApp',
       hijackWarningMessage:
         'URGENT: My WhatsApp or Telegram may have been hijacked. Please ignore any messages asking for money or OTP codes from my account until I call you.',
       bankHotlinesTitle: 'Official Malaysian Bank Hotlines',
@@ -786,35 +846,83 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
     emergency: {
       alertTitle: 'Panduan Penyelamatan Tenang',
-      alertSub: 'Pelajari langkah ini sebelum anda memerlukannya. Jika sudah terjadi, tarik nafas dalam-dalam dan ikutinya sekarang.',
+      alertSub: 'Ini bukan salah anda. Ramai orang pernah ditipu. Tarik nafas dan buat satu langkah demi satu langkah.',
+      questionTitle: 'Apa yang berlaku?',
+      whyLabel: 'Kenapa?',
+      showBanksCta: 'Lihat nombor bank saya',
+      callFamilyCta: (name) => `Telefon ${name}`,
       scenarios: {
         money: {
-          tabLabel: 'Hantar Wang / Maklumat Bank',
+          tabLabel: 'Saya sudah hantar wang',
           steps: [
-            'Hubungi talian bank anda menggunakan nombor rasmi di bawah (jangan guna nombor dari mesej penipu).',
-            'Hubungi Pusat Respons Penipuan Kebangsaan (NSRC) di talian 997 dengan segera (24/7).',
-            'Simpan tangkapan skrin semua mesej sembang, nombor telefon, dan resit pemindahan wang untuk laporan polis.',
+            {
+              todo: 'Telefon bank anda sekarang. Katakan: “Saya kena tipu. Tolong hentikan wang itu.”',
+              why: 'Bank mungkin masih sempat menahan wang dan mengunci akaun anda. Lagi cepat anda telefon, lagi baik peluangnya.',
+              action: 'bank',
+            },
+            {
+              todo: 'Kemudian hubungi 997. Dibuka 24 jam.',
+              why: '997 ialah pusat penipuan kerajaan. Ia bekerjasama dengan polis dan bank untuk mencari dan membekukan wang, walaupun wang sudah masuk ke bank lain.',
+              action: '997',
+            },
+            {
+              todo: 'Jangan padam apa-apa. Ambil gambar skrin sembang, nombor telefon dan resit.',
+              why: 'Bank dan polis perlukannya sebagai bukti. Ia menunjukkan ke mana wang anda pergi.',
+            },
+            {
+              todo: 'Jangan bayar sesiapa yang kata boleh dapatkan semula wang anda.',
+              why: 'Ini selalunya penipuan kali kedua. Bank, polis dan 997 tidak minta bayaran untuk membantu anda.',
+            },
           ],
         },
         apk: {
-          tabLabel: 'Pasang Aplikasi / .APK',
+          tabLabel: 'Saya pasang aplikasi atau buka fail',
           steps: [
-            'MATIKAN Wi-Fi dan Data Mudah Alih dengan segera (aktifkan Mod Pesawat / Airplane Mode).',
-            'JANGAN buka sebarang aplikasi bank atau eDompet pada telefon ini.',
-            'Minta ahli keluarga yang dipercayai untuk membuang aplikasi tidak dikenali atau tetapkan semula telefon, dan hubungi bank menggunakan telefon lain.',
+            {
+              todo: 'Hidupkan Mod Pesawat. Leret ke bawah dari atas skrin dan tekan gambar kapal terbang ✈. Pastikan Wi-Fi juga ditutup.',
+              why: 'Aplikasi itu mungkin membolehkan penipu mengawal telefon anda dari jauh. Tanpa internet, mereka terputus.',
+            },
+            {
+              todo: 'Guna telefon lain untuk menghubungi bank, kemudian 997. Pinjam daripada keluarga atau jiran.',
+              why: 'Bank boleh mengunci akaun sebelum wang diambil. Penipu mungkin boleh nampak apa yang anda buat pada telefon anda.',
+              action: 'bank',
+            },
+            {
+              todo: 'Jangan buka aplikasi bank atau eDompet pada telefon ini.',
+              why: 'Aplikasi jahat itu mungkin nampak kata laluan semasa anda menaipnya.',
+            },
+            {
+              todo: 'Jangan padam aplikasi atau set semula telefon dahulu. Tanya 997 atau polis dahulu.',
+              why: 'Telefon itu mungkin ada bukti yang membantu polis. Selepas membuat laporan, minta keluarga atau kedai telefon membersihkannya.',
+            },
           ],
         },
         otp: {
-          tabLabel: 'Kongsi OTP / WhatsApp',
+          tabLabel: 'Saya beri kod (OTP / TAC)',
           steps: [
-            'Hubungi bank anda dengan segera untuk membekukan akses perbankan dalam talian.',
-            'Maklumkan kepada keluarga dan rakan bahawa akaun WhatsApp atau Telegram anda mungkin telah digodam.',
-            'Jangan sekali-kali berkongsi kod 6 digit lagi dengan sesiapa pun.',
+            {
+              todo: 'Kod bank? Telefon bank anda sekarang. Katakan: “Tolong kunci akaun saya.”',
+              why: 'Kod itu seperti kunci kepada wang anda. Penipu boleh menggunakannya dalam beberapa minit.',
+              action: 'bank',
+            },
+            {
+              todo: 'Kod WhatsApp? Telefon keluarga dan kawan anda sekarang.',
+              why: 'Penipu boleh guna WhatsApp anda, menyamar sebagai anda dan meminta wang daripada mereka.',
+              action: 'family',
+            },
+            {
+              todo: 'Buka WhatsApp dan log masuk semula dengan nombor anda sendiri. Minta keluarga bantu jika perlu.',
+              why: 'WhatsApp akan hantar kod baharu kepada anda. Apabila anda log masuk dengan kod itu, penipu akan dikeluarkan.',
+            },
+            {
+              todo: 'Jangan beritahu kod kepada sesiapa lagi, walaupun mereka kata mereka bank atau kawan.',
+              why: 'Bank, polis dan kawan sebenar tidak perlukan kod anda. Hanya penipu yang memintanya.',
+            },
           ],
         },
       },
-      call997Cta: 'Hubungi NSRC 997 Sekarang (24/7)',
-      warnFamilyCta: 'Beri Amaran Akaun Digodam Kepada Keluarga',
+      call997Cta: 'Hubungi 997 sekarang',
+      warnFamilyCta: 'Beritahu keluarga di WhatsApp',
       hijackWarningMessage:
         'SEGERA: WhatsApp atau Telegram saya mungkin telah diambil alih. Sila abaikan sebarang mesej daripada akaun saya yang meminta wang atau kod OTP sehingga saya menghubungi anda.',
       bankHotlinesTitle: 'Talian Rasmi Bank Malaysia',
@@ -1073,35 +1181,83 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
     emergency: {
       alertTitle: '冷静急救指南',
-      alertSub: '请先学会这些步骤，以备不时之需。如果已经发生，请深呼吸，现在就照着做。',
+      alertSub: '这不是您的错，很多人都被骗过。先深呼吸，一步一步来。',
+      questionTitle: '发生了什么事？',
+      whyLabel: '为什么？',
+      showBanksCta: '看我银行的电话',
+      callFamilyCta: (name) => `打给 ${name}`,
       scenarios: {
         money: {
-          tabLabel: '已转账 / 给了银行资料',
+          tabLabel: '我转了钱',
           steps: [
-            '马上使用下方官方电话拨打您银行的热线（千万不要拨打骗子消息里的号码）。',
-            '立刻拨打马来西亚国家诈骗应对中心（NSRC）24 小时热线 997。',
-            '把聊天记录、对方电话号码和转账收据都截图保存，方便报警报案。',
+            {
+              todo: '马上打电话给您的银行，说：“我被骗了，请帮我拦住这笔钱。”',
+              why: '银行可能还来得及拦住这笔钱，并锁住您的账户。越快打，机会越大。',
+              action: 'bank',
+            },
+            {
+              todo: '然后打 997，24 小时都有人接。',
+              why: '997 是政府的防诈骗中心，会和警方、银行一起追查并冻结这笔钱，就算钱已经转去别的银行。',
+              action: '997',
+            },
+            {
+              todo: '什么都不要删。把聊天记录、对方号码和转账收据截图。',
+              why: '银行和警方需要这些证据，才能查到您的钱去了哪里。',
+            },
+            {
+              todo: '有人说付钱就能帮您把钱追回来，不要相信。',
+              why: '这常常是第二次骗局。银行、警方和 997 帮您都不收费。',
+            },
           ],
         },
         apk: {
-          tabLabel: '安装了陌生软件 / .APK',
+          tabLabel: '我装了软件或打开了文件',
           steps: [
-            '马上关闭手机 Wi-Fi 和移动数据（打开飞行模式）。',
-            '千万不要再打开手机上的任何银行或电子钱包软件。',
-            '请信任的家人帮忙删除陌生软件或重置手机，并用另一部电话拨打银行热线。',
+            {
+              todo: '打开飞行模式：从屏幕最上面往下滑，点飞机图案 ✈。再看看 Wi-Fi 是不是也关了。',
+              why: '那个软件可能让骗子在远处控制您的手机。没有网络，他们就连不上了。',
+            },
+            {
+              todo: '用另一部电话打给银行，再打 997。可以向家人或邻居借。',
+              why: '银行可以在钱被转走之前锁住账户。您自己手机上做的事，骗子可能看得到。',
+              action: 'bank',
+            },
+            {
+              todo: '不要在这部手机上打开银行或电子钱包软件。',
+              why: '您输入密码时，坏软件可能会偷看到。',
+            },
+            {
+              todo: '先不要删软件，也不要重置手机。先问 997 或警方。',
+              why: '手机里可能有帮助警方查案的证据。报案之后，再请家人或手机店清理。',
+            },
           ],
         },
         otp: {
-          tabLabel: '泄露了验证码 / WhatsApp',
+          tabLabel: '我把验证码告诉了别人（OTP / TAC）',
           steps: [
-            '立刻拨打银行电话，暂时冻结网上银行账户。',
-            '马上通知家人和朋友，提醒他们您的 WhatsApp 或 Telegram 可能被盗号。',
-            '绝不要再把任何 6 位数字验证码告诉任何人。',
+            {
+              todo: '是银行的验证码吗？马上打给银行，说：“请锁住我的账户。”',
+              why: '验证码就像您存款的钥匙，骗子几分钟内就能用它。',
+              action: 'bank',
+            },
+            {
+              todo: '是 WhatsApp 的验证码吗？马上打电话告诉家人和朋友。',
+              why: '骗子能用您的 WhatsApp 假装是您，向他们要钱。',
+              action: 'family',
+            },
+            {
+              todo: '打开 WhatsApp，用自己的号码重新登录。需要的话请家人帮忙。',
+              why: 'WhatsApp 会发一个新验证码给您。您用它登录后，骗子就会被登出。',
+            },
+            {
+              todo: '以后不要把验证码告诉任何人，就算对方说是银行或朋友。',
+              why: '真正的银行、警察和朋友都不需要您的验证码，只有骗子才会要。',
+            },
           ],
         },
       },
-      call997Cta: '立即拨打 NSRC 997 热线 (24小时)',
-      warnFamilyCta: '通知家人账号可能被盗',
+      call997Cta: '马上打 997',
+      warnFamilyCta: '用 WhatsApp 提醒家人',
       hijackWarningMessage:
         '紧急通知：我的 WhatsApp 或 Telegram 账号可能被盗用了。在接到我亲自电话确认之前，千万不要相信我账号发出的借钱、转账或索要验证码消息！',
       bankHotlinesTitle: '马来西亚各大银行官方热线',

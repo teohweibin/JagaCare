@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { PhoneCall, ShieldAlert, Smartphone, Share2 } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowDown, Lightbulb, PhoneCall, Share2, ShieldAlert } from 'lucide-react';
 import type {
   EmergencyScenario,
   Language,
@@ -15,6 +15,9 @@ interface EmergencyScreenProps {
   onRequestFamilyContact: () => void;
 }
 
+const STEP_BUTTON =
+  'mt-3 w-full min-h-[60px] px-5 py-3 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-2.5 text-[19px] font-extrabold leading-[25px] text-center cursor-pointer active:scale-[0.99] transition-transform';
+
 const SCENARIO_ORDER: EmergencyScenario[] = ['money', 'apk', 'otp'];
 
 export function EmergencyScreen({
@@ -24,6 +27,8 @@ export function EmergencyScreen({
 }: EmergencyScreenProps) {
   const t = TRANSLATIONS[language].emergency;
   const [scenario, setScenario] = useState<EmergencyScenario>('money');
+
+  const banksRef = useRef<HTMLElement>(null);
 
   const activeScenario = t.scenarios[scenario];
 
@@ -56,9 +61,13 @@ export function EmergencyScreen({
       </section>
 
       {/* 3 Pill Scenario Selector Tabs */}
+      <div>
+      <h3 id="scenario-question" className="mb-3 text-[22px] font-extrabold leading-[29px] text-[#18181B]">
+        {t.questionTitle}
+      </h3>
       <div
         role="tablist"
-        aria-label={t.alertTitle}
+        aria-labelledby="scenario-question"
         className="flex flex-col sm:flex-row gap-2.5"
       >
         {SCENARIO_ORDER.map((key) => {
@@ -70,7 +79,7 @@ export function EmergencyScreen({
               role="tab"
               aria-selected={isActive}
               onClick={() => setScenario(key)}
-              className={`flex-1 min-h-[54px] px-4 py-2.5 rounded-full text-[16px] sm:text-[17px] font-bold cursor-pointer transition-colors active:scale-[0.98] ${
+              className={`flex-1 min-h-[58px] px-4 py-2.5 rounded-full text-[18px] font-bold leading-[24px] cursor-pointer transition-colors active:scale-[0.98] ${
                 isActive
                   ? 'bg-[#DC2626] text-[#FFFFFF] border-2 border-[#18181B]'
                   : 'bg-[#FFFFFF] text-[#DC2626] border-2 border-[#DC2626] hover:bg-[#FEF2F2]'
@@ -81,55 +90,77 @@ export function EmergencyScreen({
           );
         })}
       </div>
+      </div>
 
-      {/* Active Scenario Steps Card */}
-      <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6">
-        <ol className="space-y-4">
-          {activeScenario.steps.map((step, idx) => (
-            <li key={idx} className="flex items-start gap-3.5">
-              <span className="w-[34px] h-[34px] rounded-full bg-[#5CE094] border-[1.8px] border-[#18181B] flex items-center justify-center text-[17px] font-extrabold text-[#18181B] shrink-0 mt-0.5 tabular-nums">
+      {/* Active Scenario Steps: what to do, then why */}
+      <ol className="space-y-4">
+        {activeScenario.steps.map((step, idx) => (
+          <li
+            key={`${scenario}-${idx}`}
+            className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-4"
+          >
+            <div className="flex items-start gap-3">
+              <span className="w-10 h-10 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center text-[20px] font-extrabold text-[#18181B] shrink-0 tabular-nums">
                 {idx + 1}
               </span>
-              <span className="text-[18px] sm:text-[19px] leading-[27px] text-[#18181B]">
-                {step}
-              </span>
-            </li>
-          ))}
-        </ol>
+              <p className="min-w-0 pt-1.5 text-[20px] font-extrabold leading-[28px] text-[#18181B]">
+                {step.todo}
+              </p>
+            </div>
 
-        {scenario === 'money' && (
-          <a
-            href="tel:997"
-            className="mt-6 w-full min-h-[72px] px-6 py-4 rounded-full bg-[#DC2626] border-2 border-[#18181B] flex items-center justify-center gap-3 text-[20px] sm:text-[21px] font-extrabold text-[#FFFFFF] hover:bg-[#b91c1c] active:scale-[0.99] transition-transform"
-          >
-            <PhoneCall className="w-6 h-6 shrink-0" strokeWidth={2.5} />
-            <span>{t.call997Cta}</span>
-          </a>
-        )}
+            <div className="mt-3 rounded-[18px] bg-[#FFF6DB] px-4 py-3">
+              <p className="flex items-center gap-2 text-[18px] font-extrabold leading-[25px] text-[#78350F]">
+                <Lightbulb aria-hidden="true" className="w-5 h-5 shrink-0" strokeWidth={2.5} />
+                {t.whyLabel}
+              </p>
+              <p className="mt-0.5 text-[18px] leading-[27px] text-[#18181B]">{step.why}</p>
+            </div>
 
-        {scenario === 'apk' && (
-          <div className="mt-6 rounded-[18px] bg-[#FFFBEB] border-[1.8px] border-[#18181B] p-4 flex items-center gap-3">
-            <Smartphone className="w-6 h-6 text-[#D97706] shrink-0" strokeWidth={2.3} />
-            <span className="text-[17px] font-bold text-[#78350F]">
-              {activeScenario.steps[0]}
-            </span>
-          </div>
-        )}
+            {step.action === 'bank' && (
+              <button
+                type="button"
+                onClick={() => banksRef.current?.scrollIntoView({ block: 'start' })}
+                className={`${STEP_BUTTON} bg-[#8257E5] text-[#FFFFFF] hover:bg-[#7446dd]`}
+              >
+                <ArrowDown aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
+                {t.showBanksCta}
+              </button>
+            )}
 
-        {scenario === 'otp' && (
-          <button
-            type="button"
-            onClick={handleWarnFamily}
-            className="mt-6 w-full min-h-[64px] px-6 py-3.5 rounded-full bg-[#8257E5] border-2 border-[#18181B] flex items-center justify-center gap-3 text-[19px] sm:text-[20px] font-bold text-[#FFFFFF] cursor-pointer hover:bg-[#7446dd] active:scale-[0.99] transition-transform"
-          >
-            <Share2 className="w-5 h-5 shrink-0" strokeWidth={2.5} />
-            <span>{t.warnFamilyCta}</span>
-          </button>
-        )}
-      </section>
+            {step.action === '997' && (
+              <a href="tel:997" className={`${STEP_BUTTON} bg-[#DC2626] text-[#FFFFFF] hover:bg-[#b91c1c]`}>
+                <PhoneCall aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
+                {t.call997Cta}
+              </a>
+            )}
+
+            {step.action === 'family' && (
+              <>
+                {familyContact && (
+                  <a
+                    href={`tel:${familyContact.phone.replace(/[^\d+]/g, '')}`}
+                    className={`${STEP_BUTTON} bg-[#5CE094] text-[#18181B] hover:bg-[#4cd386]`}
+                  >
+                    <PhoneCall aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
+                    {t.callFamilyCta(familyContact.name)}
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={handleWarnFamily}
+                  className={`${STEP_BUTTON} bg-[#8257E5] text-[#FFFFFF] hover:bg-[#7446dd]`}
+                >
+                  <Share2 aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
+                  {t.warnFamilyCta}
+                </button>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
 
       {/* Official Malaysian Bank Hotlines Card */}
-      <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6">
+      <section ref={banksRef} className="scroll-mt-3 rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6">
         <h3 className="text-[21px] font-extrabold leading-[28px] text-[#18181B]">
           {t.bankHotlinesTitle}
         </h3>
