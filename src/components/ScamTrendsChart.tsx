@@ -132,6 +132,8 @@ export function ScamTrendsChart({ history, language }: ScamTrendsChartProps) {
     axisGroup.selectAll('.tick line').attr('stroke', '#1F2933').attr('stroke-opacity', 0.25);
     axisGroup
       .selectAll('.tick text')
+      // Keep the first and last labels inside the chart so they are not cut off
+      .attr('text-anchor', (_d, i) => (i === 0 ? 'start' : i === gridValues.length - 1 ? 'end' : 'middle'))
       .attr('fill', '#52525B')
       .attr('font-size', '13px')
       .attr('font-weight', '700')

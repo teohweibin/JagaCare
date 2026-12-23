@@ -795,6 +795,7 @@ export function ResultsScreen({
                 }
                 className="w-full min-h-[58px] px-5 py-3 rounded-full bg-[#E8F0F8] border-2 border-[#1F2933] flex items-center justify-center gap-2 text-[20px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#D8E5F2] active:scale-[0.99] transition-transform text-center"
               >
+                <Clipboard className="w-5 h-5 text-[#24588F] shrink-0" strokeWidth={2.5} />
                 <span>{t.results.copySemakMuleButton}</span>
               </button>
             )}
@@ -809,6 +810,7 @@ export function ResultsScreen({
               }
               className="w-full min-h-[58px] px-5 py-3 rounded-full bg-[#F7F6F3] border-2 border-[#1F2933] flex items-center justify-center gap-2 text-[20px] font-bold text-[#1F2933] cursor-pointer hover:bg-[#ECEAE4] active:scale-[0.99] transition-transform text-center"
             >
+              <Clipboard className="w-5 h-5 text-[#24588F] shrink-0" strokeWidth={2.5} />
               <span>{t.results.copyPenipuMyButton}</span>
             </button>
 
