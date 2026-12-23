@@ -4,12 +4,12 @@ import type { Part } from '@google/genai';
 // POST /api/check-content (body: the photo, voice note or message itself) — checks it with Gemini.
 // The key stays on the server and nothing is stored here.
 
-const DEFAULT_MODEL = 'gemini-4-hydrogen';
-// Free limits are small and counted per model (5 a minute for the default), so a second model
-// takes over when the first is busy or slow.
-const BACKUP_MODEL = 'gemini-3.5-flash-lite';
-const TIMEOUT_MS = 25_000; // for each model; vercel.json allows 60 seconds in total
-const LAST_START_MS = 30_000;
+// Google's free limits are per model and can be as low as 20 checks a day, so three models share
+// the work, fastest first. GEMINI_MODEL puts another model in front.
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-helium', 'gemini-4-hydrogen'];
+const TIMEOUT_MS = 30_000; // for the whole check
+const NEXT_TRY_MS = 6_000;
+const RETRY_PAUSE_MS = 600; // grows with each failed try
 // Vercel refuses request bodies over 4.5 MB; the browser shrinks photos well below this.
 const MAX_BYTES = 4 * 1024 * 1024;
 const FILE_TYPES = [
@@ -32,7 +32,7 @@ RULES
 2. Write as if gently explaining to a 70-year-old parent: short, reassuring sentences, no technical jargon ("phishing", "spoofing", "malware"). Say "fake website", "trick", "harmful app file".
 3. Fill "en" in English, "ms" in Bahasa Melayu and "zh" in Simplified Chinese. All three must say the same thing.
 4. "risky_request" is true if anything in the content asks the person to pay, lend or transfer money, share bank details, passwords or OTP/TAC codes, install an app, open an unfamiliar link, scan a QR code, or act urgently.
-5. Verdict: "STOP" for clear scam signs. "WAIT" if unsure, or if "risky_request" is true without clear scam signs. "SAFE" only for ordinary content with no risky request.
+5. Verdict: "STOP" for clear scam signs. Someone claiming to be family or a friend on a new number and asking for money is always "STOP". "WAIT" if unsure, or if "risky_request" is true without clear scam signs. "SAFE" only for ordinary content with no risky request.
 6. "readable" is false only if a picture is too blurry or dark, or a recording has no clear speech, so you cannot tell what it says. Pasted text is always readable. Then use "WAIT" and an empty "clues" list.
 7. Each clue's "quote" is copied exactly from the content, in its original language. List at most 4 clues, most important first. Never invent a clue.
 8. Know Malaysian names (PDRM, LHDN, KWSP, TNB, PosLaju, J&T, Maybank, CIMB, Touch 'n Go, NSRC 997, Semak Mule). Never invent a phone number or website; tell people to use the number on their bank card or the official website.
@@ -108,7 +108,9 @@ function reply(status: number, body: object): Response {
 
 const fail = (status: number, reason: string) => reply(status, { available: false, reason });
 
-async function checkContent(ai: GoogleGenAI, model: string, content: Part): Promise<Response> {
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function checkContent(ai: GoogleGenAI, model: string, content: Part, signal: AbortSignal): Promise<Response> {
   const response = await ai.models.generateContent({
     model,
     contents: [
@@ -122,7 +124,7 @@ async function checkContent(ai: GoogleGenAI, model: string, content: Part): Prom
       responseMimeType: 'application/json',
       responseSchema: RESPONSE_SCHEMA,
       thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-      abortSignal: AbortSignal.timeout(TIMEOUT_MS),
+      abortSignal: signal,
     },
   });
 
@@ -159,22 +161,44 @@ export async function POST(request: Request) {
     : { inlineData: { mimeType, data: body.toString('base64') } };
 
   const ai = new GoogleGenAI({ apiKey });
-  const mainModel = process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
-  const startedAt = Date.now();
-  let failure = fail(502, 'failed');
-  // "High demand" errors come and go within seconds, so both models get a second try.
-  for (const [attempt, model] of [mainModel, BACKUP_MODEL, mainModel, BACKUP_MODEL].entries()) {
-    if (Date.now() - startedAt > LAST_START_MS) break;
-    if (attempt === 2) await new Promise((resolve) => setTimeout(resolve, 1500));
-    try {
-      return await checkContent(ai, model, content);
-    } catch (err) {
-      const { name, status, message } = err as { name?: string; status?: number; message?: string };
-      console.error('[check-content]', model, name, status ?? '', String(message).slice(0, 300));
-      if (name === 'TimeoutError' || name === 'AbortError') failure = fail(504, 'timeout');
-      else if (status === 429 || status === 503) failure = fail(503, 'busy');
-      else failure = fail(502, status ? `gemini_rejected_${status}` : 'failed');
-    }
+  const ordered = [...new Set([process.env.GEMINI_MODEL?.trim() || MODELS[0], ...MODELS])];
+  // "High demand" errors come and go within seconds, so keep trying the two fastest.
+  const [first, second] = ordered;
+  const models = [...ordered, first, second, first, second, first];
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), TIMEOUT_MS);
+  let failure = fail(504, 'timeout');
+
+  // Each try starts when the one before it fails, or after a few seconds without an answer.
+  // The first good answer wins, so one slow model does not keep a worried person waiting.
+  let previous: Promise<unknown> = Promise.resolve();
+  const tries = models.map((model, i) => {
+    const gate = i === 0 ? previous : Promise.race([previous, pause(i * NEXT_TRY_MS)]);
+    const attempt = gate.then(async () => {
+      if (stop.signal.aborted) throw new Error('Stopped');
+      try {
+        return await checkContent(ai, model, content, stop.signal);
+      } catch (err) {
+        const { name, status, message } = err as { name?: string; status?: number; message?: string };
+        if (!stop.signal.aborted) {
+          console.error('[check-content]', model, name, status ?? '', String(message).slice(0, 300));
+          if (status === 429 || status === 503) failure = fail(503, 'busy');
+          else failure = fail(502, status ? `gemini_rejected_${status}` : 'failed');
+          await pause((i + 1) * RETRY_PAUSE_MS);
+        }
+        throw err;
+      }
+    });
+    previous = attempt.catch(() => undefined);
+    return attempt;
+  });
+
+  try {
+    return await Promise.any(tries);
+  } catch {
+    return failure;
+  } finally {
+    clearTimeout(timer);
+    stop.abort();
   }
-  return failure;
 }
