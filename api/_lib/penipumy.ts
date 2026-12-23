@@ -6,6 +6,7 @@ export interface PenipuMYLookupResult {
   available: boolean;
   phone?: string;
   police_report_count: number;
+  police_report_status?: string;
   verified_report_count: number;
   unverified_report_count: number;
   spam: boolean;
@@ -48,6 +49,31 @@ export function cleanPhoneForLookup(raw: string): string {
   return hasLeadingPlus ? `+${digitsOnly}` : digitsOnly;
 }
 
+// PenipuMY's own errors are JSON. An HTML error comes from the CDN in front of it, so report
+// the details its support team needs to find the blocked request.
+async function describeHtmlBlock(response: Response): Promise<string> {
+  const page = await response.text().catch(() => "");
+  const title = page.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
+  const code = page.match(/error code:?\s*(\d{3,4})/i)?.[1];
+  const details = [
+    title && `page "${title}"`,
+    code && `error code ${code}`,
+    response.headers.get("cf-mitigated") && `cf-mitigated ${response.headers.get("cf-mitigated")}`,
+    response.headers.get("cf-ray") && `cf-ray ${response.headers.get("cf-ray")}`,
+  ].filter(Boolean);
+  return `Upstream network/CDN blocked request (status ${response.status})${
+    details.length ? `: ${details.join(", ")}` : ""
+  }.`;
+}
+
+// risk.reasons is a list of { code, text, source, points } objects.
+function readRiskReasons(reasons: unknown): string[] | undefined {
+  if (!Array.isArray(reasons)) return undefined;
+  return reasons
+    .map((r) => (typeof r === "string" ? r : (r as { text?: unknown } | null)?.text))
+    .filter((r): r is string => typeof r === "string");
+}
+
 export async function fetchPenipuMYJson(
   url: string,
   apiKey: string,
@@ -58,7 +84,7 @@ export async function fetchPenipuMYJson(
     headers: {
       "X-API-Key": apiKey,
       Accept: "application/json",
-      "User-Agent": "JagaCare/1.0 (+https://penipu.my)",
+      "User-Agent": "JagaCare/1.0",
     },
     signal,
   });
@@ -91,10 +117,7 @@ export async function fetchPenipuMYJson(
         // Fall through to generic status reason
       }
     } else if (contentType.includes("text/html")) {
-      return {
-        ok: false,
-        reason: `Upstream network/CDN blocked request (status ${response.status}).`,
-      };
+      return { ok: false, reason: await describeHtmlBlock(response) };
     }
     return {
       ok: false,
@@ -165,17 +188,21 @@ export async function lookupPenipuMY(rawPhone: string): Promise<PenipuMYLookupRe
       available: true,
       phone: cleaned,
       police_report_count: policeReportCount,
+      police_report_status:
+        typeof payload.police_report_status === "string"
+          ? payload.police_report_status
+          : undefined,
       verified_report_count: verifiedReportCount,
       unverified_report_count: unverifiedReportCount,
       spam,
       fraud,
       risk_level: typeof riskObj?.level === "string" ? riskObj.level : undefined,
       risk_score: typeof riskObj?.score === "number" ? riskObj.score : undefined,
-      risk_reasons: Array.isArray(riskObj?.reasons)
-        ? riskObj.reasons.filter((r): r is string => typeof r === "string")
-        : undefined,
+      risk_reasons: readRiskReasons(riskObj?.reasons),
       business_tier: typeof businessObj?.tier === "string" ? businessObj.tier : undefined,
-      business_name: typeof businessObj?.name === "string" ? businessObj.name : undefined,
+      business_name: [businessObj?.brand_name, businessObj?.display_name].find(
+        (name): name is string => typeof name === "string" && name !== ""
+      ),
       spoofing_report_count:
         typeof businessObj?.spoofing_report_count === "number"
           ? businessObj.spoofing_report_count
@@ -251,9 +278,7 @@ export async function lookupPenipuMYBank(rawAccount: string): Promise<PenipuMYBa
       fraud,
       risk_level: typeof riskObj?.level === "string" ? riskObj.level : undefined,
       risk_score: typeof riskObj?.score === "number" ? riskObj.score : undefined,
-      risk_reasons: Array.isArray(riskObj?.reasons)
-        ? riskObj.reasons.filter((r): r is string => typeof r === "string")
-        : undefined,
+      risk_reasons: readRiskReasons(riskObj?.reasons),
     };
   } catch {
     return emptyResult("Could not reach the live database right now.");

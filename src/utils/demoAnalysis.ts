@@ -40,8 +40,8 @@ export function analyzeDemo(input: SubmittedInput, language: Language, lookup?: 
   if (input.type === 'phone') {
     const flag = getLocalScamFlag('phone', input.phoneNumber, language);
     const db = lookup?.phone?.available ? lookup.phone : undefined;
-    // Live PenipuMY reports (police, verified, or marked fraud) force STOP. A number is never SAFE.
-    const reported = Boolean(db && (db.police_report_count > 0 || db.verified_report_count > 0 || db.fraud));
+    // Live PenipuMY reports (police, verified, or marked fraud) or a hacked business number force STOP. A number is never SAFE.
+    const reported = Boolean(db && (db.police_report_count > 0 || db.verified_report_count > 0 || db.fraud || db.business_tier === 'compromised'));
     const verdict: Verdict = flag || reported || input.claimedIdentity === 'bank' || input.claimedIdentity === 'police_gov' ? 'STOP' : 'WAIT';
     const base = COPY[language][verdict === 'STOP' ? 'stop' : 'wait'];
     return { verdict, ...base, red_flags: flag ? [{ quoted_clue: input.phoneNumber ?? '', plain_explanation: flag.reason }] : base.red_flags, extracted_phone_numbers: input.phoneNumber ? [input.phoneNumber] : [], ...(db ? { phone_lookup: db } : {}) };

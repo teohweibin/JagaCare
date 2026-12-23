@@ -24,6 +24,7 @@ export interface PhoneLookupSummary {
   unverified_report_count: number;
   spam: boolean;
   fraud: boolean;
+  police_report_status?: string;
   business_tier?: string;
   business_name?: string;
   spoofing_report_count?: number;

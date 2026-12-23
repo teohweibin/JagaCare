@@ -37,6 +37,7 @@ import {
   saveLocalScamFlag,
 } from '../utils/localFlags';
 import type { FlagTargetKind, LocalScamFlag } from '../utils/localFlags';
+import { getVerdictBanner, isPoliceCheckPending } from '../utils/lookupStatus';
 import { StackedCard } from './StackedCard';
 import { ScamTrendsChart } from './ScamTrendsChart';
 
@@ -176,29 +177,7 @@ export function ResultsScreen({
     window.speechSynthesis.cancel();
     setSpeechError('');
 
-    const db = result.phone_lookup;
-    const bankDb = result.bank_lookup;
-    const verdictPrefix =
-      submittedInput?.type === 'phone' && db?.available
-        ? db.police_report_count > 0 || db.verified_report_count > 0 || db.fraud
-          ? t.results.phoneVerdictBanner.reportsFound
-          : db.unverified_report_count > 0 || db.spam
-          ? t.results.phoneVerdictBanner.suspiciousFound
-          : result.verdict === 'WAIT' && db.business_tier !== 'verified_spoofing'
-          ? t.results.phoneVerdictBanner.noReportsFound
-          : t.results.verdictBanner[result.verdict]
-        : submittedInput?.type === 'bank' && bankDb?.available
-        ? bankDb.police_report_count > 0 ||
-          bankDb.verified_report_count > 0 ||
-          bankDb.fraud ||
-          bankDb.bnm_alert
-          ? t.results.bankVerdictBanner.reportsFound
-          : bankDb.unverified_report_count > 0
-          ? t.results.bankVerdictBanner.suspiciousFound
-          : result.verdict === 'WAIT'
-          ? t.results.bankVerdictBanner.noReportsFound
-          : t.results.verdictBanner[result.verdict]
-        : t.results.verdictBanner[result.verdict];
+    const verdictPrefix = getVerdictBanner(result, submittedInput?.type, t.results);
     const flagExplanations = result.red_flags
       .map((rf) => rf.plain_explanation)
       .join('. ');
@@ -442,38 +421,7 @@ export function ResultsScreen({
         >
           <VerdictIcon className="w-7 h-7 shrink-0" strokeWidth={2.5} />
           <p className="text-[19px] sm:text-[20px] font-extrabold leading-[26px]">
-            {(() => {
-              const db = result.phone_lookup;
-              const bankDb = result.bank_lookup;
-              if (submittedInput?.type === 'phone' && db?.available) {
-                if (db.police_report_count > 0 || db.verified_report_count > 0 || db.fraud) {
-                  return t.results.phoneVerdictBanner.reportsFound;
-                }
-                if (db.unverified_report_count > 0 || db.spam) {
-                  return t.results.phoneVerdictBanner.suspiciousFound;
-                }
-                if (result.verdict === 'WAIT' && db.business_tier !== 'verified_spoofing') {
-                  return t.results.phoneVerdictBanner.noReportsFound;
-                }
-              }
-              if (submittedInput?.type === 'bank' && bankDb?.available) {
-                if (
-                  bankDb.police_report_count > 0 ||
-                  bankDb.verified_report_count > 0 ||
-                  bankDb.fraud ||
-                  bankDb.bnm_alert
-                ) {
-                  return t.results.bankVerdictBanner.reportsFound;
-                }
-                if (bankDb.unverified_report_count > 0) {
-                  return t.results.bankVerdictBanner.suspiciousFound;
-                }
-                if (result.verdict === 'WAIT') {
-                  return t.results.bankVerdictBanner.noReportsFound;
-                }
-              }
-              return t.results.verdictBanner[result.verdict];
-            })()}
+            {getVerdictBanner(result, submittedInput?.type, t.results)}
           </p>
         </div>
 
@@ -535,7 +483,11 @@ export function ResultsScreen({
                   }`}
                 >
                   <span>{t.results.dbPoliceReports}</span>
-                  <span>{result.phone_lookup.police_report_count}</span>
+                  <span>
+                    {isPoliceCheckPending(result.phone_lookup)
+                      ? t.results.dbNotCheckedYet
+                      : result.phone_lookup.police_report_count}
+                  </span>
                 </span>
 
                 {(() => {
@@ -556,6 +508,15 @@ export function ResultsScreen({
                   );
                 })()}
 
+                {result.phone_lookup.business_tier === 'compromised' && (
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] bg-[#FEE2E2] text-[16px] font-bold text-[#7F1D1D]">
+                    <span>{t.results.dbCompromisedBadge}</span>
+                    {result.phone_lookup.business_name && (
+                      <span>({result.phone_lookup.business_name})</span>
+                    )}
+                  </span>
+                )}
+
                 {result.phone_lookup.business_tier === 'verified_spoofing' && (
                   <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-[1.6px] border-[#18181B] bg-[#FFFBEB] text-[16px] font-bold text-[#78350F]">
                     <span>{t.results.dbSpoofingBadge}</span>
@@ -566,12 +527,20 @@ export function ResultsScreen({
                 )}
               </div>
 
-              {result.phone_lookup.police_report_count === 0 &&
+              {isPoliceCheckPending(result.phone_lookup) && (
+                <p className="mt-2.5 text-[18px] leading-[26px] text-[#78350F] font-bold">
+                  {t.results.dbPolicePendingNote}
+                </p>
+              )}
+
+              {!isPoliceCheckPending(result.phone_lookup) &&
+                result.phone_lookup.police_report_count === 0 &&
                 result.phone_lookup.verified_report_count === 0 &&
                 result.phone_lookup.unverified_report_count === 0 &&
                 !result.phone_lookup.fraud &&
                 !result.phone_lookup.spam &&
-                result.phone_lookup.business_tier !== 'verified_spoofing' && (
+                result.phone_lookup.business_tier !== 'verified_spoofing' &&
+                result.phone_lookup.business_tier !== 'compromised' && (
                   <p className="mt-2.5 text-[16px] leading-[23px] text-[#52525B] font-medium">
                     {t.results.dbZeroReportsNote}
                   </p>
@@ -595,7 +564,11 @@ export function ResultsScreen({
                   }`}
                 >
                   <span>{t.results.dbPoliceReports}</span>
-                  <span>{result.bank_lookup.police_report_count}</span>
+                  <span>
+                    {isPoliceCheckPending(result.bank_lookup)
+                      ? t.results.dbNotCheckedYet
+                      : result.bank_lookup.police_report_count}
+                  </span>
                 </span>
 
                 {(() => {
@@ -624,7 +597,14 @@ export function ResultsScreen({
                 )}
               </div>
 
-              {result.bank_lookup.police_report_count === 0 &&
+              {isPoliceCheckPending(result.bank_lookup) && (
+                <p className="mt-2.5 text-[18px] leading-[26px] text-[#78350F] font-bold">
+                  {t.results.dbPolicePendingNote}
+                </p>
+              )}
+
+              {!isPoliceCheckPending(result.bank_lookup) &&
+                result.bank_lookup.police_report_count === 0 &&
                 result.bank_lookup.verified_report_count === 0 &&
                 result.bank_lookup.unverified_report_count === 0 &&
                 !result.bank_lookup.fraud &&

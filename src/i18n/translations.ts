@@ -132,6 +132,10 @@ export interface TranslationBundle {
     dbBnmAlert: string;
     dbBnmYes: string;
     dbSpoofingBadge: string;
+    dbCompromisedBadge: string;
+    dbNotCheckedYet: string;
+    dbPolicePendingNote: string;
+    policeCheckPendingBanner: string;
     dbZeroReportsNote: string;
     dbUnavailableNote: string;
     localFlagBadgeTitle: string;
@@ -384,6 +388,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       dbBnmAlert: 'BNM Alert:',
       dbBnmYes: 'Yes',
       dbSpoofingBadge: 'Official Number Often Faked',
+      dbCompromisedBadge: 'Business Number Taken Over by Scammers',
+      dbNotCheckedYet: 'Not checked yet',
+      dbPolicePendingNote: 'The police check is not finished. This does not mean it is safe. Please check again later.',
+      policeCheckPendingBanner: 'WAIT — Police Check Not Finished. Do not pay yet.',
       dbZeroReportsNote: '0 reports found yet — still be careful, scammers constantly switch SIM cards.',
       dbUnavailableNote: '',
       localFlagBadgeTitle: '⚠️ Previously Flagged as Suspicious on This Device',
@@ -653,6 +661,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       dbBnmAlert: 'Amaran BNM:',
       dbBnmYes: 'Ya',
       dbSpoofingBadge: 'Nombor Rasmi Sering Dipalsukan',
+      dbCompromisedBadge: 'Nombor Perniagaan Diambil Alih Penipu',
+      dbNotCheckedYet: 'Belum disemak',
+      dbPolicePendingNote: 'Semakan polis belum selesai. Ini tidak bermaksud ia selamat. Sila semak semula nanti.',
+      policeCheckPendingBanner: 'TUNGGU — Semakan Polis Belum Selesai. Jangan bayar dahulu.',
       dbZeroReportsNote: '0 laporan ditemui setakat ini — tetap berhati-hati kerana penipu sering tukar kad SIM baharu.',
       dbUnavailableNote: '',
       localFlagBadgeTitle: '⚠️ Pernah Ditanda Mencurigakan pada Peranti Ini',
@@ -922,6 +934,10 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       dbBnmAlert: '国家银行 (BNM) 警报：',
       dbBnmYes: '是',
       dbSpoofingBadge: '官方号码常被冒充伪造',
+      dbCompromisedBadge: '商家号码已被骗子盗用',
+      dbNotCheckedYet: '尚未查到',
+      dbPolicePendingNote: '警方记录还没查完，这不代表安全。请稍后再查一次。',
+      policeCheckPendingBanner: '先等一等 — 警方记录还没查完，先不要付钱。',
       dbZeroReportsNote: '暂未查到举报记录 — 但骗子经常更换新电话卡，仍请务必小心核实。',
       dbUnavailableNote: '',
       localFlagBadgeTitle: '⚠️ 此号码/账号此前已在本设备被标记为可疑',

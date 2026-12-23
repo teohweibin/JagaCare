@@ -262,10 +262,15 @@ function assessPhoneNumber(
   if (penipu.available) {
     const communityTotal = penipu.verified_report_count + penipu.unverified_report_count;
     reasons.push(
-      `LIVE PENIPUMY DATABASE RESULT: police_report_count=${penipu.police_report_count}, verified_report_count=${penipu.verified_report_count}, unverified_report_count=${penipu.unverified_report_count}, spam=${penipu.spam}, fraud=${penipu.fraud}, risk_level=${penipu.risk_level ?? "unknown"}, risk_score=${penipu.risk_score ?? "unknown"}, risk_reasons=${(penipu.risk_reasons ?? []).join("; ") || "none"}, business_name=${penipu.business_name ?? "none"}, business_tier=${penipu.business_tier ?? "none"}, spoofing_report_count=${penipu.spoofing_report_count ?? 0}.`
+      `LIVE PENIPUMY DATABASE RESULT: police_report_count=${penipu.police_report_count}, police_report_status=${penipu.police_report_status ?? "unknown"}, verified_report_count=${penipu.verified_report_count}, unverified_report_count=${penipu.unverified_report_count}, spam=${penipu.spam}, fraud=${penipu.fraud}, risk_level=${penipu.risk_level ?? "unknown"}, risk_score=${penipu.risk_score ?? "unknown"}, risk_reasons=${(penipu.risk_reasons ?? []).join("; ") || "none"}, business_name=${penipu.business_name ?? "none"}, business_tier=${penipu.business_tier ?? "none"}, spoofing_report_count=${penipu.spoofing_report_count ?? 0}.`
     );
 
-    if (penipu.police_report_count > 0 || penipu.verified_report_count > 0 || penipu.fraud) {
+    if (penipu.business_tier === "compromised") {
+      enforcedVerdict = "STOP";
+      reasons.push(
+        `DATABASE RULE -> MUST BE 'STOP': This business number (${penipu.business_name ?? "a real company"}) has been taken over by scammers. Warn the user NOT to reply, answer, or transfer money, and to find another official contact.`
+      );
+    } else if (penipu.police_report_count > 0 || penipu.verified_report_count > 0 || penipu.fraud) {
       enforcedVerdict = "STOP";
       reasons.push(
         `DATABASE RULE -> MUST BE 'STOP': Scam reports were found! Explain clearly in plain, calm language: this number has ${penipu.police_report_count} police report(s) and ${communityTotal} community scam report(s). Warn the user NOT to reply, answer, or transfer money.`
@@ -282,7 +287,7 @@ function assessPhoneNumber(
       );
     } else {
       reasons.push(
-        `DATABASE RULE -> NO REPORTS FOUND (MUST STILL BE 'WAIT', NEVER 'SAFE'): 0 scam reports were found in the community database yet, but remind the senior calmly that scammers constantly switch to new SIM cards, so still double-check before sending money or sharing OTP codes.`
+        `DATABASE RULE -> NO REPORTS FOUND (MUST STILL BE 'WAIT', NEVER 'SAFE'): 0 scam reports were found in the community database yet, but remind the senior calmly that scammers constantly switch to new SIM cards, so still double-check before sending money or sharing OTP codes. If police_report_status is queued or unavailable, say the police check is not finished; never say there are no police reports.`
       );
     }
   } else {
@@ -368,7 +373,7 @@ function assessBankAccount(
       );
     } else {
       reasons.push(
-        `DATABASE RULE -> NO REPORTS FOUND (MUST STILL BE 'WAIT', NEVER 'SAFE'): 0 scam reports were found for this bank account yet, but remind the senior calmly that scammers frequently switch to new rented bank accounts, so still verify before transferring money.`
+        `DATABASE RULE -> NO REPORTS FOUND (MUST STILL BE 'WAIT', NEVER 'SAFE'): 0 scam reports were found for this bank account yet, but remind the senior calmly that scammers frequently switch to new rented bank accounts, so still verify before transferring money. If police_report_status is queued or unavailable, say the police check is not finished; never say there are no police reports.`
       );
     }
   }
@@ -703,6 +708,7 @@ async function startServer() {
               parsed.phone_lookup = {
                 available: true,
                 police_report_count: penipuLookup.police_report_count,
+                police_report_status: penipuLookup.police_report_status,
                 verified_report_count: penipuLookup.verified_report_count,
                 unverified_report_count: penipuLookup.unverified_report_count,
                 spam: penipuLookup.spam,
