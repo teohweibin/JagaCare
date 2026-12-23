@@ -1,5 +1,17 @@
 import type { ReactNode } from 'react';
-import { AlertTriangle, Camera, Check, Hand, Heart, Pointer, ShieldCheck, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  Camera,
+  Check,
+  Hand,
+  Heart,
+  Landmark,
+  MessageCircle,
+  Phone as PhoneIcon,
+  Pointer,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import type { TranslationBundle } from '../i18n/translations';
 
 // "How to" pictures for the guide. They are drawn with HTML instead of image files so the
@@ -129,8 +141,8 @@ export function ScreenshotPicture({ text, phone }: { text: PictureText; phone: P
   );
 }
 
-/** Step 3: the green button to tap inside JagaCare. */
-export function UploadPicture({ brand, buttonLabel }: { brand: string; buttonLabel: string }) {
+/** Step 3: the green photo square on the JagaCare home page. */
+export function UploadPicture({ brand }: { brand: string }) {
   return (
     <Scene>
       <Phone>
@@ -138,15 +150,18 @@ export function UploadPicture({ brand, buttonLabel }: { brand: string; buttonLab
           <ShieldCheck className="w-5 h-5 shrink-0 text-[#18181B]" fill="#5CE094" strokeWidth={2.2} />
           <span className="text-[14px] font-extrabold text-[#18181B] truncate">{brand}</span>
         </div>
-        <div className="mt-3 h-3 w-4/5 rounded-full bg-[#E4E4E7]" />
-        <div className="mt-3 -mx-1 rounded-[20px] bg-[#5CE094] border-[2.5px] border-[#18181B] px-2.5 py-2.5 flex items-center gap-2">
-          <Camera className="w-6 h-6 shrink-0 text-[#18181B]" strokeWidth={2.5} />
-          <span className="text-[14px] font-extrabold leading-[17px] text-left text-[#18181B]">
-            {buttonLabel}
-          </span>
+        <div className="mt-3 -mx-1 grid grid-cols-2 gap-1.5">
+          <div className="h-[62px] rounded-[14px] bg-[#5CE094] border-[2.5px] border-[#18181B] flex items-center justify-center">
+            <Camera className="w-8 h-8 text-[#18181B]" strokeWidth={2.5} />
+          </div>
+          {[MessageCircle, PhoneIcon, Landmark].map((Icon, i) => (
+            <div key={i} className="h-[62px] rounded-[14px] bg-[#F4F4F5] border-2 border-[#A1A1AA] flex items-center justify-center">
+              <Icon className="w-6 h-6 text-[#A1A1AA]" strokeWidth={2.3} />
+            </div>
+          ))}
         </div>
       </Phone>
-      <div className="guide-tap absolute left-1/2 top-[158px] ml-4">
+      <div className="guide-tap absolute left-1/2 top-[104px] -ml-12">
         <Pointer className="w-[68px] h-[68px] text-[#18181B]" fill="#F6C344" strokeWidth={1.8} />
       </div>
     </Scene>

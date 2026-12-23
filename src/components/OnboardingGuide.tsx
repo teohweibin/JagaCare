@@ -263,7 +263,7 @@ export function OnboardingGuide({
                   <ScreenshotPicture text={ob.pictures} phone={phoneKind} />
                 )}
                 {stepId === 'upload' && (
-                  <UploadPicture brand={t.brandTitle} buttonLabel={t.home.uploadPhotoTitle} />
+                  <UploadPicture brand={t.brandTitle} />
                 )}
 
                 <h2

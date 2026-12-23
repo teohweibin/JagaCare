@@ -47,7 +47,7 @@ The server computes its own assessment before calling the model and injects it a
 **Around the result**
 
 - **Family share** — a two-sentence WhatsApp-ready summary, sendable to a saved trusted contact.
-- **Emergency screen** — step-by-step rescue flows for three situations (money already transferred, `.apk` installed, OTP shared), plus a one-tap `tel:997` call to Malaysia's NSRC and direct dial buttons for Maybank, CIMB, Public Bank, RHB, Hong Leong, AmBank, and Bank Islam fraud lines.
+- **Emergency screen** — step-by-step rescue flows for three situations (money already transferred, `.apk` installed, OTP shared), plus a one-tap `tel:997` call to Malaysia's NSRC and direct dial buttons for 20 Malaysian banks and e-wallets.
 - **Official-link shortcuts** — PDRM Semak Mule, Pos Laju and J&T tracking, BNM scam alerts.
 - **Translate a result** in place without re-running the analysis.
 - **Local history** of past checks, kept on the device.
@@ -141,8 +141,9 @@ src/
   App.tsx                  App state, screen routing, API calls
   types.ts                 Shared types (Verdict, AnalysisResult, HistoryEntry, …)
   i18n/translations.ts     en / ms / zh copy, hotlines, official links
-  components/              HomeScreen, ResultsScreen, EmergencyScreen, FamilyModal,
-                           OnboardingGuide, Header, StackedCard, illustrations
+  components/              HomeScreen, CheckScreen, ResultsScreen, EmergencyScreen,
+                           MeScreen, AlertsScreen, PracticeScreen, FamilyModal,
+                           OnboardingGuide, Header, BottomNav, illustrations
   utils/
     formatters.ts          Display formatting
     localFlags.ts          On-device scam flags + demo test numbers

@@ -1,123 +1,109 @@
-import { ArrowLeft, Check, ShieldCheck, Users } from 'lucide-react';
-import type { Language, Screen, TrustedFamilyContact } from '../types';
-import { TRANSLATIONS } from '../i18n/translations';
-import { truncateName } from '../utils/formatters';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Check, CircleQuestionMark, Languages, ShieldCheck, Users } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import type { Language, Screen } from '../types';
+import { LANGUAGE_OPTIONS, LAYOUT_COPY } from '../i18n/layout';
 
 interface HeaderProps {
   screen: Screen;
   language: Language;
-  familyContact: TrustedFamilyContact | null;
-  onBackHome: () => void;
+  onBack: () => void;
   onSelectLanguage: (lang: Language) => void;
   onOpenFamilyModal: () => void;
   onOpenGuide: () => void;
 }
 
-const LANGUAGE_OPTIONS: Array<{ code: Language; label: string }> = [
-  { code: 'en', label: 'English' },
-  { code: 'ms', label: 'Bahasa Melayu' },
-  { code: 'zh', label: '中文' },
-];
+export function Header({ screen, language, onBack, onSelectLanguage, onOpenFamilyModal, onOpenGuide }: HeaderProps) {
+  const l = LAYOUT_COPY[language];
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
-export function Header({
-  screen,
-  language,
-  familyContact,
-  onBackHome,
-  onSelectLanguage,
-  onOpenFamilyModal,
-  onOpenGuide,
-}: HeaderProps) {
-  const t = TRANSLATIONS[language];
-  const hasFamily = Boolean(familyContact && familyContact.name.trim());
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const close = (e: PointerEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !menuRef.current?.contains(e.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [isMenuOpen]);
+
+  // Each icon has a word under it: an icon alone is hard to guess.
+  const iconButton = (Icon: LucideIcon, label: string, onClick: () => void, extra = {}) => (
+    <button
+      type="button"
+      onClick={onClick}
+      className="min-w-[52px] flex flex-col items-center gap-0.5 text-[14px] font-bold leading-[18px] text-[#18181B] whitespace-nowrap cursor-pointer active:scale-[0.97] transition-transform"
+      {...extra}
+    >
+      <span className="w-[46px] h-[46px] rounded-full bg-[#FFFFFF] border-2 border-[#18181B] flex items-center justify-center">
+        <Icon aria-hidden="true" className="w-6 h-6" strokeWidth={2.3} />
+      </span>
+      {label}
+    </button>
+  );
 
   return (
-    <header className="w-full pt-[18px] pb-4">
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        {screen === 'home' ? (
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7 text-[#18181B]" strokeWidth={2.2} />
-            </div>
-            <div className="min-w-0">
-              <h1 className="text-[21px] sm:text-[26px] font-extrabold leading-[28px] sm:leading-[30px] tracking-tight text-[#18181B] truncate">
-                {t.brandTitle}
-              </h1>
-              <p className="text-[14px] sm:text-[16px] font-medium leading-[20px] sm:leading-[22px] text-[#52525B] truncate">
-                {t.brandSubtitle}
-              </p>
-            </div>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={onBackHome}
-            className="flex items-center gap-2.5 min-h-[54px] pr-1 rounded-full text-left group cursor-pointer active:scale-[0.98] transition-transform min-w-0 flex-1"
-          >
-            <span className="w-[48px] h-[48px] sm:w-[54px] sm:h-[54px] rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0 group-hover:bg-[#4cd386] transition-colors">
-              <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6 text-[#18181B]" strokeWidth={2.5} />
-            </span>
-            <span className="text-[17px] sm:text-[20px] font-bold text-[#18181B] truncate">
-              {t.backToHome}
-            </span>
-          </button>
-        )}
-
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenGuide}
-            className="min-h-[48px] px-3 sm:px-3.5 py-2 rounded-full border-2 border-[#18181B] bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC] flex items-center gap-1 text-[15px] sm:text-[16px] font-bold whitespace-nowrap cursor-pointer transition-colors active:scale-[0.98]"
-          >
-            <span>{t.guideButton}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenFamilyModal}
-            className={`min-h-[48px] px-3 sm:px-4 py-2 rounded-full border-2 border-[#18181B] flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors active:scale-[0.98] ${
-              hasFamily
-                ? 'bg-[#EFEAFC] text-[#18181B] hover:bg-[#e5dbf9]'
-                : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#FAF5F0]'
-            }`}
-            aria-label={hasFamily ? familyContact!.name : t.familyButtonEmpty}
-          >
-            <Users
-              className={`w-5 h-5 shrink-0 ${hasFamily ? 'text-[#8257E5]' : 'text-[#18181B]'}`}
-              strokeWidth={2.3}
-            />
-            <span className="text-[15px] sm:text-[16px] font-bold whitespace-nowrap">
-              {hasFamily ? truncateName(familyContact!.name, 8) : t.familyButtonEmpty}
-            </span>
-          </button>
+    <header className="relative z-30 w-full pt-3 pb-3 flex items-start justify-between gap-2">
+      {screen === 'home' ? (
+        <div className="flex items-center gap-2 min-w-0 min-h-[46px]">
+          <span className="w-[42px] h-[42px] rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0">
+            <ShieldCheck aria-hidden="true" className="w-6 h-6 text-[#18181B]" strokeWidth={2.2} />
+          </span>
+          <h1 className="text-[21px] sm:text-[26px] font-extrabold tracking-tight text-[#18181B]">JagaCare</h1>
         </div>
-      </div>
+      ) : (
+        <button
+          type="button"
+          onClick={onBack}
+          className="flex items-center gap-2 min-h-[48px] text-[19px] font-bold text-[#18181B] cursor-pointer active:scale-[0.98] transition-transform"
+        >
+          <span className="w-[46px] h-[46px] rounded-full bg-[#5CE094] border-2 border-[#18181B] flex items-center justify-center shrink-0">
+            <ArrowLeft aria-hidden="true" className="w-6 h-6" strokeWidth={2.5} />
+          </span>
+          {l.back}
+        </button>
+      )}
 
-      {/* 3-Column Pill Language Selector */}
-      <div
-        role="group"
-        aria-label="Language"
-        className="mt-4 grid grid-cols-3 gap-2.5"
-      >
-        {LANGUAGE_OPTIONS.map((opt) => {
-          const isActive = language === opt.code;
-          return (
-            <button
-              key={opt.code}
-              type="button"
-              onClick={() => onSelectLanguage(opt.code)}
-              aria-pressed={isActive}
-              className={`min-h-[48px] px-3 py-2 rounded-full border-2 border-[#18181B] flex items-center justify-center gap-1.5 text-[16px] font-bold cursor-pointer transition-colors active:scale-[0.98] ${
-                isActive
-                  ? 'bg-[#8257E5] text-[#FFFFFF]'
-                  : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
-              }`}
+      <div className="flex items-start gap-1 shrink-0">
+        {iconButton(CircleQuestionMark, l.guide, onOpenGuide)}
+        <div ref={menuRef} className="relative">
+          {iconButton(Languages, l.languageShort, () => setIsMenuOpen(!isMenuOpen), {
+            'aria-label': l.language,
+            'aria-expanded': isMenuOpen,
+          })}
+          {isMenuOpen && (
+            <div
+              role="group"
+              aria-label={l.language}
+              className="absolute right-[-56px] top-[74px] w-[230px] rounded-[24px] bg-[#FFFFFF] border-2 border-[#18181B] p-2.5 space-y-2 shadow-[0_8px_24px_rgba(24,24,27,0.25)]"
             >
-              {isActive && <Check className="w-4 h-4 shrink-0" strokeWidth={3} />}
-              <span className="truncate">{opt.label}</span>
-            </button>
-          );
-        })}
+              {LANGUAGE_OPTIONS.map(({ code, label }) => (
+                <button
+                  key={code}
+                  type="button"
+                  aria-pressed={language === code}
+                  onClick={() => {
+                    onSelectLanguage(code);
+                    setIsMenuOpen(false);
+                  }}
+                  className={`w-full min-h-[54px] px-4 rounded-full border-2 border-[#18181B] flex items-center justify-between text-[18px] font-bold cursor-pointer ${
+                    language === code ? 'bg-[#8257E5] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
+                  }`}
+                >
+                  {label}
+                  {language === code && <Check aria-hidden="true" className="w-5 h-5" strokeWidth={3} />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        {iconButton(Users, l.family, onOpenFamilyModal)}
       </div>
     </header>
   );

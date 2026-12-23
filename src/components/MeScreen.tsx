@@ -1,0 +1,183 @@
+import { AlertOctagon, AlertTriangle, Check, CheckCircle2, ChevronRight, History, Trash2, Users } from 'lucide-react';
+import type { HistoryEntry, Language, TrustedFamilyContact, Verdict } from '../types';
+import { LANGUAGE_OPTIONS, LAYOUT_COPY } from '../i18n/layout';
+import { TRANSLATIONS } from '../i18n/translations';
+
+interface MeScreenProps {
+  language: Language;
+  familyContact: TrustedFamilyContact | null;
+  history: HistoryEntry[];
+  onOpenFamilyModal: () => void;
+  onSelectLanguage: (language: Language) => void;
+  onSelectHistory: (entry: HistoryEntry) => void;
+  onClearHistory: () => void;
+}
+
+const HISTORY_BADGE_STYLE: Record<Verdict, { bg: string; text: string }> = {
+  STOP: { bg: '#DC2626', text: '#FFFFFF' },
+  WAIT: { bg: '#D97706', text: '#FFFFFF' },
+  SAFE: { bg: '#5CE094', text: '#18181B' },
+};
+
+function formatCheckTime(timestamp: number, language: Language): string {
+  const locale = language === 'zh' ? 'zh-CN' : language === 'ms' ? 'ms-MY' : 'en-MY';
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      day: 'numeric',
+      month: 'short',
+      hour: 'numeric',
+      minute: '2-digit',
+    }).format(new Date(timestamp));
+  } catch {
+    return new Date(timestamp).toLocaleDateString();
+  }
+}
+
+export function MeScreen({
+  language,
+  familyContact,
+  history,
+  onOpenFamilyModal,
+  onSelectLanguage,
+  onSelectHistory,
+  onClearHistory,
+}: MeScreenProps) {
+  const t = TRANSLATIONS[language];
+  const l = LAYOUT_COPY[language];
+  return (
+    <div className="flex flex-col gap-5">
+      <h2 className="text-[25px] font-extrabold leading-[32px] text-[#18181B]">{l.meTitle}</h2>
+
+      <section className="rounded-[26px] bg-[#EFEAFC] border-2 border-[#18181B] p-5">
+        <h3 className="flex items-center gap-2.5 text-[20px] font-extrabold leading-[27px] text-[#18181B]">
+          <Users aria-hidden="true" className="w-7 h-7 text-[#6D3FD6] shrink-0" strokeWidth={2.3} />
+          {l.familyTitle}
+        </h3>
+        {familyContact ? (
+          <p className="mt-2 text-[22px] font-extrabold leading-[30px] text-[#18181B] break-words">
+            {familyContact.name}
+            <span className="block text-[19px] font-semibold tabular-nums">{familyContact.phone}</span>
+          </p>
+        ) : (
+          <p className="mt-2 text-[18px] leading-[26px] text-[#18181B]">{l.familyEmpty}</p>
+        )}
+        <button
+          type="button"
+          onClick={onOpenFamilyModal}
+          className="mt-4 w-full min-h-[58px] px-6 py-3 rounded-full bg-[#8257E5] border-2 border-[#18181B] text-[19px] font-extrabold text-[#FFFFFF] cursor-pointer hover:bg-[#7446dd] active:scale-[0.99] transition-transform"
+        >
+          {familyContact ? l.familyChange : l.familyAdd}
+        </button>
+      </section>
+
+      <section className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-5">
+        <h3 className="text-[20px] font-extrabold leading-[27px] text-[#18181B]">{l.language}</h3>
+        <div className="mt-3 space-y-2.5">
+          {LANGUAGE_OPTIONS.map(({ code, label }) => (
+            <button
+              key={code}
+              type="button"
+              onClick={() => onSelectLanguage(code)}
+              aria-pressed={language === code}
+              className={`w-full min-h-[54px] px-5 rounded-full border-2 border-[#18181B] flex items-center justify-between text-[19px] font-bold cursor-pointer ${
+                language === code ? 'bg-[#8257E5] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#18181B] hover:bg-[#EFEAFC]'
+              }`}
+            >
+              {label}
+              {language === code && <Check aria-hidden="true" className="w-6 h-6" strokeWidth={3} />}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Recent checks (last 5) */}
+      <section
+        aria-labelledby="recent-checks-heading"
+        className="rounded-[26px] bg-[#FFFFFF] border-2 border-[#18181B] p-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="w-10 h-10 rounded-full bg-[#EFEAFC] border-[1.8px] border-[#18181B] flex items-center justify-center shrink-0">
+              <History className="w-5 h-5 text-[#8257E5]" strokeWidth={2.4} />
+            </span>
+            <h2
+              id="recent-checks-heading"
+              className="text-[20px] font-extrabold leading-[28px] text-[#18181B]"
+            >
+              {t.home.recentChecksTitle}
+            </h2>
+          </div>
+
+          {history.length > 0 && (
+            <button
+              type="button"
+              onClick={onClearHistory}
+              className="min-h-[44px] px-4 py-1.5 rounded-full bg-[#FAF5F0] border-[1.8px] border-[#18181B] inline-flex items-center gap-1.5 text-[16px] font-bold text-[#18181B] cursor-pointer hover:bg-[#FEF2F2] active:scale-[0.98] transition-transform"
+            >
+              <Trash2 className="w-4 h-4 shrink-0" strokeWidth={2.3} />
+              <span>{t.home.recentChecksClear}</span>
+            </button>
+          )}
+        </div>
+
+        {history.length === 0 ? (
+          <p className="mt-3 text-[18px] leading-[26px] text-[#52525B]">
+            {t.home.recentChecksEmpty}
+          </p>
+        ) : (
+          <ul className="mt-4 space-y-3">
+            {history.slice(0, 5).map((entry) => {
+              const badge = HISTORY_BADGE_STYLE[entry.result.verdict];
+              const VerdictIcon =
+                entry.result.verdict === 'STOP'
+                  ? AlertOctagon
+                  : entry.result.verdict === 'WAIT'
+                  ? AlertTriangle
+                  : CheckCircle2;
+
+              return (
+                <li key={entry.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectHistory(entry)}
+                    className="w-full min-h-[76px] rounded-[20px] border-[1.8px] border-[#18181B] bg-[#FAF5F0] hover:bg-[#EFEAFC] p-4 flex items-center justify-between gap-3 text-left cursor-pointer active:scale-[0.99] transition-transform"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border-[1.5px] border-[#18181B] text-[14px] font-extrabold shrink-0"
+                          style={{ backgroundColor: badge.bg, color: badge.text }}
+                        >
+                          <VerdictIcon className="w-3.5 h-3.5 shrink-0" strokeWidth={2.6} />
+                          <span>{t.home.verdictLabels[entry.result.verdict]}</span>
+                        </span>
+
+                        <span className="text-[15px] font-semibold text-[#52525B] tabular-nums">
+                          {t.home.inputTypeLabels[entry.inputType]} ·{' '}
+                          {formatCheckTime(entry.checkedAt, language)}
+                        </span>
+                      </div>
+
+                      <p className="mt-1.5 text-[18px] sm:text-[19px] font-extrabold leading-[25px] text-[#18181B] truncate">
+                        {entry.result.headline}
+                      </p>
+
+                      <p className="mt-0.5 text-[16px] leading-[22px] text-[#52525B] truncate">
+                        {entry.inputPreview}
+                      </p>
+                    </div>
+
+                    <ChevronRight
+                      className="w-6 h-6 text-[#18181B] shrink-0"
+                      strokeWidth={2.5}
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

@@ -27,19 +27,8 @@ export interface PortalInfo {
 
 export interface TranslationBundle {
   brandTitle: string;
-  brandSubtitle: string;
-  backToHome: string;
-  guideButton: string;
-  familyButtonEmpty: string;
   speechLocale: string;
-  hero: {
-    title: string;
-    subtitle: string;
-  };
   home: {
-    uploadPhotoTitle: string;
-    uploadPhotoSub: string;
-    uploadPhotoPrivacy: string;
     messagePrivacy: string;
     pasteSectionTitle: string;
     pasteButton: string;
@@ -53,9 +42,6 @@ export interface TranslationBundle {
     imageTooLargeError: string;
     tryExampleLabel: string;
     examples: ExampleItem[];
-    rescueTitle: string;
-    rescueText: string;
-    rescueButton: string;
     rescueNow: string;
     recentChecksTitle: string;
     recentChecksClear: string;
@@ -72,9 +58,6 @@ export interface TranslationBundle {
       phone: string;
       bank: string;
     };
-    tabMessage: string;
-    tabPhone: string;
-    tabBank: string;
     phoneInputLabel: string;
     phoneInputPlaceholder: string;
     phoneEmptyError: string;
@@ -306,19 +289,8 @@ export const PORTAL_URLS: Record<PortalInfo['id'], string> = {
 export const TRANSLATIONS: Record<Language, TranslationBundle> = {
   en: {
     brandTitle: 'JagaCare',
-    brandSubtitle: 'Calm scam checker for seniors',
-    backToHome: 'Back to Home',
-    guideButton: '❓ Guide',
-    familyButtonEmpty: 'Family',
     speechLocale: 'en-MY',
-    hero: {
-      title: 'Unsure about a message?',
-      subtitle: 'Check WhatsApp, Telegram, SMS, or voice notes before you reply, click, or pay.',
-    },
     home: {
-      uploadPhotoTitle: 'Upload Screenshot or Photo',
-      uploadPhotoSub: 'Chat screenshots, letters, QR codes, or receipts',
-      uploadPhotoPrivacy: 'The photo is sent to Google’s AI to be read. Hide bank card numbers and passwords first.',
       messagePrivacy: 'Messages and voice notes are sent to Google’s AI to be checked. Leave out passwords and codes.',
       pasteSectionTitle: 'Paste Message Text',
       pasteButton: 'Paste',
@@ -348,10 +320,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           text: 'Hi Ma, I just reached KL safely. Remember to take your afternoon medicine and drink more water. I will bring dinner back at 6:30pm!',
         },
       ],
-      rescueTitle: 'Learn this before a scam happens',
-      rescueText: 'If you are ever scammed, call your bank and 997 straight away.',
-      rescueButton: 'Read the Calm Rescue Guide',
-      rescueNow: 'Already paid or clicked a link? Open it now.',
+      rescueNow: 'Already paid? Tap here.',
       recentChecksTitle: 'Recent Checks (Last 5)',
       recentChecksClear: 'Clear',
       recentChecksEmpty: 'No checks yet. Your last 5 message checks will be saved here so you can view them again anytime.',
@@ -367,9 +336,6 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         phone: 'Phone Number',
         bank: 'Bank Account',
       },
-      tabMessage: '💬 Check Message',
-      tabPhone: '📞 Check Phone',
-      tabBank: '🏦 Check Bank Account',
       phoneInputLabel: 'Enter Phone Number',
       phoneInputPlaceholder: 'e.g., 012-3456789 or +6011...',
       phoneEmptyError: 'Please type or paste a phone number first.',
@@ -609,19 +575,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
   },
   ms: {
     brandTitle: 'JagaCare',
-    brandSubtitle: 'Penyemak penipuan untuk warga emas',
-    backToHome: 'Kembali ke Laman Utama',
-    guideButton: '❓ Panduan',
-    familyButtonEmpty: 'Keluarga',
     speechLocale: 'ms-MY',
-    hero: {
-      title: 'Ragu-ragu tentang mesej?',
-      subtitle: 'Semak WhatsApp, Telegram, SMS, atau rakaman suara sebelum anda balas, tekan pautan, atau bayar.',
-    },
     home: {
-      uploadPhotoTitle: 'Muat Naik Tangkapan Skrin atau Gambar',
-      uploadPhotoSub: 'Tangkapan skrin sembang, surat, kod QR, atau resit',
-      uploadPhotoPrivacy: 'Gambar dihantar kepada AI Google untuk dibaca. Tutup nombor kad bank dan kata laluan dahulu.',
       messagePrivacy: 'Mesej dan nota suara dihantar kepada AI Google untuk disemak. Jangan masukkan kata laluan dan kod.',
       pasteSectionTitle: 'Tampal Teks Mesej',
       pasteButton: 'Tampal',
@@ -651,10 +606,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           text: 'Hai Mak, saya baru sampai di KL dengan selamat. Ingat makan ubat petang dan minum banyak air ya. Nanti saya bawa balik makan malam pukul 6:30 petang!',
         },
       ],
-      rescueTitle: 'Baca ini sebelum kena tipu',
-      rescueText: 'Jika anda ditipu, terus hubungi bank anda dan 997.',
-      rescueButton: 'Baca Panduan Penyelamatan Tenang',
-      rescueNow: 'Sudah bayar atau tekan pautan? Buka sekarang.',
+      rescueNow: 'Sudah bayar? Tekan sini.',
       recentChecksTitle: 'Semakan Terkini (5 Terakhir)',
       recentChecksClear: 'Padam',
       recentChecksEmpty: 'Belum ada semakan lagi. 5 semakan mesej terakhir anda akan disimpan di sini supaya anda boleh melihatnya semula bila-bila masa.',
@@ -670,9 +622,6 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         phone: 'Nombor Telefon',
         bank: 'Akaun Bank',
       },
-      tabMessage: '💬 Semak Mesej',
-      tabPhone: '📞 Semak Telefon',
-      tabBank: '🏦 Semak Akaun Bank',
       phoneInputLabel: 'Masukkan Nombor Telefon',
       phoneInputPlaceholder: 'cth., 012-3456789 atau +6011...',
       phoneEmptyError: 'Sila taip atau tampal nombor telefon dahulu.',
@@ -913,19 +862,8 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
   },
   zh: {
     brandTitle: 'JagaCare 安心查',
-    brandSubtitle: '长辈防诈骗小帮手',
-    backToHome: '返回首页',
-    guideButton: '❓ 指南',
-    familyButtonEmpty: '家人',
     speechLocale: 'zh-CN',
-    hero: {
-      title: '不确定这条消息安不安全？',
-      subtitle: '回复、点击链接或转账前，先查一查 WhatsApp、Telegram、短信或语音消息。',
-    },
     home: {
-      uploadPhotoTitle: '上传截图或照片',
-      uploadPhotoSub: '聊天截图、信件、二维码或转账收据',
-      uploadPhotoPrivacy: '照片会传给 Google 的 AI 来读取。请先遮住银行卡号和密码。',
       messagePrivacy: '消息和语音会传给 Google 的 AI 来检查。请不要包含密码和验证码。',
       pasteSectionTitle: '粘贴消息文字',
       pasteButton: '粘贴',
@@ -955,10 +893,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
           text: '妈，我刚安全到吉隆坡了。记得吃下午的药，多喝水。我晚上6点半带晚饭回来！',
         },
       ],
-      rescueTitle: '被骗之前，先学会这一招',
-      rescueText: '万一被骗，马上打给银行和 997。',
-      rescueButton: '阅读冷静急救指南',
-      rescueNow: '已经转钱或点了链接？现在就打开。',
+      rescueNow: '已经转钱了？点这里。',
       recentChecksTitle: '最近检查记录（最近 5 条）',
       recentChecksClear: '清空',
       recentChecksEmpty: '还没有检查记录。您最近检查过的 5 条消息会自动保存在这里，方便随时回来查看。',
@@ -974,9 +909,6 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
         phone: '电话号码',
         bank: '银行账号',
       },
-      tabMessage: '💬 检查消息',
-      tabPhone: '📞 查电话号码',
-      tabBank: '🏦 查银行账号',
       phoneInputLabel: '输入电话号码',
       phoneInputPlaceholder: '例如：012-3456789 或 +6011...',
       phoneEmptyError: '请先输入或粘贴电话号码。',

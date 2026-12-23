@@ -10,6 +10,7 @@ import type {
   TrustedFamilyContact,
 } from './types';
 import { TRANSLATIONS } from './i18n/translations';
+import { ALERTS_VERSION } from './i18n/layout';
 import {
   buildHijackWarningUrl,
   buildWhatsAppShareUrl,
@@ -21,6 +22,11 @@ import { checkContent } from './utils/contentCheck';
 import { BackgroundShapes } from './components/BackgroundShapes';
 import { Header } from './components/Header';
 import { HomeScreen } from './components/HomeScreen';
+import type { CheckTab } from './components/HomeScreen';
+import { CheckScreen } from './components/CheckScreen';
+import { MeScreen } from './components/MeScreen';
+import { AlertsScreen } from './components/AlertsScreen';
+import { BottomNav } from './components/BottomNav';
 import { ResultsScreen, triggerExternalUrl } from './components/ResultsScreen';
 import { EmergencyScreen } from './components/EmergencyScreen';
 import { PracticeScreen } from './components/PracticeScreen';
@@ -31,6 +37,7 @@ const STORAGE_LANG_KEY = 'jagacare_language';
 const STORAGE_FAMILY_NAME = 'trustedFamilyName';
 const STORAGE_FAMILY_PHONE = 'trustedFamilyPhone';
 const STORAGE_HISTORY_KEY = 'jagacare_check_history';
+const STORAGE_ALERTS_SEEN = 'jagacare_alerts_seen';
 const MAX_HISTORY_ITEMS = 25;
 
 function getInitialLanguage(): Language {
@@ -43,6 +50,14 @@ function getInitialLanguage(): Language {
     // ignore storage errors
   }
   return 'en';
+}
+
+function getInitialHasNewAlerts(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_ALERTS_SEEN) !== ALERTS_VERSION;
+  } catch {
+    return false;
+  }
 }
 
 function getInitialFamilyContact(): TrustedFamilyContact | null {
@@ -122,7 +137,8 @@ function buildInputPreview(input: SubmittedInput): string {
 export default function App() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
   const [screen, setScreen] = useState<Screen>('home');
-  const [homeTab, setHomeTab] = useState<'message' | 'phone' | 'bank'>('message');
+  const [checkTab, setCheckTab] = useState<CheckTab>('message');
+  const [hasNewAlerts, setHasNewAlerts] = useState(getInitialHasNewAlerts);
   const [textInput, setTextInput] = useState('');
   const [inputError, setInputError] = useState('');
   const [phoneInput, setPhoneInput] = useState('');
@@ -191,42 +207,56 @@ export default function App() {
     };
   }, [cleanupObjectUrl]);
 
-  // Browser back button support
-  useEffect(() => {
-    const handlePopState = (event: PopStateEvent) => {
-      const target = (event.state as { screen?: Screen } | null)?.screen;
-      // Go back to the screen this history entry belongs to (e.g. Emergency → Results),
-      // but only to Results if there is still a result to show.
-      if (target === 'emergency' || target === 'practice' || (target === 'results' && hasResultRef.current)) {
-        setScreen(target);
-        return;
-      }
-      abortControllerRef.current?.abort();
-      translateAbortRef.current?.abort();
-      setIsLoading(false);
-      setIsTranslating(false);
-      setScreen('home');
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  const navigateTo = useCallback((nextScreen: Screen) => {
-    setScreen(nextScreen);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (nextScreen !== 'home') {
-      window.history.pushState({ screen: nextScreen }, '');
-    }
-  }, []);
-
-  const handleBackHome = useCallback(() => {
+  const stopChecking = useCallback(() => {
     abortControllerRef.current?.abort();
     translateAbortRef.current?.abort();
     setIsLoading(false);
     setIsTranslating(false);
-    setScreen('home');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  // Every screen, home included, has its own browser history entry, so the phone's back button and
+  // our own Back button do the same thing.
+  const screenRef = useRef<Screen>('home');
+  screenRef.current = screen;
+
+  useEffect(() => {
+    window.history.replaceState({ screen: 'home' }, '');
+    const handlePopState = (event: PopStateEvent) => {
+      const target = (event.state as { screen?: Screen } | null)?.screen ?? 'home';
+      if (target !== 'results') stopChecking();
+      // Only go back to Results if there is still a result to show.
+      setScreen(target === 'results' && !hasResultRef.current ? 'home' : target);
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [stopChecking]);
+
+  const navigateTo = useCallback((nextScreen: Screen) => {
+    if (screenRef.current !== nextScreen) {
+      window.history.pushState({ screen: nextScreen }, '');
+    }
+    setScreen(nextScreen);
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  const handleMenu = useCallback(
+    (nextScreen: 'home' | 'me' | 'alerts') => {
+      stopChecking();
+      navigateTo(nextScreen);
+      if (nextScreen !== 'alerts') return;
+      setHasNewAlerts(false);
+      try {
+        localStorage.setItem(STORAGE_ALERTS_SEEN, ALERTS_VERSION);
+      } catch {
+        // ignore storage errors
+      }
+    },
+    [navigateTo, stopChecking]
+  );
+
+  const handleBack = () => window.history.back();
+  const handleBackHome = () => handleMenu('home');
 
   const handleSelectLanguage = (lang: Language) => {
     setLanguage(lang);
@@ -394,14 +424,8 @@ export default function App() {
     setIsLoading(false);
     setPhoneInput(phone);
     setPhoneError('');
-    setHomeTab('phone');
-    setScreen('home');
-    window.setTimeout(() => {
-      const el = document.getElementById('phone-checker-card');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }, 60);
+    setCheckTab('phone');
+    navigateTo('check');
   };
 
   const handleUploadImage = (file: File) => {
@@ -423,14 +447,6 @@ export default function App() {
       fileName: file.name,
       rawFile: file,
     });
-  };
-
-  const handleCancelLoading = () => {
-    abortControllerRef.current?.abort();
-    translateAbortRef.current?.abort();
-    setIsLoading(false);
-    setIsTranslating(false);
-    setScreen('home');
   };
 
   const handleRetry = () => {
@@ -569,12 +585,11 @@ export default function App() {
     <div className="min-h-screen bg-transparent text-[#18181B] relative">
       <BackgroundShapes />
 
-      <div className="relative z-10 mx-auto max-w-[680px] px-[22px] pb-12">
+      <div className="relative z-10 mx-auto max-w-[680px] px-[22px] pb-[132px]">
         <Header
           screen={screen}
           language={language}
-          familyContact={familyContact}
-          onBackHome={handleBackHome}
+          onBack={handleBack}
           onSelectLanguage={handleSelectLanguage}
           onOpenFamilyModal={() => {
             setPendingShareAction('none');
@@ -587,7 +602,19 @@ export default function App() {
           {screen === 'home' && (
             <HomeScreen
               language={language}
-              activeTab={homeTab}
+              onUploadImage={handleUploadImage}
+              onOpenCheck={(tab) => {
+                setCheckTab(tab);
+                navigateTo('check');
+              }}
+              onOpenEmergency={() => navigateTo('emergency')}
+            />
+          )}
+
+          {screen === 'check' && (
+            <CheckScreen
+              language={language}
+              activeTab={checkTab}
               textInput={textInput}
               inputError={inputError}
               phoneInput={phoneInput}
@@ -596,8 +623,6 @@ export default function App() {
               bankNameInput={bankNameInput}
               bankError={bankError}
               claimedIdentity={claimedIdentity}
-              history={history}
-              onChangeTab={setHomeTab}
               onChangeText={setTextInput}
               onSetError={setInputError}
               onChangePhone={setPhoneInput}
@@ -610,13 +635,27 @@ export default function App() {
               onCheckPhone={handleCheckPhone}
               onCheckBank={handleCheckBank}
               onUseExtractedPhone={handleUseExtractedPhone}
-              onUploadImage={handleUploadImage}
               onUploadAudio={handleUploadAudio}
-              onOpenEmergency={() => navigateTo('emergency')}
-              onOpenPractice={() => navigateTo('practice')}
+            />
+          )}
+
+          {screen === 'me' && (
+            <MeScreen
+              language={language}
+              familyContact={familyContact}
+              history={history}
+              onOpenFamilyModal={() => {
+                setPendingShareAction('none');
+                setIsFamilyModalOpen(true);
+              }}
+              onSelectLanguage={handleSelectLanguage}
               onSelectHistory={handleSelectHistory}
               onClearHistory={handleClearHistory}
             />
+          )}
+
+          {screen === 'alerts' && (
+            <AlertsScreen language={language} onOpenPractice={() => navigateTo('practice')} />
           )}
 
           {screen === 'results' && (
@@ -629,7 +668,7 @@ export default function App() {
               submittedInput={submittedInput}
               familyContact={familyContact}
               history={history}
-              onCancelLoading={handleCancelLoading}
+              onCancelLoading={handleBack}
               onRetry={handleRetry}
               onCheckAnother={handleBackHome}
               onOpenEmergency={() => navigateTo('emergency')}
@@ -657,6 +696,13 @@ export default function App() {
         </main>
       </div>
 
+      <BottomNav
+        screen={screen}
+        language={language}
+        hasNewAlerts={hasNewAlerts}
+        onNavigate={handleMenu}
+      />
+
       <FamilyModal
         isOpen={isFamilyModalOpen}
         language={language}
@@ -681,7 +727,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-44px)] max-w-[540px] rounded-full bg-[#5CE094] border-2 border-[#18181B] px-5 py-3.5 flex items-center gap-3 text-[17px] font-bold text-[#18181B]"
+          className="fixed bottom-[124px] left-1/2 -translate-x-1/2 z-50 w-[calc(100%-44px)] max-w-[540px] rounded-full bg-[#5CE094] border-2 border-[#18181B] px-5 py-3.5 flex items-center gap-3 text-[17px] font-bold text-[#18181B]"
         >
           <CheckCircle2 className="w-6 h-6 shrink-0" strokeWidth={2.5} />
           <span>{toastMessage}</span>
