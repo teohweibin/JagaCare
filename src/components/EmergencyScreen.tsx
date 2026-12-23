@@ -7,6 +7,8 @@ import type {
 } from '../types';
 import { BANK_HOTLINES, TRANSLATIONS } from '../i18n/translations';
 import { BANK_CALL } from '../i18n/bankCall';
+import { RESCUE_PICTURES } from '../i18n/rescuePictures';
+import { RescueStepPicture, ScenarioIcon } from './RescuePictures';
 import { BankCallScript } from './BankCallScript';
 import { buildHijackWarningUrl } from '../utils/formatters';
 import { triggerExternalUrl } from './ResultsScreen';
@@ -82,13 +84,14 @@ export function EmergencyScreen({
               role="tab"
               aria-selected={isActive}
               onClick={() => setScenario(key)}
-              className={`flex-1 min-h-[58px] px-4 py-2.5 rounded-full text-[20px] font-bold leading-[27px] cursor-pointer transition-colors active:scale-[0.98] ${
+              className={`flex-1 min-h-[80px] px-3 py-2.5 rounded-[26px] flex items-center gap-4 text-left text-[21px] font-bold leading-[28px] cursor-pointer transition-colors active:scale-[0.98] ${
                 isActive
                   ? 'bg-[#C62828] text-[#FFFFFF] border-2 border-[#1F2933]'
                   : 'bg-[#FFFFFF] text-[#C62828] border-2 border-[#C62828] hover:bg-[#FEF2F2]'
               }`}
             >
-              {t.scenarios[key].tabLabel}
+              <ScenarioIcon scenario={key} />
+              <span className="min-w-0">{t.scenarios[key].tabLabel}</span>
             </button>
           );
         })}
@@ -110,6 +113,8 @@ export function EmergencyScreen({
                 {step.todo}
               </p>
             </div>
+
+            <RescueStepPicture scenario={scenario} step={idx} text={RESCUE_PICTURES[language]} />
 
             <div className="mt-3 rounded-[18px] bg-[#E8F0F8] px-4 py-3">
               <p className="flex items-center gap-2 text-[20px] font-extrabold leading-[28px] text-[#1B4672]">

@@ -1,6 +1,6 @@
 import type { EmergencyScenario, Language } from '../types';
 
-interface BankCallText {
+export interface BankCallText {
   /** Button inside the "call your bank" step. */
   openCta: string;
   title: string;
@@ -15,7 +15,9 @@ interface BankCallText {
   askTitle: string;
   ask: string[];
   neverTitle: string;
-  never: string;
+  neverItems: { password: string; pin: string; code: string; cvv: string };
+  neverNote: string;
+  receipt: { title: string; name: string; account: string };
   listen: string;
   stop: string;
 }
@@ -42,7 +44,9 @@ export const BANK_CALL: Record<Language, BankCallText> = {
     askTitle: 'Ask before you hang up',
     ask: ['Is my account locked now?', 'Has any other money gone out?', 'What is my report number? Write it down.'],
     neverTitle: 'Never say these',
-    never: 'Your password, PIN, OTP or TAC code, or the 3 numbers behind your card. The real bank does not need them.',
+    neverItems: { password: 'Password', pin: 'PIN', code: 'OTP or TAC code', cvv: '3 numbers behind the card' },
+    neverNote: 'The real bank does not need them.',
+    receipt: { title: 'Receipt', name: 'Name', account: 'Account' },
     listen: 'Read Aloud',
     stop: 'Stop Reading',
   },
@@ -65,7 +69,9 @@ export const BANK_CALL: Record<Language, BankCallText> = {
     askTitle: 'Tanya sebelum letak telefon',
     ask: ['Adakah akaun saya sudah dikunci?', 'Ada wang lain yang sudah keluar?', 'Apakah nombor laporan saya? Tulis nombor itu.'],
     neverTitle: 'Jangan sebut perkara ini',
-    never: 'Kata laluan, PIN, kod OTP atau TAC, atau 3 nombor di belakang kad. Bank sebenar tidak memerlukannya.',
+    neverItems: { password: 'Kata laluan', pin: 'PIN', code: 'Kod OTP atau TAC', cvv: '3 nombor di belakang kad' },
+    neverNote: 'Bank sebenar tidak memerlukannya.',
+    receipt: { title: 'Resit', name: 'Nama', account: 'Akaun' },
     listen: 'Baca Dengan Kuat',
     stop: 'Berhenti Membaca',
   },
@@ -89,7 +95,9 @@ export const BANK_CALL: Record<Language, BankCallText> = {
     askTitle: '挂电话前，问这三句',
     ask: ['我的账户锁住了吗？', '还有没有别的钱被转走？', '我的报案编号是多少？（用笔记下来）'],
     neverTitle: '这些千万不要说',
-    never: '密码、PIN、OTP 或 TAC 验证码、银行卡背面的 3 个数字。真正的银行不需要这些。',
+    neverItems: { password: '密码', pin: 'PIN', code: 'OTP 或 TAC 验证码', cvv: '卡背面的 3 个数字' },
+    neverNote: '真正的银行不需要这些。',
+    receipt: { title: '转账收据', name: '名字', account: '账号' },
     listen: '语音朗读',
     stop: '停止朗读',
   },
