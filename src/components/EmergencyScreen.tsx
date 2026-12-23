@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react';
-import { ArrowDown, Lightbulb, PhoneCall, Share2, ShieldAlert } from 'lucide-react';
+import { ArrowDown, Lightbulb, MessageCircle, PhoneCall, Share2, ShieldAlert } from 'lucide-react';
 import type {
   EmergencyScenario,
   Language,
   TrustedFamilyContact,
 } from '../types';
 import { BANK_HOTLINES, TRANSLATIONS } from '../i18n/translations';
+import { BANK_CALL } from '../i18n/bankCall';
+import { BankCallScript } from './BankCallScript';
 import { buildHijackWarningUrl } from '../utils/formatters';
 import { triggerExternalUrl } from './ResultsScreen';
 
@@ -29,6 +31,7 @@ export function EmergencyScreen({
   const [scenario, setScenario] = useState<EmergencyScenario>('money');
 
   const banksRef = useRef<HTMLElement>(null);
+  const scriptRef = useRef<HTMLElement>(null);
 
   const activeScenario = t.scenarios[scenario];
 
@@ -117,6 +120,15 @@ export function EmergencyScreen({
             </div>
 
             {step.action === 'bank' && (
+              <>
+              <button
+                type="button"
+                onClick={() => scriptRef.current?.scrollIntoView({ block: 'start' })}
+                className={`${STEP_BUTTON} bg-[#FFFFFF] text-[#24588F] hover:bg-[#E8F0F8]`}
+              >
+                <MessageCircle aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
+                {BANK_CALL[language].openCta}
+              </button>
               <button
                 type="button"
                 onClick={() => banksRef.current?.scrollIntoView({ block: 'start' })}
@@ -125,6 +137,7 @@ export function EmergencyScreen({
                 <ArrowDown aria-hidden="true" className="w-6 h-6 shrink-0" strokeWidth={2.5} />
                 {t.showBanksCta}
               </button>
+              </>
             )}
 
             {step.action === '997' && (
@@ -158,6 +171,11 @@ export function EmergencyScreen({
           </li>
         ))}
       </ol>
+
+      {/* What to say once the bank answers */}
+      <section ref={scriptRef} className="scroll-mt-3 rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-5">
+        <BankCallScript language={language} scenario={scenario} />
+      </section>
 
       {/* Official Malaysian Bank Hotlines Card */}
       <section ref={banksRef} className="scroll-mt-3 rounded-[26px] bg-[#FFFFFF] border-2 border-[#1F2933] p-6">

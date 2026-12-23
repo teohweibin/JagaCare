@@ -8,7 +8,8 @@ import {
 } from 'lucide-react';
 import type { Language, TrustedFamilyContact } from '../types';
 import { TRANSLATIONS } from '../i18n/translations';
-import { configureUtteranceVoice, countDigits } from '../utils/formatters';
+import { useReadAloud } from '../hooks/useReadAloud';
+import { countDigits } from '../utils/formatters';
 import { BackgroundShapes } from './BackgroundShapes';
 import { StackedCard } from './StackedCard';
 import {
@@ -60,18 +61,11 @@ export function OnboardingGuide({
   const [familyName, setFamilyName] = useState('');
   const [familyPhone, setFamilyPhone] = useState('');
   const [formError, setFormError] = useState('');
-  const [isSpeaking, setIsSpeaking] = useState(false);
+  const { isSpeaking, problem: speechProblem, toggle: toggleSpeech, stop: stopSpeech } = useReadAloud(language);
 
   const t = TRANSLATIONS[language];
   const ob = t.onboarding;
   const stepId = STEPS[step];
-
-  const stopSpeech = () => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-    setIsSpeaking(false);
-  };
 
   useEffect(() => {
     if (isOpen) {
@@ -79,41 +73,13 @@ export function OnboardingGuide({
       setFamilyName(initialContact?.name ?? '');
       setFamilyPhone(initialContact?.phone ?? '');
       setFormError('');
-      stopSpeech();
-    } else {
-      stopSpeech();
     }
-  }, [isOpen, initialContact]);
-
-  useEffect(() => {
     stopSpeech();
-  }, [language]);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.getVoices();
-    }
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
+  }, [isOpen, initialContact, stopSpeech]);
 
   if (!isOpen) return null;
 
   const handleToggleSpeech = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      return;
-    }
-
-    if (isSpeaking) {
-      stopSpeech();
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-
     let textToSpeak = '';
     if (stepId === 'family') {
       textToSpeak = `${ob.slide3.title}. ${ob.slide3.subtitle} ${ob.slide3.homeScreenTip}`;
@@ -127,14 +93,7 @@ export function OnboardingGuide({
       textToSpeak = `${ob.steps[stepId].title}. ${ob.steps[stepId].caption}`;
     }
 
-    const utterance = new SpeechSynthesisUtterance(textToSpeak);
-    configureUtteranceVoice(utterance, language);
-
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-
-    setIsSpeaking(true);
-    window.speechSynthesis.speak(utterance);
+    toggleSpeech(textToSpeak);
   };
 
   const goToStep = (nextStep: number) => {
@@ -374,6 +333,9 @@ export function OnboardingGuide({
                   <span>{ob.readAloudButton}</span>
                 )}
               </button>
+              {speechProblem && (
+                <p role="alert" className="mt-2 text-[19px] font-semibold leading-[28px] text-[#7F1D1D]">{speechProblem}</p>
+              )}
             </div>
 
             {/* Progress */}

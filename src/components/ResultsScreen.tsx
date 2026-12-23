@@ -27,7 +27,6 @@ import type {
 import { TRANSLATIONS } from '../i18n/translations';
 import {
   buildWhatsAppShareUrl,
-  configureUtteranceVoice,
   detectRelevantPortals,
   extractPhoneNumbers,
 } from '../utils/formatters';
@@ -45,6 +44,7 @@ import {
 } from '../utils/lookupStatus';
 import { PoliceCheckCard } from './PoliceCheckCard';
 import { StackedCard } from './StackedCard';
+import { useReadAloud } from '../hooks/useReadAloud';
 import { ScamTrendsChart } from './ScamTrendsChart';
 
 interface ResultsScreenProps {
@@ -122,8 +122,7 @@ export function ResultsScreen({
   onCheckExtractedPhone,
 }: ResultsScreenProps) {
   const t = TRANSLATIONS[language];
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const [speechError, setSpeechError] = useState('');
+  const { isSpeaking, problem: speechError, toggle: toggleSpeech, stop: stopSpeech } = useReadAloud(language);
   const [localFlag, setLocalFlag] = useState<LocalScamFlag | null>(null);
   const [isFlagFormOpen, setIsFlagFormOpen] = useState(false);
   const [flagReasonInput, setFlagReasonInput] = useState('');
@@ -142,22 +141,7 @@ export function ResultsScreen({
       : '';
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.getVoices();
-    }
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-    setIsSpeaking(false);
-    setSpeechError('');
+    stopSpeech();
     setIsFlagFormOpen(false);
     setFlagReasonInput('');
     if (targetKind && targetValue) {
@@ -165,24 +149,10 @@ export function ResultsScreen({
     } else {
       setLocalFlag(null);
     }
-  }, [result, language, targetKind, targetValue]);
+  }, [result, language, targetKind, targetValue, stopSpeech]);
 
   const handleToggleSpeech = () => {
     if (!result || isTranslating) return;
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      setSpeechError(t.results.speechUnsupported);
-      return;
-    }
-
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-    setSpeechError('');
-
     const verdictPrefix = getVerdictBanner(result, submittedInput?.type, t.results);
     const flagExplanations = result.red_flags
       .map((rf) => rf.plain_explanation)
@@ -211,14 +181,7 @@ export function ResultsScreen({
       .filter(Boolean)
       .join('. ');
 
-    const utterance = new SpeechSynthesisUtterance(fullSpeech);
-    configureUtteranceVoice(utterance, language);
-
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-
-    setIsSpeaking(true);
-    window.speechSynthesis.speak(utterance);
+    toggleSpeech(fullSpeech);
   };
 
   const handleSendToFamily = () => {

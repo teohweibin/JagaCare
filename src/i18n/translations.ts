@@ -180,7 +180,6 @@ export interface TranslationBundle {
     };
     readAloudButton: string;
     stopReadingButton: string;
-    speechUnsupported: string;
     translatingBanner: string;
     translateErrorToast: string;
     whyRiskyTitle: string;
@@ -472,7 +471,6 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       },
       readAloudButton: 'Read This Aloud',
       stopReadingButton: 'Stop Reading',
-      speechUnsupported: 'Voice reading is not supported on this browser.',
       translatingBanner: 'Translating result into English…',
       translateErrorToast: 'Could not translate this result right now. Please try again.',
       whyRiskyTitle: 'Why This Looks Risky',
@@ -806,7 +804,6 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       },
       readAloudButton: 'Bacakan Dengan Kuat',
       stopReadingButton: 'Berhenti Membaca',
-      speechUnsupported: 'Bacaan suara tidak disokong pada pelayar ini.',
       translatingBanner: 'Sedang menterjemah keputusan ke Bahasa Melayu…',
       translateErrorToast: 'Tidak dapat menterjemah keputusan ini buat masa ini. Sila cuba lagi.',
       whyRiskyTitle: 'Mengapa Ini Kelihatan Berisiko',
@@ -1141,7 +1138,6 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       },
       readAloudButton: '语音朗读结果',
       stopReadingButton: '停止朗读',
-      speechUnsupported: '当前浏览器不支持语音朗读功能。',
       translatingBanner: '正在将检查结果翻译为简体中文……',
       translateErrorToast: '暂时无法翻译此检查结果，请稍后再试。',
       whyRiskyTitle: '为什么这条消息有风险',
