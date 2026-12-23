@@ -136,6 +136,19 @@ export interface TranslationBundle {
     dbNotCheckedYet: string;
     dbPolicePendingNote: string;
     policeCheckPendingBanner: string;
+    policeCheck: {
+      title: string;
+      notSafeNote: string;
+      stopNote: string;
+      howTitle: string;
+      chooseStep: string;
+      pasteStep: string;
+      tapStep: string;
+      button: string;
+      copyNote: string;
+      resultNote: string;
+      banner: string;
+    };
     dbZeroReportsNote: string;
     dbUnavailableNote: string;
     localFlagBadgeTitle: string;
@@ -392,6 +405,19 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       dbNotCheckedYet: 'Not checked yet',
       dbPolicePendingNote: 'The police check is not finished. This does not mean it is safe. Please check again later.',
       policeCheckPendingBanner: 'WAIT — Police Check Not Finished. Do not pay yet.',
+      policeCheck: {
+        title: 'We could not check the police records',
+        notSafeNote: 'This does not mean it is safe. Do not pay yet.',
+        stopNote: 'This still looks like a scam. Do not reply or pay, even if the police site shows nothing.',
+        howTitle: 'You can check on the police website:',
+        chooseStep: 'Choose “No Telefon”',
+        pasteStep: 'Press and hold the box, then tap Paste',
+        tapStep: 'Tap “SEMAK”',
+        button: 'Check with the police (Semak Mule)',
+        copyNote: 'We copy the number for you. The police website will open.',
+        resultNote: 'If it shows police reports, do not pay. If it shows nothing, still ask your family first.',
+        banner: 'WAIT — Police Records Not Checked. Do not pay yet.',
+      },
       dbZeroReportsNote: '0 reports found yet — still be careful, scammers constantly switch SIM cards.',
       dbUnavailableNote: '',
       localFlagBadgeTitle: '⚠️ Previously Flagged as Suspicious on This Device',
@@ -665,6 +691,19 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       dbNotCheckedYet: 'Belum disemak',
       dbPolicePendingNote: 'Semakan polis belum selesai. Ini tidak bermaksud ia selamat. Sila semak semula nanti.',
       policeCheckPendingBanner: 'TUNGGU — Semakan Polis Belum Selesai. Jangan bayar dahulu.',
+      policeCheck: {
+        title: 'Kami tidak dapat menyemak rekod polis',
+        notSafeNote: 'Ini tidak bermaksud ia selamat. Jangan bayar dahulu.',
+        stopNote: 'Ini masih nampak seperti penipuan. Jangan balas atau bayar, walaupun laman polis tidak menunjukkan apa-apa.',
+        howTitle: 'Anda boleh semak di laman web polis:',
+        chooseStep: 'Pilih “No Telefon”',
+        pasteStep: 'Tekan lama pada kotak, kemudian tekan Tampal',
+        tapStep: 'Tekan “SEMAK”',
+        button: 'Semak dengan polis (Semak Mule)',
+        copyNote: 'Kami salin nombor itu untuk anda. Laman web polis akan dibuka.',
+        resultNote: 'Jika ada laporan polis, jangan bayar. Jika tiada, tetap tanya keluarga dahulu.',
+        banner: 'TUNGGU — Rekod Polis Belum Disemak. Jangan bayar dahulu.',
+      },
       dbZeroReportsNote: '0 laporan ditemui setakat ini — tetap berhati-hati kerana penipu sering tukar kad SIM baharu.',
       dbUnavailableNote: '',
       localFlagBadgeTitle: '⚠️ Pernah Ditanda Mencurigakan pada Peranti Ini',
@@ -938,6 +977,19 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
       dbNotCheckedYet: '尚未查到',
       dbPolicePendingNote: '警方记录还没查完，这不代表安全。请稍后再查一次。',
       policeCheckPendingBanner: '先等一等 — 警方记录还没查完，先不要付钱。',
+      policeCheck: {
+        title: '我们没能查到警方记录',
+        notSafeNote: '这不代表安全。先不要付钱。',
+        stopNote: '这看起来仍像诈骗。就算警方网站没有记录，也不要回复或付钱。',
+        howTitle: '您可以到警方网站查：',
+        chooseStep: '选择“No Telefon”（电话号码）',
+        pasteStep: '长按方框，再点“粘贴”',
+        tapStep: '点“SEMAK”（检查）',
+        button: '到警方网站查（Semak Mule）',
+        copyNote: '我们会帮您复制号码，并打开警方网站。',
+        resultNote: '如果有报案记录，不要付钱。如果没有记录，也请先问问家人。',
+        banner: '先等一等 — 还没查警方记录，先不要付钱。',
+      },
       dbZeroReportsNote: '暂未查到举报记录 — 但骗子经常更换新电话卡，仍请务必小心核实。',
       dbUnavailableNote: '',
       localFlagBadgeTitle: '⚠️ 此号码/账号此前已在本设备被标记为可疑',

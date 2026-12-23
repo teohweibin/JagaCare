@@ -12,6 +12,16 @@ export function isPoliceCheckPending(db: {
   );
 }
 
+/** A phone or bank check that ended without an answer from the police records. */
+export function isPoliceCheckMissing(
+  result: AnalysisResult,
+  inputType: SubmittedInput['type'] | undefined
+): boolean {
+  if (inputType !== 'phone' && inputType !== 'bank') return false;
+  const db = inputType === 'phone' ? result.phone_lookup : result.bank_lookup;
+  return !db?.available || isPoliceCheckPending(db);
+}
+
 /** The headline sentence for a result, shown in the banner and read aloud. */
 export function getVerdictBanner(
   result: AnalysisResult,
@@ -21,7 +31,11 @@ export function getVerdictBanner(
   const phone = inputType === 'phone' && result.phone_lookup?.available ? result.phone_lookup : null;
   const bank = inputType === 'bank' && result.bank_lookup?.available ? result.bank_lookup : null;
   const db = phone ?? bank;
-  if (!db) return t.verdictBanner[result.verdict];
+  if (!db) {
+    return result.verdict === 'WAIT' && isPoliceCheckMissing(result, inputType)
+      ? t.policeCheck.banner
+      : t.verdictBanner[result.verdict];
+  }
 
   const banner = phone ? t.phoneVerdictBanner : t.bankVerdictBanner;
   if (db.police_report_count > 0 || db.verified_report_count > 0 || db.fraud || bank?.bnm_alert) {

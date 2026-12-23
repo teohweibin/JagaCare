@@ -33,11 +33,17 @@ import {
 } from '../utils/formatters';
 import {
   getLocalScamFlag,
+  normalizeFlagKey,
   removeLocalScamFlag,
   saveLocalScamFlag,
 } from '../utils/localFlags';
 import type { FlagTargetKind, LocalScamFlag } from '../utils/localFlags';
-import { getVerdictBanner, isPoliceCheckPending } from '../utils/lookupStatus';
+import {
+  getVerdictBanner,
+  isPoliceCheckMissing,
+  isPoliceCheckPending,
+} from '../utils/lookupStatus';
+import { PoliceCheckCard } from './PoliceCheckCard';
 import { StackedCard } from './StackedCard';
 import { ScamTrendsChart } from './ScamTrendsChart';
 
@@ -185,10 +191,20 @@ export function ResultsScreen({
       .map((step, i) => `${i + 1}. ${step}`)
       .join('. ');
 
+    const { policeCheck } = t.results;
+    const policeText = isPoliceCheckMissing(result, submittedInput?.type)
+      ? [
+          policeCheck.title,
+          result.verdict === 'STOP' ? policeCheck.stopNote : policeCheck.notSafeNote,
+          policeCheck.button,
+        ].join('. ')
+      : '';
+
     const fullSpeech = [
       verdictPrefix,
       result.headline,
       result.simple_summary,
+      policeText,
       flagExplanations,
       stepsText,
     ]
@@ -304,6 +320,7 @@ export function ResultsScreen({
   if (!result) return null;
 
   const palette = VERDICT_PALETTE[result.verdict];
+  const policeCheckMissing = isPoliceCheckMissing(result, submittedInput?.type);
   const isPhoneOrBank =
     submittedInput?.type === 'phone' || submittedInput?.type === 'bank';
   const relevantPortals = detectRelevantPortals(
@@ -618,6 +635,17 @@ export function ResultsScreen({
         </div>
       </StackedCard>
 
+      {/* No police answer: say so, and show how to check on Semak Mule */}
+      {policeCheckMissing && targetKind && targetValue && (
+        <PoliceCheckCard
+          kind={targetKind}
+          value={normalizeFlagKey(targetKind, targetValue)}
+          isStop={result.verdict === 'STOP'}
+          text={t.results.policeCheck}
+          onCopied={() => onShowToast(t.results.copiedSemakMuleToast)}
+        />
+      )}
+
       {/* 3. Read This Aloud / Stop Reading Pill Button */}
       <div>
         <button
@@ -747,18 +775,20 @@ export function ResultsScreen({
 
         {isPhoneOrBank && targetValue && (
           <div className="mt-6 pt-5 border-t-[1.5px] border-[#18181B]/15 space-y-3">
-            <button
-              type="button"
-              onClick={() =>
-                handleCopyAndOpen(
-                  'https://semakmule.rmp.gov.my/',
-                  t.results.copiedSemakMuleToast
-                )
-              }
-              className="w-full min-h-[58px] px-5 py-3 rounded-full bg-[#EFEAFC] border-2 border-[#18181B] flex items-center justify-center gap-2 text-[18px] font-bold text-[#18181B] cursor-pointer hover:bg-[#e1d7f9] active:scale-[0.99] transition-transform text-center"
-            >
-              <span>{t.results.copySemakMuleButton}</span>
-            </button>
+            {!policeCheckMissing && (
+              <button
+                type="button"
+                onClick={() =>
+                  handleCopyAndOpen(
+                    'https://semakmule.rmp.gov.my/',
+                    t.results.copiedSemakMuleToast
+                  )
+                }
+                className="w-full min-h-[58px] px-5 py-3 rounded-full bg-[#EFEAFC] border-2 border-[#18181B] flex items-center justify-center gap-2 text-[18px] font-bold text-[#18181B] cursor-pointer hover:bg-[#e1d7f9] active:scale-[0.99] transition-transform text-center"
+              >
+                <span>{t.results.copySemakMuleButton}</span>
+              </button>
+            )}
 
             <button
               type="button"
