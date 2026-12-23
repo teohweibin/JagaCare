@@ -8,7 +8,7 @@ export interface ScamAlert {
 
 /** A photo on the home page with big words over it. Photo: public/posters/<id>.webp */
 export interface Poster {
-  id: 'rescue' | Exclude<ScamAlert['id'], 'job'>;
+  id: 'rescue' | ScamAlert['id'];
   title: string;
   text: string;
 }
@@ -93,6 +93,7 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
       { id: 'rescue', title: 'Already sent money?', text: 'Call your bank first, then 997.' },
       { id: 'police', title: '“Police” want your money?', text: 'Hang up. Real police never ask for this.' },
       { id: 'family', title: '“Mum, this is my new number”', text: 'Call your child’s old number first.' },
+      { id: 'job', title: '“Easy job, high pay”?', text: 'Do not pay. Do not send photos of your IC.' },
       { id: 'apk', title: 'Got an .apk file?', text: 'Do not open it. It can take over your phone.' },
       { id: 'invest', title: '“Guaranteed” profit?', text: 'It is a scam. Do not pay.' },
     ],
@@ -136,6 +137,7 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
       { id: 'rescue', title: 'Sudah hantar wang?', text: 'Telefon bank dahulu, kemudian 997.' },
       { id: 'police', title: '“Polis” minta wang?', text: 'Letak telefon. Polis sebenar tidak minta begini.' },
       { id: 'family', title: '“Mak, ini nombor baru saya”', text: 'Telefon nombor lama anak anda dahulu.' },
+      { id: 'job', title: '“Kerja mudah, gaji tinggi”?', text: 'Jangan bayar. Jangan hantar gambar IC.' },
       { id: 'apk', title: 'Dapat fail .apk?', text: 'Jangan buka. Ia boleh mengawal telefon anda.' },
       { id: 'invest', title: 'Untung “dijamin”?', text: 'Ini penipuan. Jangan bayar.' },
     ],
@@ -179,6 +181,7 @@ export const LAYOUT_COPY: Record<Language, LayoutCopy> = {
       { id: 'rescue', title: '已经转钱了？', text: '先打银行，再打 997。' },
       { id: 'police', title: '“警察”叫您转钱？', text: '马上挂断，真警察不会这样要求。' },
       { id: 'family', title: '“妈，我换号码了”', text: '先打孩子的旧号码问清楚。' },
+      { id: 'job', title: '“工作轻松，薪水高”？', text: '别先付钱，别发身份证照片。' },
       { id: 'apk', title: '收到 .apk 文件？', text: '不要打开，手机可能被控制。' },
       { id: 'invest', title: '“保证”赚钱？', text: '这是骗局，不要付钱。' },
     ],

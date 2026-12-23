@@ -12,6 +12,7 @@ const FOCUS: Record<Poster['id'], string> = {
   rescue: '50% 35%',
   police: '50% 35%',
   family: '50% 30%',
+  job: '50% 50%',
   apk: '50% 20%',
   invest: '50% 45%',
 };
