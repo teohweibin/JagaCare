@@ -65,7 +65,7 @@ The server computes its own assessment before calling the model and injects it a
 ### Prerequisites
 
 - Node 20+
-- No API key is needed for the public demo. For live PenipuMY lookups, set `PENIPUMY_KEY` (in Vercel, or in a local `.env` file for `npx vercel dev`)
+- No API key is needed for the public demo. For live PenipuMY lookups, set `PENIPUMY_KEY` (in Vercel, or in a local `.env` file, which `npm run dev` reads)
 
 ### Install
 
