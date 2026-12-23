@@ -17,6 +17,7 @@ import {
 } from './utils/formatters';
 import { analyzeDemo, translateDemo } from './utils/demoAnalysis';
 import type { LiveLookup } from './utils/demoAnalysis';
+import { checkImage } from './utils/imageCheck';
 import { BackgroundShapes } from './components/BackgroundShapes';
 import { Header } from './components/Header';
 import { HomeScreen } from './components/HomeScreen';
@@ -274,8 +275,12 @@ export default function App() {
 
       try {
         const activeLang = langOverride ?? language;
-        const [lookup] = await Promise.all([
-          fetchLiveLookup(input, controller.signal),
+        const [parsedResult] = await Promise.all([
+          input.type === 'image' && input.rawFile
+            ? checkImage(input.rawFile, activeLang, controller.signal)
+            : fetchLiveLookup(input, controller.signal).then((lookup) =>
+                analyzeDemo(input, activeLang, lookup)
+              ),
           new Promise<void>((resolve, reject) => {
             const timeout = window.setTimeout(resolve, 650);
             controller.signal.addEventListener('abort', () => {
@@ -285,7 +290,6 @@ export default function App() {
           }),
         ]);
         if (controller.signal.aborted) return;
-        const parsedResult = analyzeDemo(input, activeLang, lookup);
         resultCacheRef.current = { [activeLang]: parsedResult };
         setResultLang(activeLang);
         setAnalysisResult(parsedResult);

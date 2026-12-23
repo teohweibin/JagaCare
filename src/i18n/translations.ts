@@ -37,6 +37,7 @@ export interface TranslationBundle {
   home: {
     uploadPhotoTitle: string;
     uploadPhotoSub: string;
+    uploadPhotoPrivacy: string;
     pasteSectionTitle: string;
     pasteButton: string;
     clearButton: string;
@@ -111,6 +112,8 @@ export interface TranslationBundle {
   };
   results: {
     loadingTitle: string;
+    loadingPhotoTitle: string;
+    imageProblem: Record<'unreadable' | 'failed', { title: string; text: string }>;
     loadingSub: string;
     cancelButton: string;
     errorTitle: string;
@@ -290,6 +293,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     home: {
       uploadPhotoTitle: 'Upload Screenshot or Photo',
       uploadPhotoSub: 'Chat screenshots, letters, QR codes, or receipts',
+      uploadPhotoPrivacy: 'The photo is sent to Google’s AI to be read. Hide bank card numbers and passwords first.',
       pasteSectionTitle: 'Paste Message Text',
       pasteButton: 'Paste',
       clearButton: 'Clear',
@@ -380,6 +384,11 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
     results: {
       loadingTitle: 'Checking safely for you...',
+      loadingPhotoTitle: 'Reading your photo...',
+      imageProblem: {
+        unreadable: { title: 'We could not read this photo', text: 'Please take a clearer screenshot and try again. Do not reply or pay yet.' },
+        failed: { title: 'We could not check this photo', text: 'This does not mean it is safe. Do not reply or pay yet. Try again, or ask your family to look at it.' },
+      },
       loadingSub: 'Please wait a moment. Do not reply or click anything yet.',
       cancelButton: 'Cancel',
       errorTitle: 'Could not complete check',
@@ -576,6 +585,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     home: {
       uploadPhotoTitle: 'Muat Naik Tangkapan Skrin atau Gambar',
       uploadPhotoSub: 'Tangkapan skrin sembang, surat, kod QR, atau resit',
+      uploadPhotoPrivacy: 'Gambar dihantar kepada AI Google untuk dibaca. Tutup nombor kad bank dan kata laluan dahulu.',
       pasteSectionTitle: 'Tampal Teks Mesej',
       pasteButton: 'Tampal',
       clearButton: 'Padam',
@@ -666,6 +676,11 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
     results: {
       loadingTitle: 'Sedang menyemak dengan selamat...',
+      loadingPhotoTitle: 'Sedang membaca gambar anda...',
+      imageProblem: {
+        unreadable: { title: 'Kami tidak dapat membaca gambar ini', text: 'Sila ambil tangkapan skrin yang lebih jelas dan cuba lagi. Jangan balas atau bayar dahulu.' },
+        failed: { title: 'Kami tidak dapat menyemak gambar ini', text: 'Ini tidak bermaksud ia selamat. Jangan balas atau bayar dahulu. Cuba lagi, atau minta keluarga melihatnya.' },
+      },
       loadingSub: 'Sila tunggu sebentar. Jangan balas atau tekan apa-apa lagi.',
       cancelButton: 'Batal',
       errorTitle: 'Tidak dapat melengkapkan semakan',
@@ -862,6 +877,7 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     home: {
       uploadPhotoTitle: '上传截图或照片',
       uploadPhotoSub: '聊天截图、信件、二维码或转账收据',
+      uploadPhotoPrivacy: '照片会传给 Google 的 AI 来读取。请先遮住银行卡号和密码。',
       pasteSectionTitle: '粘贴消息文字',
       pasteButton: '粘贴',
       clearButton: '清空',
@@ -952,6 +968,11 @@ export const TRANSLATIONS: Record<Language, TranslationBundle> = {
     },
     results: {
       loadingTitle: '正在为您安全检查中……',
+      loadingPhotoTitle: '正在读取您的照片……',
+      imageProblem: {
+        unreadable: { title: '我们看不清这张照片', text: '请重新截一张更清楚的图再试。先不要回复或付钱。' },
+        failed: { title: '我们没能检查这张照片', text: '这不代表安全。先不要回复或付钱。请再试一次，或请家人帮忙看看。' },
+      },
       loadingSub: '请稍等片刻，先不要回复或点击任何链接。',
       cancelButton: '取消',
       errorTitle: '暂时无法完成检查',

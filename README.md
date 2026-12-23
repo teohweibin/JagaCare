@@ -6,11 +6,13 @@
 
 **Try it:** [jaga-care.vercel.app](https://jaga-care.vercel.app/)
 
-This repository deploys to Vercel as a free product demo. Message checks use local example-based rules to show the **STOP**, **WAIT**, and **SAFE** journeys; there is no Gemini request. Uploaded photos and voice notes are deliberately not read or uploaded; the demo explains this on its result screen.
+This repository deploys to Vercel as a free product demo. Message checks use local example-based rules to show the **STOP**, **WAIT**, and **SAFE** journeys; there is no Gemini request for them. Voice notes are not read or uploaded; the demo explains this on its result screen.
+
+**Photo and screenshot checks.** The Vercel function `api/check-image.ts` sends the photo to Google Gemini, which returns a verdict and an explanation in all three languages. To turn it on, add `GEMINI_API_KEY` (from [Google AI Studio](https://aistudio.google.com/apikey)) in Vercel → Project → Settings → Environment Variables, then redeploy. `GEMINI_MODEL` optionally changes the model. JagaCare does not store the photo, but on Gemini's free tier Google may use submitted content to improve its products; the paid tier does not. Without the key, the app says it could not check the photo.
 
 **Live PenipuMY lookups (optional).** The **Phone** and **Bank** tabs ask two small Vercel functions, `api/check-phone.ts` and `api/check-bank.ts`, for live scam reports from [PenipuMY](https://penipu.my). Police reports, verified reports, a fraud mark, or a BNM alert turn the verdict into **STOP**, and the report counts are shown on the result. To turn this on, add `PENIPUMY_KEY` in Vercel → Project → Settings → Environment Variables, then redeploy. The key is only read on the server and is never sent to the browser. Without the key, or if PenipuMY can't be reached, the app quietly falls back to the local rules.
 
-To deploy, import this GitHub repository into Vercel and use its defaults (`npm run build`, output `dist`). `vercel.json` includes the single-page-app rewrite, which leaves `/api/*` to the functions. Do not set `GEMINI_API_KEY`.
+To deploy, import this GitHub repository into Vercel and use its defaults (`npm run build`, output `dist`). `vercel.json` includes the single-page-app rewrite, which leaves `/api/*` to the functions.
 
 JagaCare lets a senior (or the family member helping them) paste a suspicious message, upload a screenshot or voice note, or type in a phone number or bank account — and get back a plain-language verdict: **STOP**, **WAIT**, or **SAFE**. Explanations are written the way you'd explain something to a 70-year-old parent, in **English, Bahasa Melayu, or 简体中文**, with no technical jargon.
 
@@ -65,7 +67,7 @@ The server computes its own assessment before calling the model and injects it a
 ### Prerequisites
 
 - Node 20+
-- No API key is needed for the public demo. For live PenipuMY lookups, set `PENIPUMY_KEY` (in Vercel, or in a local `.env` file, which `npm run dev` reads)
+- No API key is needed for the public demo. For live PenipuMY lookups set `PENIPUMY_KEY`, and for photo checks `GEMINI_API_KEY` (in Vercel, or in a local `.env` file, which `npm run dev` reads)
 
 ### Install
 
@@ -129,6 +131,7 @@ A result looks like:
 ```
 api/check-phone.ts         Vercel function: PenipuMY phone lookup
 api/check-bank.ts          Vercel function: PenipuMY bank account lookup
+api/check-image.ts         Vercel function: reads a screenshot with Gemini
 api/_lib/penipumy.ts       Shared PenipuMY client (reads PENIPUMY_KEY on the server)
 server.ts                  Express server (full Gemini version), safety rules
 index.html                 Vite entry

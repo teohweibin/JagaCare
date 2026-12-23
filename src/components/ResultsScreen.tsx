@@ -270,7 +270,9 @@ export function ResultsScreen({
             <Loader2 className="w-9 h-9 text-[#8257E5] animate-spin" strokeWidth={2.5} />
           </div>
           <h2 className="mt-5 text-[24px] font-extrabold leading-[32px] text-[#18181B]">
-            {t.results.loadingTitle}
+            {submittedInput?.type === 'image'
+              ? t.results.loadingPhotoTitle
+              : t.results.loadingTitle}
           </h2>
           <p className="mt-2 text-[18px] leading-[26px] text-[#52525B] max-w-[440px]">
             {t.results.loadingSub}
@@ -288,15 +290,20 @@ export function ResultsScreen({
   }
 
   if (error) {
+    // Photo problems are stored as a code so the message follows the chosen language.
+    const photoProblem =
+      error === 'unreadable' || error === 'failed' ? t.results.imageProblem[error] : null;
     return (
       <div className="rounded-[26px] bg-[#FEF2F2] border-2 border-[#DC2626] p-6 text-center">
         <div className="mx-auto w-14 h-14 rounded-full bg-[#DC2626] border-2 border-[#18181B] flex items-center justify-center">
           <AlertOctagon className="w-7 h-7 text-[#FFFFFF]" strokeWidth={2.4} />
         </div>
         <h2 className="mt-4 text-[23px] font-extrabold leading-[31px] text-[#7F1D1D]">
-          {t.results.errorTitle}
+          {photoProblem?.title ?? t.results.errorTitle}
         </h2>
-        <p className="mt-2 text-[18px] leading-[26px] text-[#7F1D1D]">{error}</p>
+        <p className="mt-2 text-[18px] leading-[26px] text-[#7F1D1D]">
+          {photoProblem?.text ?? error}
+        </p>
         <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
           <button
             type="button"

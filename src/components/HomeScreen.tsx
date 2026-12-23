@@ -209,6 +209,9 @@ export function HomeScreen({
             </span>
           </span>
         </button>
+        <p className="mt-2.5 px-3 text-[16px] leading-[23px] text-[#52525B] text-center">
+          {t.home.uploadPhotoPrivacy}
+        </p>
       </div>
 
       {/* Mode Tabs: Check Message vs Check Phone vs Check Bank Account */}

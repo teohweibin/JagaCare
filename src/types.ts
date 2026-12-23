@@ -44,17 +44,23 @@ export interface BankLookupSummary {
   reason?: string;
 }
 
-export interface AnalysisResult {
-  verdict: Verdict;
+/** The parts of a result that are written in the user's language. */
+export interface ResultCopy {
   headline: string;
   scam_category: string;
   simple_summary: string;
   red_flags: RedFlag[];
   safe_check_steps: string[];
   family_share_summary: string;
+}
+
+export interface AnalysisResult extends ResultCopy {
+  verdict: Verdict;
   extracted_phone_numbers?: string[];
   phone_lookup?: PhoneLookupSummary;
   bank_lookup?: BankLookupSummary;
+  /** Photo checks come back in all three languages, so switching language needs no new check. */
+  translations?: Record<Language, ResultCopy>;
 }
 
 export interface TrustedFamilyContact {
