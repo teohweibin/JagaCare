@@ -9,6 +9,43 @@
     <meta property="og:description" content="Calm, elderly-friendly anti-scam checker for WhatsApp, Telegram, SMS, screenshots, and voice notes." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // While a new version is going live, the styles or the app can fail to load for a few seconds.
+      // Try again up to three times, two seconds apart, so nobody is left with a broken page.
+      (function () {
+        var KEY = 'jagacare_reload_tries';
+        var waiting = false;
+        function retry() {
+          if (waiting) return;
+          try {
+            var tries = Number(sessionStorage.getItem(KEY)) || 0;
+            if (tries >= 3) return;
+            sessionStorage.setItem(KEY, String(tries + 1));
+          } catch (e) {
+            return; // Without a counter this could reload forever
+          }
+          waiting = true;
+          setTimeout(function () { location.reload(); }, 2000);
+        }
+        function isOurs(url) {
+          return !!url && url.indexOf(location.origin + '/assets/') === 0;
+        }
+        window.addEventListener('error', function (event) {
+          var el = event.target;
+          if (el && el !== window && isOurs(el.href || el.src)) retry();
+        }, true);
+        window.addEventListener('load', function () {
+          // A web page sent in place of the stylesheet loads without an error, but has no rules
+          var broken = Array.prototype.some.call(document.styleSheets, function (sheet) {
+            try { return isOurs(sheet.href) && sheet.cssRules.length === 0; } catch (e) { return false; }
+          });
+          if (broken) retry();
+          else if (!waiting) {
+            try { sessionStorage.removeItem(KEY); } catch (e) { /* storage is off */ }
+          }
+        });
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
